@@ -1,0 +1,2 @@
+1
+XPath 4.2: a number is written in decimal, without an exponent.

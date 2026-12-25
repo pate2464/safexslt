@@ -1,0 +1,2 @@
+2
+XPath 4.4: number() reads an optional minus sign and a Number (3.7), which has no exponent; anything else is NaN.

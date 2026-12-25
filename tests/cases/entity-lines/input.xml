@@ -1,0 +1,8 @@
+<!DOCTYPE doc [
+<!ENTITY txt "plain">
+<!ENTITY ml "<m/>&#10;<n/>">
+<!ENTITY ca "<!--c-->">
+<!ENTITY pa "<?pi x?>">
+<!ENTITY ea "<e a='1'/>">
+]>
+<doc>&txt;&ml;&ca;&pa;&ea;<after at='2'/></doc>

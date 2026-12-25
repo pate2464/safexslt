@@ -1,0 +1,4 @@
+<!DOCTYPE r [
+<!ENTITY lt2 '&#38;#60;'><!ENTITY amp2 "&#38;#38;"><!ENTITY m 'a&lt2;b&amp2;c'>
+<!ATTLIST r d CDATA '&m;'>]>
+<r a='&lt2;' b='&m;'>&lt2;&m;</r>

@@ -1,0 +1,2 @@
+14
+EXSLT functions sets no limit, and the one for templates is 3,000.

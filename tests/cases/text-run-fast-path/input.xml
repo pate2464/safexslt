@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<r>
+  <a>abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdef</a>
+  <b>short</b>
+  <c>café → ü</c>
+  <d>a]]b]]c</d>
+  <e>prefix&amp;suffix with more text</e>
+  <f>x&#9;y</f>
+  <g>
+    indented text between elements
+  </g>
+</r>

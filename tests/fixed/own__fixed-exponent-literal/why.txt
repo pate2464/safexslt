@@ -1,0 +1,2 @@
+2
+XPath 3.7: a Number has no exponent, so a name follows it here, which is a syntax error.

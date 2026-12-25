@@ -1,0 +1,2 @@
+<!DOCTYPE r [<!ENTITY e "t<b xml:id='i'><c xml:id='j'/></b>t">]>
+<r><d xml:id="k"/>&e;<d/></r>

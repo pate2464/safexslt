@@ -1,0 +1,2 @@
+8
+XSLT 7.6.2: it is an error if a right curly brace occurs outside an expression without being followed by a second one.

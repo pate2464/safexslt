@@ -1,0 +1,2 @@
+<!DOCTYPE a [<!ATTLIST a p:x CDATA "1" y CDATA "2" xmlns:q CDATA "urn:q" q:z CDATA "3">]>
+<a q:w="4"><q:b/></a>

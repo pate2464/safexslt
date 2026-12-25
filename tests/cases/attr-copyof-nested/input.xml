@@ -1,0 +1,3 @@
+<?xml version="1.0"?>
+<!DOCTYPE r SYSTEM "empty.dtd" [<!ENTITY d "&e;">]>
+<r><b x="&d;">t</b></r>

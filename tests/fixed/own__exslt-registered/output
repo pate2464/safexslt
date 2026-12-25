@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+set:difference fa=true ea=false
+set:intersection fa=true ea=false
+set:distinct fa=true ea=false
+set:has-same-node fa=true ea=false
+set:leading fa=true ea=false
+set:trailing fa=true ea=false
+str:tokenize fa=true ea=false
+str:split fa=true ea=false
+str:encode-uri fa=true ea=false
+str:decode-uri fa=true ea=false
+str:padding fa=true ea=false
+str:align fa=true ea=false
+str:concat fa=true ea=false
+str:replace fa=true ea=false
+math:min fa=true ea=false
+math:max fa=true ea=false
+math:highest fa=true ea=false
+math:lowest fa=true ea=false
+math:constant fa=true ea=false
+math:random fa=true ea=false
+math:abs fa=true ea=false
+math:sqrt fa=true ea=false
+math:power fa=true ea=false
+math:log fa=true ea=false
+math:sin fa=true ea=false
+math:cos fa=true ea=false
+math:tan fa=true ea=false
+math:asin fa=true ea=false
+math:acos fa=true ea=false
+math:atan fa=true ea=false
+math:atan2 fa=true ea=false
+math:exp fa=true ea=false
+set:nope fa=false ea=false
+str:nope fa=false ea=false
+math:nope fa=false ea=false
+nope fa=false ea=false
+-- sets --
+difference=3
+intersection=0
+distinct=3
+has-same-node=false
+leading=0
+trailing=0
+-- strings --
+tokenize=3
+split=3
+encode-uri=a%20b/c?d=e
+decode-uri=a b/c?d=e
+padding=
+align=abz
+concat=123
+replace=a-b-c
+-- math --
+min=1
+max=3
+highest=1
+lowest=1
+constant=3.14159
+abs=3
+sqrt=2
+power=1024
+log=0
+sin=0
+cos=1
+tan=0
+asin=0
+acos=0
+atan=0
+atan2=0
+exp=1
+

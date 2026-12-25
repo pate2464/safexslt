@@ -1,0 +1,2 @@
+<!DOCTYPE r [<!ENTITY e "<b xml:lang='en' xml:space='preserve'> </b>">]>
+<r xmlns='d'>&e;<c>&e;</c></r>

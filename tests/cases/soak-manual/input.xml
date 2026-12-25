@@ -1,0 +1,8 @@
+<manual>
+  <section id="start"><title>Start</title>
+    <para>Read <ref to="keys"/> first<note>Really.</note>.</para>
+    <section id="install"><title>Install</title><para kind="warning">Unplug it &#8212; now.</para></section>
+    <section id="keys"><title>Keys</title><para>Press <code>&lt;Esc&gt;</code><note>Top left.</note> twice.</para></section>
+  </section>
+  <section id="end"><title>End</title><para>Back to <ref to="start"/>.</para></section>
+</manual>

@@ -1,0 +1,20 @@
+[package]
+name = "sxsltproc"
+description = "xsltproc-compatible command line tool built on safexslt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+keywords = ["xslt", "xml", "xsltproc", "libxslt"]
+categories = ["command-line-utilities", "text-processing"]
+
+[dependencies]
+# `{ workspace = true }` picks up the version AND the path from the root
+# [workspace.dependencies]: `cargo package` drops the path and keeps the version,
+# which a registry can resolve, so a path dependency without one cannot be packed.
+safexslt = { workspace = true }
+
+[lints]
+workspace = true

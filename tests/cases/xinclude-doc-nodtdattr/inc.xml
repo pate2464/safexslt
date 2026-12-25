@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<!DOCTYPE inc [
+<!ATTLIST inc kind CDATA "K8">
+]>
+<inc> Eight</inc>

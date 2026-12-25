@@ -1,0 +1,10 @@
+<!ENTITY % nm "elem">
+<!ENTITY % an "att">
+<!ENTITY % ty "CDATA">
+<!ENTITY % dv "'v'">
+<!ENTITY % nn "note">
+<!ENTITY % gg "ged">
+<!ELEMENT %nm; EMPTY>
+<!ATTLIST %nm; %an; %ty; #FIXED %dv;>
+<!NOTATION %nn; SYSTEM "http://x/note">
+<!ENTITY %gg; "hello">

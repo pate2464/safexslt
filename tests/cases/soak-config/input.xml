@@ -1,0 +1,6 @@
+<servers>
+  <?keep this?>
+  <server name="a"><set name="port" value="8080"/><set name="limit" value="25"/><script>if (a &lt; b &amp;&amp; c) go();</script></server>
+  <!-- spare -->
+  <server name="b"><set name="host" value=""/><set name="limit" value="7"/></server>
+</servers>

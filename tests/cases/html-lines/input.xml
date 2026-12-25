@@ -1,0 +1,11 @@
+<html>
+<body>
+<!-- a comment
+     over two lines -->
+<?pi data?>
+<p class="a
+b" id="y">text
+more</p>
+<div>after</div>
+</body>
+</html>

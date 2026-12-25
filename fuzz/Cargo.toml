@@ -1,0 +1,74 @@
+[package]
+name = "safexslt-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+safexslt = { path = "../crates/safexslt" }
+# The capi_* targets: our C libraries, on the real libxml2 (harness/linux/fuzz.sh sets the library path).
+xslt = { package = "safexslt-capi", path = "../crates/safexslt-capi" }
+exslt = { package = "safexslt-exslt-capi", path = "../crates/safexslt-exslt-capi" }
+
+# Its own workspace: cargo-fuzz needs nightly, the main workspace and its gate stay on stable.
+[workspace]
+
+[[bin]]
+name = "xml"
+path = "fuzz_targets/xml.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "html"
+path = "fuzz_targets/html.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "xpath"
+path = "fuzz_targets/xpath.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "compile"
+path = "fuzz_targets/compile.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "transform"
+path = "fuzz_targets/transform.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "capi_transform"
+path = "fuzz_targets/capi_transform.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "capi_params"
+path = "fuzz_targets/capi_params.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "capi_exslt"
+path = "fuzz_targets/capi_exslt.rs"
+test = false
+doc = false
+bench = false

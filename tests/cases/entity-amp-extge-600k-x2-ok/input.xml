@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<!DOCTYPE root [
+<!ENTITY big SYSTEM "big.xml">
+]>
+<root>&big;&big;</root>

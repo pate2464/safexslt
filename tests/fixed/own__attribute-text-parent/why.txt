@@ -1,0 +1,2 @@
+27
+XPath 5.3: an attribute has no children, so its text is not processed.

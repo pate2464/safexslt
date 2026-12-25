@@ -1,0 +1,7 @@
+<calendar name="Büro &amp; Team" from="2024-01-01T00:00:00Z">
+  <event start="2024-03-15T10:30:00Z" length="PT1H30M"><title>Review</title></event>
+  <event start="2024-02-29T09:00:00Z" length="PT45M"><title>Leap day talk</title></event>
+  <event start="2024-03-01T23:15:00Z" length="PT2H"><title>Night release</title></event>
+  <event start="2024-12-31T22:00:00Z" length="PT4H"><title>New Year</title></event>
+  <event start="2024-02-05T08:00:00Z" length="P1DT2H"><title>Workshop</title></event>
+</calendar>

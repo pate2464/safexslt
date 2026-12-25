@@ -1,0 +1,2 @@
+8
+XSLT 7.6.2: two right braces stand for one, also in the attribute of an instruction that has no expression.

@@ -1,0 +1,2 @@
+<!DOCTYPE r [<!ATTLIST x p:k CDATA 'dv' xmlns:q CDATA 'qq'><!ATTLIST p:x k CDATA 'dv'><!ENTITY e "<x/><p:x/>">]>
+<r xmlns='d' xmlns:p='u'>&e;<x/><p:x/></r>

@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!DOCTYPE r [
+<!ENTITY a "&b;">
+<!ENTITY b "&a;">
+<!ATTLIST r x CDATA "&a;">
+]>
+<r/>

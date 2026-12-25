@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<doc>
+  <holder>
+    <n1>aaa</n1>
+    <n2>bbbb</n2>
+    <n3>ccc</n3>
+    <n4>dddd</n4>
+  </holder>
+  <plain>text</plain>
+  <plain>text</plain>
+  <holder>
+    <n1>jjjj</n1>
+    <n2>kkk</n2>
+    <n3>llll</n3>
+  </holder>
+  <a>1</a>
+  <a>2</a>
+  <a>3</a>
+  <d:doc xmlns:d="urn:d" xmlns:e="urn:e"><dx>1</dx></d:doc>
+  <!-- The string-value of this element IS the expression dyn:map is handed,
+       so the expression refers to itself: the recursion budget runs out and
+       the innermost call answers an empty node-set. -->
+  <src>dyn:map(., .)</src>
+</doc>

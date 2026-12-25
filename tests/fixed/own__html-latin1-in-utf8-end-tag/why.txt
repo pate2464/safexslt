@@ -1,0 +1,2 @@
+18
+HTML 5 and Unicode 3.9: a wrong byte becomes U+FFFD, and the rest is read as before.

@@ -1,0 +1,1 @@
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:output encoding="SHIFT_JIS"/><xsl:template match="/"><r a="&#xFFE0;">&#xFFE0; &#xFFE1; &#xFFE2; &#xA2; &#xA3; &#xAC; &#xFFE3; &#xFFE5; &#x2225; &#x2016; &#xFF0D; &#x2212; &#xFF5E; &#x301C; &#x5C; &#xA5; &#x7E; &#x203E;</r></xsl:template></xsl:stylesheet>

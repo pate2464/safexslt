@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<invoice-out xmlns:exsl="http://exslt.org/common" number="INV-2026-0042" date="2026-12-01" currency="EUR">
+  <bill-to>
+    <name>Acme Ltd</name>
+    <city>Berlin</city>
+  </bill-to>
+  <items>
+    <item sku="A-100" qty="3" unit-price="NaN">
+      <description>Widget</description>
+      <line-total>NaN</line-total>
+    </item>
+    <item sku="A-200" qty="1" unit-price="NaN">
+      <description>Gadget</description>
+      <line-total>NaN</line-total>
+    </item>
+    <item sku="B-010" qty="10" unit-price="NaN">
+      <description>Bolt M4</description>
+      <line-total>NaN</line-total>
+    </item>
+  </items>
+  <totals>
+    <subtotal>NaN</subtotal>
+    <discount>NaN</discount>
+    <tax>NaN</tax>
+    <total-due>NaN</total-due>
+  </totals>
+</invoice-out>

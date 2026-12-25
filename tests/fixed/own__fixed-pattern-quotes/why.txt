@@ -1,0 +1,2 @@
+6
+XSLT 12.3, JDK DecimalFormat: quotes enclose text that is written as it stands, and two of them stand for one.

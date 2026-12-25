@@ -1,0 +1,2 @@
+27
+XSLT 5.4, XPath 5.3: an attribute has no children, so there is nothing to process.

@@ -1,0 +1,2 @@
+7
+XSLT 10: upper-first puts A before a, lower-first puts a before A, and other letters decide first.

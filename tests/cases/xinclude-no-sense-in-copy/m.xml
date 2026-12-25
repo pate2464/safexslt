@@ -1,0 +1,4 @@
+<m  xmlns:xi="http://www.w3.org/2001/XInclude">
+<xi:include href="r.xml" xpointer="xpointer(//c)"/>
+<xi:include href="no.xml"><xi:fallback><q/><xi:include parse="bad" href="x"/></xi:fallback></xi:include>
+</m>

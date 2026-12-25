@@ -1,0 +1,4 @@
+<!DOCTYPE doc [
+<!ENTITY e "<a:b:c/>">
+]>
+<doc>&e;</doc>

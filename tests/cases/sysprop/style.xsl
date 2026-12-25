@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:msxsl="urn:m">
+<xsl:template match="/"><result><xsl:value-of select="system-property('xsl:version')"/><xsl:text>|</xsl:text><xsl:value-of select="system-property('xsl:vendor')"/><xsl:text>|</xsl:text><xsl:value-of select="system-property('xsl:vendor-url')"/><xsl:text>|</xsl:text><xsl:value-of select="system-property('version')"/><xsl:text>|</xsl:text><xsl:value-of select="system-property('msxsl:version')"/><xsl:text>|</xsl:text><xsl:value-of select="system-property('xsl:nope')"/></result></xsl:template>
+</xsl:stylesheet>

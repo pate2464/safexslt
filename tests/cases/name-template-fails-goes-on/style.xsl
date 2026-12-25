@@ -1,0 +1,1 @@
+<xsl:stylesheet xmlns:n="http://exslt.org/common" extension-element-prefixes="n" version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:template match="/"><r><xsl:element name="{$nope}">x</xsl:element><xsl:attribute name="{$nope}">x</xsl:attribute></r><n:document href="never.xml"><z/></n:document></xsl:template></xsl:stylesheet>

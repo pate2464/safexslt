@@ -1,0 +1,2 @@
+31
+XSLT 12.4: generate-id() gives different nodes different identifiers. The trees of $v in two steps of the loop are different nodes.

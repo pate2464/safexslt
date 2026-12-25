@@ -1,0 +1,26 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Büro &amp; Team</title>
+</head>
+<body>
+<h2>February 2024</h2>
+<ul>
+<li class="Mon">
+<b>Workshop</b> from 08:00:00Z to 2024-02-06T10:00:00Z (leap year), week 6, P35DT8H after the start</li>
+<li class="Thu">
+<b>Leap day talk</b> from 09:00:00Z to 2024-02-29T09:45:00Z (leap year), week 9, P59DT9H after the start</li>
+</ul>
+<h2>March 2024</h2>
+<ul>
+<li class="Fri">
+<b>Night release</b> from 23:15:00Z to 2024-03-02T01:15:00Z (leap year), week 9, P60DT23H15M after the start</li>
+<li class="Fri">
+<b>Review</b> from 10:30:00Z to 2024-03-15T12:00:00Z (leap year), week 11, P74DT10H30M after the start</li>
+</ul>
+<h2>December 2024</h2>
+<ul><li class="Tue">
+<b>New Year</b> from 22:00:00Z to 2025-01-01T02:00:00Z (leap year), week 1, P365DT22H after the start</li></ul>
+<p>Total: P1DT10H15M</p>
+</body>
+</html>

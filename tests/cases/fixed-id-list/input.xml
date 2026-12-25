@@ -1,0 +1,2 @@
+<!DOCTYPE d [<!ATTLIST w id ID #IMPLIED>]>
+<d><w id="a"/><w id="b"/><w/></d>

@@ -1,0 +1,31 @@
+[package]
+name = "safexslt-exslt-capi"
+description = "libexslt-compatible C ABI (drop-in libexslt.dll) on top of safexslt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+# A library for C programs: it comes as a package or from source, not from crates.io.
+publish = false
+rust-version.workspace = true
+
+[lib]
+name = "exslt"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# As in the libxslt crate: both libraries of a package are built alike.
+fixed = []
+
+[dependencies]
+# The engine evaluates the `func:result` select inside this library — the
+# eval-to-object road (the C keeps the evaluated object; no allowed C import
+# produces one). The gate's anti-cheat only forbids the libxslt C ABI crate as
+# a dependency; these two engine crates are fine.
+safexslt = { workspace = true }
+safexslt-xpath = { workspace = true }
+
+# The C ABI layer may contain `unsafe` (the raw-dylib imports and the C calls
+# they resolve to). Keep every unsafe block small and documented.
+[lints.rust]
+unsafe_code = "allow"

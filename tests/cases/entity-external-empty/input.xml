@@ -1,0 +1,2 @@
+<!DOCTYPE r [<!ENTITY e SYSTEM "f.ent"><!ENTITY g "[&e;]">]>
+<r>&e;&g;&e;&g;</r>

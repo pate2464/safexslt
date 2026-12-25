@@ -1,0 +1,222 @@
+name: Release
+# "Run workflow" builds and tries every package and keeps them for a few days. Nothing is published.
+# A tag such as v0.1.0 does the same, then makes a DRAFT of a GitHub release and uploads to PyPI and crates.io.
+# Both wait for approval in the environments `pypi` and `crates-io` of the repository settings.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  RUST: "1.100.0"
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag is the version in Cargo.toml
+        if: github.ref_type == 'tag'
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+
+  program:   # the wheel, and the archive with the same program
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, try: true }
+          - { os: ubuntu-24.04, target: x86_64-unknown-linux-gnu, try: true }
+          - { os: ubuntu-24.04, target: aarch64-unknown-linux-gnu, try: false }
+          - { os: macos-latest, target: aarch64-apple-darwin, try: true }
+          - { os: macos-latest, target: x86_64-apple-darwin, try: false }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: PyO3/maturin-action@v1
+        with:
+          working-directory: crates/sxsltproc
+          target: ${{ matrix.target }}
+          manylinux: "2_17"
+          rust-toolchain: ${{ env.RUST }}
+          args: --release --out ${{ github.workspace }}/dist
+      - name: Archive
+        run: |
+          command -v python3 >/dev/null && py=python3 || py=python
+          $py crates/sxsltproc/packaging/archive.py dist/*.whl dist
+        shell: bash
+      - name: Install the wheel and run it
+        if: matrix.try
+        run: |
+          command -v python3 >/dev/null && py=python3 || py=python
+          $py -m venv venv
+          . venv/bin/activate 2>/dev/null || . venv/Scripts/activate
+          pip install --no-index dist/*.whl
+          python -m safexslt --fixed tests/cases/ids-of-temporary-documents/style.xsl tests/cases/ids-of-temporary-documents/input.xml >got.xml
+          tr -d '\r' <got.xml | diff - tests/fixed/own__ids-of-temporary-documents/output
+        shell: bash
+      - uses: actions/upload-artifact@v7
+        with:
+          name: program-${{ matrix.target }}
+          path: dist/*
+          retention-days: 7
+
+  source:   # what pip builds from where there is no wheel, and what crates.io gets
+    needs: version
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install "$RUST" --profile minimal && rustup default "$RUST"
+      - run: cargo package --workspace --exclude safexslt-capi --exclude safexslt-exslt-capi
+      - uses: PyO3/maturin-action@v1
+        with:
+          command: sdist
+          working-directory: crates/sxsltproc
+          args: --out ${{ github.workspace }}/dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: program-source
+          path: dist/*
+          retention-days: 7
+
+  library-linux:   # an older Ubuntu, because the libraries need the glibc they were linked with
+    needs: version
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install "$RUST" --profile minimal && rustup default "$RUST"
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zlib1g-dev liblzma-dev libgcrypt20-dev cmake ninja-build
+          sudo mkdir -p /opt/judge && sudo chown "$USER" /opt/judge
+      - uses: actions/cache@v6
+        with:
+          path: /opt/judge
+          key: judge-ubuntu-22.04-${{ hashFiles('harness/linux/build-judge.sh') }}
+      - run: bash harness/linux/build-judge.sh /opt/judge
+      - name: Build and try both packages
+        run: |
+          mkdir -p dist
+          case=tests/cases/ids-of-temporary-documents
+          /opt/judge/bin/xsltproc $case/style.xsl $case/input.xml >exact.xml
+          cp tests/fixed/own__ids-of-temporary-documents/output fixed.xml
+          for mode in exact fixed; do
+            kind=$([ $mode = fixed ] && echo fixed || echo release)
+            bash harness/linux/build-capi.sh "$PWD/lib-$mode" $kind
+            LD_LIBRARY_PATH=$PWD/lib-$mode:/opt/judge/lib /opt/judge/bin/xsltproc $case/style.xsl $case/input.xml | diff - $mode.xml
+            bash crates/safexslt-capi/packaging/linux/tarball.sh "lib-$mode" dist $mode
+            bash crates/safexslt-capi/packaging/deb/build.sh "lib-$mode" dist $mode
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: library-linux
+          path: dist/*
+          retention-days: 7
+
+  debian-package:   # needs libxml2 2.9.14, which is newer than the one of the Ubuntu above
+    needs: library-linux
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: library-linux
+          path: dist
+      - name: The system's xsltproc uses it until it is removed
+        run: |
+          case=tests/cases/soak-report
+          library() { ldd /usr/bin/xsltproc | sed -n 's/.*libxslt.so.1 => \([^ ]*\).*/\1/p'; }
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xsltproc
+          real=$(library)
+          xsltproc $case/style.xsl $case/input.xml >expected.xml
+          for deb in dist/safexslt_*.deb dist/safexslt-fixed_*.deb; do
+            sudo apt-get install -y -qq "./$deb"
+            library | grep safexslt
+            xsltproc $case/style.xsl $case/input.xml | diff expected.xml -
+          done
+          sudo apt-get remove -y -qq safexslt-fixed
+          [ "$(library)" = "$real" ]
+
+  library-windows:
+    needs: version
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install $env:RUST --profile minimal; rustup default $env:RUST
+      - run: |
+          python crates/safexslt-capi/packaging/windows/build.py --out package
+          python crates/safexslt-capi/packaging/windows/build.py --out package --fixed
+      - uses: actions/upload-artifact@v7
+        with:
+          name: library-windows
+          path: package/*.zip
+          retention-days: 7
+
+  checksums:
+    needs: [program, source, debian-package, library-windows]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - run: cd dist && sha256sum -- * | tee SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: dist/*
+          retention-days: 7
+
+  github:
+    if: github.ref_type == 'tag' && github.repository == 'pate2464/safexslt'
+    needs: checksums
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: dist
+      # The wheels are on PyPI; here they would only make the list longer.
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --generate-notes --title "safexslt ${GITHUB_REF_NAME#v}" $(ls dist/* | grep -v '\.whl$')
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  pypi:
+    if: github.ref_type == 'tag' && github.repository == 'pate2464/safexslt'
+    needs: checksums
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: program-*
+          path: all
+          merge-multiple: true
+      - run: mkdir dist && mv all/*.whl all/safexslt-*.tar.gz dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  crates-io:   # the very first version has to be uploaded by hand; crates.io allows this way only after it
+    if: github.ref_type == 'tag' && github.repository == 'pate2464/safexslt'
+    needs: checksums
+    runs-on: ubuntu-24.04
+    environment: crates-io
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install "$RUST" --profile minimal && rustup default "$RUST"
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+      - run: cargo publish -p safexslt-xpath -p safexslt -p sxsltproc
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}

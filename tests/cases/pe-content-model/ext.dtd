@@ -1,0 +1,9 @@
+<!ENTITY % prefix "l">
+<!ENTITY % i18n "%prefix;:i18n">
+<!ENTITY % l10n "%prefix;:l10n">
+<!ENTITY % child "c">
+<!ENTITY % sep "|">
+<!ELEMENT %i18n; ((%l10n;)+)>
+<!ELEMENT root (%child;%sep;%child;)*>
+<!ELEMENT mixed (#PCDATA|%child;)*>
+<!ELEMENT seq ((%child;, %child;)+)>

@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<shop>
+  <item id="a1" cat="tool"><name>hammer</name><price>12.50</price></item>
+  <item id="b2" cat="food"><name>beans</name><price>7.25</price></item>
+</shop>

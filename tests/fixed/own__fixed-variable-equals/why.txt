@@ -1,0 +1,2 @@
+23
+XPath 3.4: a comparison takes the string-value, which is all the text of the variable (XSLT 11.1).

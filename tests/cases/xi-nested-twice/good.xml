@@ -1,0 +1,4 @@
+<inc xmlns:xi="http://www.w3.org/2003/XInclude">
+<p>ok</p>
+<xi:include href="inner.xml"/>
+</inc>

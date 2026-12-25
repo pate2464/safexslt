@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!DOCTYPE root [
+<!ENTITY z0 "0123456789">
+<!ENTITY z1 "&z0;&z0;">
+<!ENTITY z2 "&z1;&z1;">
+<!ENTITY z3 "&z2;&z2;">
+<!ENTITY z4 "&z3;&z3;">
+<!ENTITY z5 "&z4;&z4;">
+<!ENTITY z6 "&z5;&z5;">
+<!ENTITY z7 "&z6;&z6;">
+<!ENTITY z8 "&z7;&z7;">
+<!ENTITY z9 "&z8;&z8;">
+<!ENTITY z10 "&z9;&z9;">
+<!ENTITY z11 "&z10;&z10;">
+<!ENTITY z12 "&z11;&z11;">
+<!ENTITY z13 "&z12;&z12;">
+<!ENTITY z14 "&z13;&z13;">
+]>
+<root attr="&z14;"></root>

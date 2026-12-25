@@ -1,0 +1,2 @@
+15
+XPath 4.1 and 5.2.1: id() finds the first element of the document with the id. Behind x: n, y, a, q and its two; before it: o.

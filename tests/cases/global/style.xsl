@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:variable name="v" select="name(current())"/><xsl:variable name="w" select="string-length(current())"/><xsl:template match="/"><out><xsl:if test="$v=''">DOC</xsl:if><xsl:if test="$v='root'">ROOT</xsl:if><xsl:value-of select="$w"/></out></xsl:template></xsl:stylesheet>

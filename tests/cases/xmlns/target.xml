@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<t:test xmlns:t="urn:t">
+  <t:doc><t:p>one</t:p><t:p>two</t:p></t:doc>
+  <t:other>x</t:other>
+  <plain>unprefixed</plain>
+</t:test>

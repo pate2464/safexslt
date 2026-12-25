@@ -1,0 +1,1 @@
+<wrap xmlns:xi="http://www.w3.org/2001/XInclude"><xi:include href="q.xml" xpointer="xpointer(//q/@*)"><xi:fallback>FB</xi:fallback></xi:include></wrap>

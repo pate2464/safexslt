@@ -1,0 +1,2 @@
+12
+EXSLT crypto: the encrypted form of nothing is nothing.

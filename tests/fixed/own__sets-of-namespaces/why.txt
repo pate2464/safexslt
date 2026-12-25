@@ -1,0 +1,2 @@
+30
+set:leading and set:trailing find a namespace node again in the other set and stop there; the nodes keep their order.

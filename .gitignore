@@ -1,0 +1,7 @@
+/target*/
+/third_party/
+/docs/spec/
+/reports/run/
+/harness/.venv/
+__pycache__/
+*.pyc

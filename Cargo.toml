@@ -1,0 +1,39 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/pate2464/safexslt"
+rust-version = "1.85"
+
+# The path dependencies of the members, with the version they need: `cargo
+# package` removes the `path` and keeps the version, so a dependency declared
+# without one cannot be packaged or published. Cargo has no way to read
+# [workspace.package].version from here, so the two version keys must be bumped
+# together.
+[workspace.dependencies]
+safexslt-xpath = { version = "0.1.0", path = "crates/safexslt-xpath" }
+safexslt = { version = "0.1.0", path = "crates/safexslt" }
+# The time zone of the user, which the standard library doesn't know.
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+# The order of letters in every language (Unicode data), for `xsl:sort` with `lang`. Later versions
+# need a newer Rust than ours.
+icu_collator = { version = "~2.1.2", default-features = false, features = ["compiled_data"] }
+icu_locale_core = { version = "2.1", default-features = false }
+icu_normalizer = { version = "~2.1.1", default-features = false, features = ["compiled_data"] }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "warn"
+
+[profile.release]
+# One unit, optimized as a whole: whole runs take about 2% less time. The build takes a minute longer.
+lto = "fat"
+codegen-units = 1
+debug = 1

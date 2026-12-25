@@ -1,0 +1,2 @@
+<!DOCTYPE r [<!ATTLIST item id ID #IMPLIED>]>
+<r><item id="x">here x</item><item id="only-here">here only</item></r>

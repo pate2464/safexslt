@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<sales>
+  <order region="EU" product="Widget" amount="120.50" date="2026-11-03"/>
+  <order region="US" product="Gadget" amount="300.00" date="2026-11-05"/>
+  <order region="EU" product="Gadget" amount="75.25" date="2026-12-01"/>
+  <order region="APAC" product="Widget" amount="99.99" date="2026-10-22"/>
+  <order region="US" product="Widget" amount="45.00" date="2026-12-10"/>
+  <order region="EU" product="Bolt" amount="12.75" date="2026-12-18"/>
+</sales>

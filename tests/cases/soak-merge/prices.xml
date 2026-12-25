@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<prices currency="EUR">
+  <price sku="P1">19.99</price>
+  <price sku="P2">249.50</price>
+  <price sku="P4">9.99</price>
+</prices>

@@ -1,0 +1,4 @@
+<!DOCTYPE doc [
+<!ENTITY e "<root xmlns:p='http://www.w3.org/2000/xmlns/'/>">
+]>
+<doc>&e;</doc>

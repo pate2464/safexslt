@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<site base="https://example.com/">
+  <section name="docs" priority="0.8">
+    <page href="docs/intro.html" lastmod="2026-11-02" freq="weekly"/>
+    <page href="docs/api.html" lastmod="2026-12-01" freq="weekly"/>
+    <page href="docs/faq.html" lastmod="2026-06-15" freq="monthly"/>
+  </section>
+  <section name="blog" priority="0.6">
+    <page href="blog/2026-12-release.html" lastmod="2026-12-15" freq="monthly"/>
+    <page href="blog/2026-10-roadmap.html" lastmod="2026-10-20" freq="monthly"/>
+  </section>
+  <page href="about.html" lastmod="2026-01-05" freq="yearly"/>
+</site>

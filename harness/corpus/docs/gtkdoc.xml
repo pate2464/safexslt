@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!-- Our own sample in the shape gtkdoc-mkdb writes: roles, conditions, anchors, extra links, API indexes, a glossary. -->
+<book id="index">
+  <bookinfo><title>Demo Reference Manual</title><releaseinfo>for demo 2.4</releaseinfo>
+    <authorgroup><author><firstname>Ada</firstname><surname>One</surname></author><author><firstname>Bo</firstname><surname>Two &amp; Co</surname></author></authorgroup></bookinfo>
+  <chapter id="widgets"><title>Widgets</title>
+    <refentry id="DemoButton">
+      <refmeta><refentrytitle role="top_of_page" id="DemoButton.top_of_page">DemoButton</refentrytitle><manvolnum>3</manvolnum><refmiscinfo>DEMO Library</refmiscinfo></refmeta>
+      <refnamediv><refname>DemoButton</refname><refpurpose>a button — with an <acronym>API</acronym></refpurpose></refnamediv>
+      <refsect1 id="DemoButton.functions" role="functions_proto"><title role="functions_proto.title">Functions</title>
+        <informaltable pgwide="1" frame="none"><tgroup cols="2"><colspec colname="ret" colwidth="150px"/><colspec colname="name"/><tbody>
+          <row><entry role="function_type"><link linkend="DemoButton-struct"><returnvalue>DemoButton</returnvalue></link> *</entry><entry role="function_name"><link linkend="demo-button-new">demo_button_new</link>&#160;<phrase role="c_punctuation">()</phrase></entry></row>
+          <row><entry role="function_type"><type>void</type></entry><entry role="function_name"><link linkend="demo-button-set-label">demo_button_set_label</link>&#160;<phrase role="c_punctuation">()</phrase></entry></row>
+        </tbody></tgroup></informaltable></refsect1>
+      <refsect1 id="DemoButton.description" role="desc"><title role="desc.title">Description</title>
+        <para>Use <link linkend="demo-button-new"><function>demo_button_new()</function></link> to make one.</para>
+        <para role="gallery"><link linkend="DemoButton"><inlinegraphic fileref="button.png" format="PNG"/></link></para>
+        <example><title>A button</title><programlisting language="C"><![CDATA[if (a < b && c > 0)
+  demo_button_new ("x");]]></programlisting></example></refsect1>
+      <refsect1 id="DemoButton.functions_details" role="details"><title role="details.title">Functions</title>
+        <refsect2 id="demo-button-new" role="function"><title>demo_button_new&#160;()</title>
+          <indexterm zone="demo-button-new"><primary>demo_button_new</primary></indexterm>
+          <programlisting language="C"><link linkend="DemoButton-struct"><returnvalue>DemoButton</returnvalue></link>&#160;*
+demo_button_new (<parameter><type>void</type></parameter>);</programlisting><para>Makes a button.</para>
+          <refsect3 role="returns"><title>Returns</title><para>a new button. <emphasis role="annotation">[<acronym>transfer full</acronym>]</emphasis></para></refsect3></refsect2>
+        <refsect2 id="demo-button-set-label" role="function" condition="since:2.2|deprecated:2.4: Use something else"><title>demo_button_set_label&#160;()</title>
+          <indexterm zone="demo-button-set-label" role="2.2"><primary>demo_button_set_label</primary></indexterm>
+          <indexterm zone="demo-button-set-label" role="deprecated"><primary>demo_button_set_label</primary></indexterm>
+          <warning><para><literal>demo_button_set_label</literal> is deprecated.</para></warning>
+          <refsect3 role="parameters"><title>Parameters</title><informaltable role="parameters_table" pgwide="1" frame="none"><tgroup cols="2"><tbody>
+            <row role="parameter"><entry role="parameter_name"><para>label</para></entry><entry role="parameter_description"><para>text, or <literal>NULL</literal></para></entry></row></tbody></tgroup></informaltable></refsect3>
+          <para role="since">Since: <link linkend="api-index-2-2">2.2</link></para></refsect2></refsect1>
+      <refsect1 id="DemoButton.other_details" role="details"><title role="details.title">Types and Values</title>
+        <refsect2 id="DemoButton-struct" role="struct"><title>DemoButton</title><indexterm zone="DemoButton-struct"><primary>DemoButton</primary></indexterm>
+          <programlisting language="C">typedef struct _DemoButton DemoButton;</programlisting></refsect2>
+        <refsect2 id="DemoState" role="enum"><title>enum DemoState</title><indexterm zone="DemoState"><primary>DemoState</primary></indexterm>
+          <refsect3 role="enum_members"><title>Members</title><informaltable role="enum_members_table" pgwide="1" frame="none"><tgroup cols="2"><tbody>
+            <row role="constant"><entry role="enum_member_name"><para id="DEMO-ON:CAPS">DEMO_ON</para></entry><entry role="enum_member_description"><para>on</para></entry></row></tbody></tgroup></informaltable></refsect3></refsect2></refsect1>
+      <refsect1 id="DemoButton.see-also"><title>See Also</title><para>nothing</para></refsect1>
+    </refentry>
+  </chapter>
+  <index id="api-index-full"><title>API Index</title><indexdiv id="api-index-D"><title>D</title>
+    <indexentry><primaryie linkends="demo-button-new"><link linkend="demo-button-new">demo_button_new</link>, function in <link linkend="DemoButton">DemoButton</link></primaryie></indexentry></indexdiv></index>
+  <index id="api-index-2-2" role="2.2"><title>Index of new symbols in 2.2</title></index>
+  <glossary id="annotation-glossary"><title>Annotation Glossary</title><glossdiv><title>A</title>
+    <glossentry><glossterm><anchor id="annotation-glossterm-API"/>API</glossterm><glossdef><para>Interface.</para></glossdef></glossentry>
+    <glossentry><glossterm><anchor id="annotation-glossterm-transfer full"/>transfer full</glossterm><glossdef><para>Free it.</para></glossdef></glossentry></glossdiv></glossary>
+</book>

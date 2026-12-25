@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<rss version="2.0">
+  <channel>
+    <title>Example Blog</title>
+    <link>https://example.com/blog/</link>
+    <description>News from the Example project</description>
+    <item>
+      <title>Release 1.0</title>
+      <link>https://example.com/blog/release-1-0</link>
+      <author>J. Doe</author>
+      <pubDate>2026-12-15</pubDate>
+      <guid isPermaLink="true">https://example.com/blog/release-1-0</guid>
+      <description>The first stable release is out.</description>
+    </item>
+    <item>
+      <title>Security notes</title>
+      <link>https://example.com/blog/security-notes</link>
+      <author>J. Doe</author>
+      <pubDate>2026-11-02</pubDate>
+      <guid isPermaLink="true">https://example.com/blog/security-notes</guid>
+      <description>How we handle reported CVEs.</description>
+    </item>
+    <item>
+      <title>Roadmap 2027</title>
+      <link>https://example.com/blog/roadmap-2027</link>
+      <author>A. Smith</author>
+      <pubDate>2026-10-20</pubDate>
+      <guid isPermaLink="true">https://example.com/blog/roadmap-2027</guid>
+      <description>Plans for the coming year.</description>
+    </item>
+  </channel>
+</rss>

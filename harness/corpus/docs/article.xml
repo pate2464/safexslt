@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<article lang="en">
+  <articleinfo><title>A Sample Article</title>
+    <author><firstname>Ann</firstname><surname>Example</surname></author>
+    <date>2026-01-02</date><abstract><para>What this is about.</para></abstract></articleinfo>
+  <section id="intro"><title>Introduction</title>
+    <para>Some <emphasis>marked</emphasis> text with a <literal>literal</literal>, a <ulink url="http://example.org/">link</ulink>
+      and a reference to <xref linkend="data"/>.<footnote><para>A footnote.</para></footnote></para>
+    <itemizedlist><listitem><para>One</para></listitem><listitem><para>Two</para></listitem></itemizedlist>
+    <orderedlist numeration="lowerroman"><listitem><para>First</para></listitem><listitem><para>Second</para></listitem></orderedlist>
+    <programlisting>if (a &lt; b) { return; }</programlisting>
+    <note><para>Mind the gap.</para></note>
+  </section>
+  <section id="data"><title>Data</title>
+    <table id="t1"><title>Numbers</title><tgroup cols="2"><thead><row><entry>Name</entry><entry>Value</entry></row></thead>
+      <tbody><row><entry>pi</entry><entry>3.14</entry></row><row><entry>caf&#233;</entry><entry>2</entry></row></tbody></tgroup></table>
+    <section><title>Nested</title><para>See <xref linkend="t1"/> and <xref linkend="intro"/>.</para></section>
+  </section>
+</article>

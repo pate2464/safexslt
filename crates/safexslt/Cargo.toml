@@ -1,0 +1,24 @@
+[package]
+name = "safexslt"
+description = "Memory-safe XSLT 1.0 processor, behaviour-compatible with libxslt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+keywords = ["xslt", "xml", "exslt", "libxslt", "transform"]
+categories = ["parser-implementations", "text-processing"]
+
+[dependencies]
+# `{ workspace = true }` picks up the version AND the path from the root
+# [workspace.dependencies]: `cargo package` drops the path and keeps the version,
+# which a registry can resolve, so a path dependency without one cannot be packed.
+safexslt-xpath = { workspace = true }
+chrono = { workspace = true }
+icu_collator = { workspace = true }
+icu_locale_core = { workspace = true }
+icu_normalizer = { workspace = true }
+
+[lints]
+workspace = true

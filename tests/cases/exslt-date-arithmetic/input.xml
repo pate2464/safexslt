@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<page>
+  <d k="sum3" dur="PT20M"/>
+  <d k="sum3" dur="PT20M"/>
+  <d k="sum3" dur="PT20M"/>
+  <d k="sumind" dur="P1M"/>
+  <d k="sumind" dur="-P1D"/>
+  <d k="empty"/>
+</page>

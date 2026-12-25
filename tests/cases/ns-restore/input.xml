@@ -1,0 +1,3 @@
+<?xml version="1.0"?>
+<!DOCTYPE in [<!ENTITY img SYSTEM "input.png" NDATA png>]>
+<in xmlns:i="urn:i"><p>inp</p></in>

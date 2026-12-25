@@ -1,0 +1,3 @@
+<doc xmlns:xi="http://www.w3.org/2001/XInclude">
+<sect xml:base="sub/"><xi:include href="missing.xml"><xi:fallback><q>q<xi:include href="b.xml"><xi:fallback>FB</xi:fallback></xi:include></q></xi:fallback></xi:include></sect>
+</doc>

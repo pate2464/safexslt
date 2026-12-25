@@ -1,0 +1,2 @@
+22
+XSLT 3.4: a text stays if an ancestor has xml:space="preserve".

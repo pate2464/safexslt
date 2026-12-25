@@ -1,0 +1,6 @@
+<!-- A single brace in the attribute of an instruction. -->
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:template match="/">
+<xsl:element name="b" namespace="u}v"/>
+</xsl:template>
+</xsl:stylesheet>

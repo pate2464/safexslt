@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<!DOCTYPE doc [
+<!NOTATION GIF SYSTEM "gif.exe">
+<!ENTITY test SYSTEM "test.jpg" NDATA GIF>
+<!ENTITY int "v">
+<!ELEMENT doc EMPTY>
+]>
+<doc/>

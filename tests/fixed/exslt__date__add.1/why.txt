@@ -1,0 +1,2 @@
+21
+EXSLT date:add: the time zone of the result is the one of the date, or none.

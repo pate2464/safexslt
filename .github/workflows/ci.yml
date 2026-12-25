@@ -1,0 +1,118 @@
+name: CI
+# While the repository is private, pushes would eat the free minutes, so they are only checked once it is public; the schedule and "Run workflow" work either way.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+    - cron: "17 5 * * 4"   # Thursday: the macOS job runs too
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}   # a push must not cancel a run started by hand
+  cancel-in-progress: true
+env:
+  RUST: "1.100.0"
+
+jobs:
+  lint:
+    if: github.event_name != 'push' || !github.event.repository.private
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install $env:RUST --profile minimal -c clippy -c rustfmt; rustup default $env:RUST
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+
+  test:
+    if: github.event_name != 'push' || !github.event.repository.private
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install 1.100.0 --profile minimal && rustup default 1.100.0
+        shell: bash
+      # The tests of the two C libraries need the real libxml2.dll, which only harness/gate.py builds (and it runs them).
+      - run: cargo test --workspace --exclude safexslt-capi --exclude safexslt-exslt-capi
+
+  macos:   # macOS minutes count 10x in a private repository: once a week and by hand only, never on a push
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 5 * * 4'
+    runs-on: macos-latest
+    timeout-minutes: 25
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install "$RUST" --profile minimal && rustup default "$RUST"
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: macos-cargo-${{ env.RUST }}-${{ hashFiles('Cargo.lock') }}
+      - run: cargo test --workspace --exclude safexslt-capi --no-fail-fast
+      # The C library as a drop-in: the same comparison as on Linux and Windows (harness/capi/run.py). It runs even when a unit
+      # test failed, so one run answers both questions.
+      - uses: actions/cache@v6
+        if: success() || failure()
+        with:
+          path: ${{ runner.temp }}/judge
+          key: judge-macos-${{ runner.arch }}-${{ hashFiles('harness/macos/capi.sh') }}
+      - name: C library, C programs and the real xsltproc
+        if: success() || failure()
+        env:
+          JUDGE_PREFIX: ${{ runner.temp }}/judge
+        run: |
+          mkdir -p third_party/libxslt
+          git -C third_party/libxslt init -q
+          git -C third_party/libxslt fetch -q --depth 1 https://gitlab.gnome.org/GNOME/libxslt.git 24ee4028314847b061c2a2a50919b36736828bea
+          git -C third_party/libxslt checkout -q FETCH_HEAD
+          bash harness/macos/capi.sh "$RUNNER_TEMP/capi-failures" | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: macos-capi-failures
+          path: ${{ runner.temp }}/capi-failures
+          if-no-files-found: ignore
+
+  linux:   # unit tests + difftest against the real libxslt, ratcheted against reports/baseline-linux.json
+    if: github.event_name != 'push' || !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SAFEXSLT_LINUX: ${{ github.workspace }}
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target
+      JUDGE_PREFIX: /opt/judge
+      JOBS: 4
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install "$RUST" --profile minimal && rustup default "$RUST"
+      - name: System packages and locales
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zlib1g-dev liblzma-dev libgcrypt20-dev cmake ninja-build locales rsync
+          sudo locale-gen en_US.UTF-8 en_GB.UTF-8 de_DE.UTF-8 fr_FR.UTF-8 sv_SE.UTF-8
+          sudo mkdir -p /opt/judge && sudo chown "$USER" /opt/judge
+      - uses: actions/cache@v6
+        with:
+          path: /opt/judge
+          key: judge-${{ runner.os }}-${{ hashFiles('harness/linux/build-judge.sh') }}
+      - run: bash harness/linux/build-judge.sh /opt/judge
+      - name: Test suites (pinned)
+        run: |
+          mkdir -p third_party/libxslt third_party/xalan-test
+          git -C third_party/libxslt init -q
+          git -C third_party/libxslt fetch -q --depth 1 https://gitlab.gnome.org/GNOME/libxslt.git 24ee4028314847b061c2a2a50919b36736828bea
+          git -C third_party/libxslt checkout -q FETCH_HEAD
+          curl -fsSL https://codeload.github.com/apache/xalan-test/tar.gz/5120be9b3704a724ff0205b750d3cb409b62869b |
+            tar xz -C third_party/xalan-test --strip-components 1
+          python3 harness/corpus/fetch.py
+      - run: bash harness/linux/run.sh gate-linux
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: linux-failures
+          path: reports/run/failures
+          if-no-files-found: ignore

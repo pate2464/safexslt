@@ -1,0 +1,30 @@
+name: Different output, error or crash
+description: safexslt behaves differently from libxslt
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: For a security problem, please use **Security > Report a vulnerability** instead of an issue.
+  - type: textarea
+    id: stylesheet
+    attributes: {label: Stylesheet, description: The smallest one that shows the problem., render: xml}
+    validations: {required: true}
+  - type: textarea
+    id: input
+    attributes: {label: Input document, render: xml}
+    validations: {required: true}
+  - type: input
+    id: command
+    attributes: {label: Command, placeholder: sxsltproc --html style.xsl input.html}
+  - type: textarea
+    id: expected
+    attributes: {label: What the real xsltproc prints, render: text}
+    validations: {required: true}
+  - type: textarea
+    id: actual
+    attributes: {label: What safexslt prints, render: text}
+    validations: {required: true}
+  - type: input
+    id: versions
+    attributes: {label: Versions, description: "Your system, the safexslt commit, and `xsltproc --version`."}
+    validations: {required: true}

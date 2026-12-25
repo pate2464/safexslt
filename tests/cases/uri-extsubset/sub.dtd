@@ -1,0 +1,2 @@
+<!NOTATION GIF SYSTEM "gif.exe">
+<!ENTITY ext SYSTEM "ext.gif" NDATA GIF>

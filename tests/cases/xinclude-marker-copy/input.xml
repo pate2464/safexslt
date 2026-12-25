@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<r xmlns:xi="http://www.w3.org/2003/XInclude">
+  <p>one</p>
+  <xi:include href="frag.xml"/>
+  <p>two</p><!-- after -->
+</r>

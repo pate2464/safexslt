@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <body>
+    <ol class="toc">
+      <li>
+        <a href="#start">Start</a>
+        <ol>
+          <li>
+            <a href="#install">Install</a>
+          </li>
+          <li>
+            <a href="#keys">Keys</a>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <a href="#end">End</a>
+      </li>
+    </ol>
+    <div id="start">
+      <h1>1 Start</h1>
+      <p>Read section 1.b first<sup>i</sup>.</p>
+      <div id="install">
+        <h2>1.a Install</h2>
+        <div class="warning">
+          <p>Unplug it — now.</p>
+        </div>
+      </div>
+      <div id="keys">
+        <h2>1.b Keys</h2>
+        <p>Press <code>&lt;Esc&gt;</code><sup>ii</sup> twice.</p>
+      </div>
+    </div>
+    <div id="end">
+      <h1>2 End</h1>
+      <p>Back to section 1.</p>
+    </div>
+    <hr />
+    <p>i. Really.</p>
+    <p>ii. Top left.</p>
+  </body>
+</html>

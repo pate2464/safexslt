@@ -1,0 +1,2 @@
+4
+XPath 3.7: the longest possible token is read, so div2 is a name and no operator.

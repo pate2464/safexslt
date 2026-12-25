@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <!-- exslt registered -->
+  <names>
+    <name>set:difference</name>
+    <name>set:intersection</name>
+    <name>set:distinct</name>
+    <name>set:has-same-node</name>
+    <name>set:leading</name>
+    <name>set:trailing</name>
+    <name>str:tokenize</name>
+    <name>str:split</name>
+    <name>str:encode-uri</name>
+    <name>str:decode-uri</name>
+    <name>str:padding</name>
+    <name>str:align</name>
+    <name>str:concat</name>
+    <name>str:replace</name>
+    <name>math:min</name>
+    <name>math:max</name>
+    <name>math:highest</name>
+    <name>math:lowest</name>
+    <name>math:constant</name>
+    <name>math:random</name>
+    <name>math:abs</name>
+    <name>math:sqrt</name>
+    <name>math:power</name>
+    <name>math:log</name>
+    <name>math:sin</name>
+    <name>math:cos</name>
+    <name>math:tan</name>
+    <name>math:asin</name>
+    <name>math:acos</name>
+    <name>math:atan</name>
+    <name>math:atan2</name>
+    <name>math:exp</name>
+    <!-- Names NO module registers: the pin must answer false for these. -->
+    <name>set:nope</name>
+    <name>str:nope</name>
+    <name>math:nope</name>
+    <name>nope</name>
+  </names>
+  <a>1</a>
+  <a>2</a>
+  <a>3</a>
+  <b>2</b>
+  <b>4</b>
+</root>

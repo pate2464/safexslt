@@ -1,0 +1,2 @@
+16
+The end of each text: in front of a, inside a, in front of b, behind b.

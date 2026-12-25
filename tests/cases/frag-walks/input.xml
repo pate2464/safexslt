@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<!DOCTYPE root [
+<!ATTLIST a id ID #IMPLIED>
+]>
+<root><a key="k1" id="i1">INPUT</a><a key="k1">INPUT2</a></root>

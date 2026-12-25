@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:template match="/"><out><xsl:for-each select="r/*"><v><xsl:value-of select="name(current())"/><xsl:value-of select="string-length(current())"/></v></xsl:for-each></out></xsl:template></xsl:stylesheet>

@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<feed title="Example Blog" link="https://example.com/blog/" description="News from the Example project">
+  <entry>
+    <title>Release 1.0</title>
+    <link>https://example.com/blog/release-1-0</link>
+    <author>J. Doe</author>
+    <published>2026-12-15</published>
+    <summary>The first stable release is out.</summary>
+  </entry>
+  <entry>
+    <title>Roadmap 2027</title>
+    <link>https://example.com/blog/roadmap-2027</link>
+    <author>A. Smith</author>
+    <published>2026-10-20</published>
+    <summary>Plans for the coming year.</summary>
+  </entry>
+  <entry>
+    <title>Security notes</title>
+    <link>https://example.com/blog/security-notes</link>
+    <author>J. Doe</author>
+    <published>2026-11-02</published>
+    <summary>How we handle reported CVEs.</summary>
+  </entry>
+</feed>

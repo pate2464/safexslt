@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<doc>
+  <name>elem</name>
+  <cdata><![CDATA[<raw>&amp;</raw>]]></cdata>
+  <item>one</item>
+  <item>two</item>
+  <out>out.xml</out>
+</doc>

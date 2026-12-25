@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<records>
+  <record n="1">
+    <id>17</id>
+    <name>Ana Lüdtke</name>
+    <city>Köln</city>
+    <label>........17</label>
+    <link>/find?q=Ana%20L%C3%BCdtke</link>
+  </record>
+  <record n="2">
+    <id>4</id>
+    <name>Bo &amp; Co</name>
+    <city>Århus</city>
+    <label>.........4</label>
+    <link>/find?q=Bo%20%26%20Co</link>
+  </record>
+  <record n="3">
+    <id>230</id>
+    <name>Čapek/Sons</name>
+    <city>Praha</city>
+    <label>.......230</label>
+    <link>/find?q=%C4%8Capek%2FSons</link>
+  </record>
+  <record n="4">
+    <id>5</id>
+    <name>Nowhere</name>
+    <city/>
+    <label>.........5</label>
+    <link>/find?q=Nowhere</link>
+  </record>
+  <rule>-=-=-=-=-=-=-=-=-=-=-=-=</rule>
+  <all>idnamecity</all>
+  <clean>new stock, new price, newer than new</clean>
+</records>

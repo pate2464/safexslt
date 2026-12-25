@@ -1,0 +1,1 @@
+<x p:a='1'><p:y/></x><p:x xmlns:p='w'><p:y p:a='2'/></p:x>

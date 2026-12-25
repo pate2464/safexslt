@@ -1,0 +1,2 @@
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:p="u" xmlns:d="d"><xsl:output method="text"/><xsl:template match="/"><xsl:for-each select="//*|//@*"><xsl:value-of select="concat(name(),' ',local-name(),' {',namespace-uri(),'} ',count(self::p:*),count(self::d:*),count(namespace::*),' [')"/><xsl:for-each select="namespace::*"><xsl:value-of select="concat(name(),'=',.,';')"/></xsl:for-each>]
+</xsl:for-each></xsl:template></xsl:stylesheet>

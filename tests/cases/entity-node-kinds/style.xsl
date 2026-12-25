@@ -1,0 +1,1 @@
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:p="u" xmlns:d="d"><xsl:output omit-xml-declaration="yes"/><xsl:template match="/">[<xsl:copy-of select="."/>|<xsl:for-each select="//*"><xsl:value-of select="concat(name(),' ',count(namespace::*),' ')"/></xsl:for-each>]</xsl:template></xsl:stylesheet>

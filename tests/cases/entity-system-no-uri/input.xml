@@ -1,0 +1,5 @@
+<!DOCTYPE a [<!NOTATION g SYSTEM "g">
+<!ENTITY logo SYSTEM "my logo.gif" NDATA g>
+<!ENTITY e PUBLIC "p" "a b.ent">
+<!ENTITY % q SYSTEM "x y">]>
+<a>1&e;2</a>

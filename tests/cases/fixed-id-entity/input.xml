@@ -1,0 +1,6 @@
+<!DOCTYPE d [
+<!ATTLIST i id ID #IMPLIED>
+<!ENTITY e "<i id='x'>1</i><i id='n'>2</i>">
+<!ENTITY f "<p>&e;<i id='y'>3</i></p>">
+]>
+<d><i id="o"/>&f;<a/><q>&e;</q></d>

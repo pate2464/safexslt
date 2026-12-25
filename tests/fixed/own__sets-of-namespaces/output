@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<o>
+  <s>
+    <i n="xml"/>
+  </s>
+  <s>
+    <i n="p"/>
+  </s>
+  <s>
+    <i n="b"/>
+    <i n="c"/>
+    <i n="xml"/>
+  </s>
+  <s>
+    <i n="p"/>
+  </s>
+  <s/>
+  <s/>
+  <s/>
+  <s/>
+  <s>
+    <i n="b"/>
+  </s>
+  <s>
+    <i n="xml"/>
+    <i n="q"/>
+    <i n="p"/>
+  </s>
+  <k>b</k>
+  <d>xsl:stylesheet</d>
+  <d>xsl:stylesheet</d>
+  <n of="x">1.1,1,2</n>
+  <n of="y">1.2,2,2</n>
+  <n of="z">1.3,3,2</n>
+  <n of="id">1.1.1,1,3</n>
+  <n of="q">1.1.2,2,3</n>
+  <n of="w">1.1.1.1,1,5</n>
+  <n of="id">1.2.1,1,6</n>
+  <n of="xml">1,,1</n>
+  <n of="q">1,,1</n>
+  <n of="p">1,,1</n>
+</o>

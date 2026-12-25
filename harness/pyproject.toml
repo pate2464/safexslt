@@ -1,0 +1,9 @@
+[project]
+name = "safexslt-harness"
+version = "0.1.0"
+description = "Differential test harness and quality gate for safexslt (oracle = real libxslt via lxml)"
+requires-python = ">=3.11"
+dependencies = ["lxml>=5.3"]
+
+[tool.uv]
+package = false

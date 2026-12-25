@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<!-- the include carries attributes (href, foo). The C retypes the element to an XINCLUDE_START marker (type
+     19) but KEEPS its attributes; the attribute axis never reaches a marker, so count(//@*) sees only the
+     replacement's own attributes. Our splice removes the element and its attributes outright — same visible
+     infoset. -->
+<r xmlns:xi="http://www.w3.org/2003/XInclude">
+  <xi:include href="frag.xml" foo="bar"/>
+</r>

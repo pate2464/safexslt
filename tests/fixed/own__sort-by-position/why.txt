@@ -1,0 +1,2 @@
+25
+XSLT 10: the keys are evaluated with the unsorted list as the current node list.

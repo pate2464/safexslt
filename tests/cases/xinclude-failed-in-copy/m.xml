@@ -1,0 +1,5 @@
+<m  xmlns:xi="http://www.w3.org/2001/XInclude">
+<xi:include href="r.xml" xpointer="xpointer(//c)"/>
+<p>x<xi:include href="no.xml"/></p>
+<xi:include href="" xpointer="xpointer(//p)"/>
+</m>

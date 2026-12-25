@@ -1,0 +1,2 @@
+<!DOCTYPE r [<!ENTITY e SYSTEM "f.ent">]>
+<r>&e;<c xml:id="j"/>&e;<d/></r>

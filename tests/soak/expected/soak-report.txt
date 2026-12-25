@@ -1,0 +1,39 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Sales report</title>
+</head>
+<body>
+<h1>Sales by region</h1>
+<table border="1">
+<tr class="region-head"><td colspan="2">APAC: 1 orders</td></tr>
+<tr class="order">
+<td></td>
+<td> - NaN</td>
+</tr>
+<tr class="region-head"><td colspan="2">EU: 3 orders</td></tr>
+<tr class="order">
+<td></td>
+<td> - NaN</td>
+</tr>
+<tr class="order">
+<td></td>
+<td> - NaN</td>
+</tr>
+<tr class="order">
+<td></td>
+<td> - NaN</td>
+</tr>
+<tr class="region-head"><td colspan="2">US: 2 orders</td></tr>
+<tr class="order">
+<td></td>
+<td> - NaN</td>
+</tr>
+<tr class="order">
+<td></td>
+<td> - NaN</td>
+</tr>
+</table>
+<p class="total">All regions: 0.00</p>
+</body>
+</html>

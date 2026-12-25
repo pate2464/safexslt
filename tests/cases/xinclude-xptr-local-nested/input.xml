@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<doc xmlns:xi="http://www.w3.org/2003/XInclude"><p>text<xi:include href="b.xml"/></p><xi:include href="input.xml" xpointer="xpointer(//p)"/></doc>

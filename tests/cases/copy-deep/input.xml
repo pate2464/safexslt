@@ -1,0 +1,4 @@
+<doc xmlns:xi="http://www.w3.org/2001/XInclude">
+<sect xml:base="sub/"><wrap><p>text<xi:include href="b.xml"><xi:fallback>FB</xi:fallback></xi:include></p></wrap></sect>
+<xi:include href="input.xml" xpointer="xpointer(//wrap)"/>
+</doc>

@@ -1,0 +1,2 @@
+9
+XSLT 11.6: xsl:param stands at the beginning of a template.

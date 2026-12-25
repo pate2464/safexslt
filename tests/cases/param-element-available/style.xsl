@@ -1,0 +1,1 @@
+<xsl:stylesheet version='1.0' xmlns:xsl='http://www.w3.org/1999/XSL/Transform'><xsl:key name='k' match='i' use='.'/><xsl:param name='a'/><xsl:param name='b'/><xsl:template match='/'>[<xsl:copy-of select='$a'/>|<xsl:copy-of select='$b'/>|<xsl:value-of select="count(key('k','1'))"/>]</xsl:template></xsl:stylesheet>

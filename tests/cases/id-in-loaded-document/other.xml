@@ -1,0 +1,2 @@
+<!DOCTYPE r [<!ATTLIST item id ID #IMPLIED>]>
+<r><item id="x" k="1">there x</item><item id="y" k="1">there y</item><ref>y</ref></r>

@@ -1,0 +1,2 @@
+1
+XPath 4.2 for the first line. The others are the same as the original: a name ends before a parenthesis, a quote or a dollar sign.

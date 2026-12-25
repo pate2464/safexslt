@@ -1,0 +1,2 @@
+11
+EXSLT math:constant gives the constant to a precision, a number of digits: 3.14 for PI and 3. The last digit is rounded.

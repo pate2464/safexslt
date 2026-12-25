@@ -1,0 +1,5 @@
+<!DOCTYPE doc [
+<!ENTITY ent "plain">
+]>
+<r><doc>pre&ent;post&ent;mid</doc><doc2>a&amp;
+b&#10;c&ent;</doc2></r>

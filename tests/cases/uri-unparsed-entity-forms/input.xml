@@ -1,0 +1,1 @@
+<!DOCTYPE r [<!NOTATION n SYSTEM "n"><!ENTITY b SYSTEM "http://h/x/../y%2Fb.gif" NDATA n><!ENTITY c SYSTEM "HTTP://a/%7e?q" NDATA n><!ENTITY d SYSTEM "file:///a%41%c3%a9?x%20y" NDATA n>]><r/>

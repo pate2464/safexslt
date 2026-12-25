@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+# The line ends are what this case is about.
+tests/cases/line-number-long-entity/* -text
+tests/cases/crlf/input.xml -text
+tests/cases/comment-pi-crlf/input.xml -text
+# Expected results are compared byte by byte.
+tests/fixed/** -text

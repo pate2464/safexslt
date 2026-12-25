@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<doc>
+  <strings>
+    <x>fee</x>
+    <x>fi</x>
+    <x>fo</x>
+    <x>fum</x>
+    <y>tee</y>
+    <y>eye</y>
+    <y>billow</y>
+    <y>a longer string</y>
+    <from>$</from>
+    <from>\</from>
+    <to>\$</to>
+    <to>$\backslash$</to>
+    <p>a</p>
+    <p/>
+    <p>c</p>
+    <q>X</q>
+    <q>Y</q>
+    <q>Z</q>
+    <e/>
+    <s>a</s>
+    <s>ab</s>
+    <r>1</r>
+    <r>2</r>
+  </strings>
+</doc>

@@ -1,0 +1,2 @@
+<!DOCTYPE r [<!ENTITY e "<x><y/><p:z/></x><w xmlns=''><v/></w><w xmlns='k'><v/></w>">]>
+<r xmlns='d' xmlns:p='u'>&e;<a>&e;</a></r>

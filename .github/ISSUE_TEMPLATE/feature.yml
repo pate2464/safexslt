@@ -1,0 +1,11 @@
+name: Feature or idea
+description: Something safexslt should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes: {label: "What do you want to do?", description: "The use case. If libxslt already does it, say how."}
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes: {label: "How could it work?"}

@@ -1,0 +1,2 @@
+<!ENTITY % sw "IGNORE"><![%sw;[<!ENTITY f "1">]]><![ %sw; [ <![INCLUDE[x]]> ]]>
+<!ENTITY % c "a|b"><!ELEMENT r (%c;|(c,d)+)*><!ENTITY f "2"><!ATTLIST r x (%c;) "a">

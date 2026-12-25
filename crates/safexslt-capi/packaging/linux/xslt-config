@@ -1,0 +1,22 @@
+#!/bin/sh
+# The options of libxslt's own xslt-config that build scripts use.
+prefix=$(cd "$(dirname "$0")/.." && pwd -P)
+[ $# -gt 0 ] || set -- --help
+out=
+for option; do
+  case $option in
+    --prefix=*) prefix=${option#*=} ;;
+    --exec-prefix=*) ;;
+    --prefix | --exec-prefix) out="$out $prefix" ;;
+    --version) out="$out 1.1.45" ;;
+    --cflags) out="$out -I$prefix/include" ;;
+    --libs) out="$out -L$prefix/lib -lxslt -lxml2 -lm" ;;
+    --dynamic) ;;
+    --plugins) out="$out $prefix/lib/libxslt-plugins" ;;
+    *)
+      echo "Usage: xslt-config [--prefix[=DIR]] [--libs [--dynamic]] [--cflags] [--plugins] [--version]"
+      [ "$option" = --help ]
+      exit ;;
+  esac
+done
+echo ${out# }

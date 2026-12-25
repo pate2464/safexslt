@@ -1,0 +1,2 @@
+<!DOCTYPE r [<!ENTITY e SYSTEM 'f.ent'>]>
+<r xmlns='d' xmlns:p='u'>&e;&e;</r>

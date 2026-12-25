@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="demo">
+  <info><desc>A sample topic</desc><credit type="author"><name>Ann Example</name><years>2026</years></credit></info>
+  <title>Sample topic</title>
+  <p>Text with <em>emphasis</em>, <code>code</code>, <gui>File</gui> and a <link href="http://example.org/">link</link>.</p>
+  <steps><title>Do it</title><item><p>First</p></item><item><p>Second</p></item></steps>
+  <note style="tip"><p>A tip.</p></note>
+  <section id="more"><title>More</title>
+    <table frame="all" rules="rows"><tr><td><p>a</p></td><td><p>1</p></td></tr><tr><td><p>b</p></td><td><p>2</p></td></tr></table>
+    <code>if (a &lt; b) {}</code>
+  </section>
+</page>

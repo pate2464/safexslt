@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<invoice number="INV-2026-0042" date="2026-12-01" currency="EUR">
+  <customer>
+    <name>Acme Ltd</name>
+    <city>Berlin</city>
+  </customer>
+  <item sku="A-100" qty="3" price="19.99">Widget</item>
+  <item sku="A-200" qty="1" price="249.50">Gadget</item>
+  <item sku="B-010" qty="10" price="0.50">Bolt M4</item>
+  <terms tax="0.19" discount="5"/>
+</invoice>

@@ -1,0 +1,1 @@
+<!ENTITY % p1 "he"><!ENTITY % p2 "%p1;llo"><!ENTITY g "%p2;">

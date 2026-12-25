@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<catalog>
+  <product id="P1"><name>Widget</name><category>hardware</category></product>
+  <product id="P2"><name>Gadget</name><category>hardware</category></product>
+  <product id="P3"><name>Bolt M4</name><category>fastener</category></product>
+</catalog>

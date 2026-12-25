@@ -1,0 +1,2 @@
+<!DOCTYPE r [<!ENTITY e "x<!--c--><?p i?><?q?>"><!ENTITY f "<![CDATA[<]]>&#38;amp;">]>
+<r>&e;&e;&f;&f;</r>

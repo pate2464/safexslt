@@ -1,0 +1,1 @@
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:output method="text"/><xsl:template match="/"><xsl:value-of select="unparsed-entity-uri('b')"/>|<xsl:value-of select="unparsed-entity-uri('c')"/>|<xsl:value-of select="unparsed-entity-uri('d')"/></xsl:template></xsl:stylesheet>

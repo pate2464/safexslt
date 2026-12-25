@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<refentry id="demo"><refentryinfo><title>Demo Manual</title><productname>demo</productname><date>2026-01-02</date></refentryinfo>
+  <refmeta><refentrytitle>demo</refentrytitle><manvolnum>1</manvolnum></refmeta>
+  <refnamediv><refname>demo</refname><refpurpose>show a man page</refpurpose></refnamediv>
+  <refsynopsisdiv><cmdsynopsis><command>demo</command><arg choice="opt">-v</arg><arg choice="plain" rep="repeat"><replaceable>file</replaceable></arg></cmdsynopsis></refsynopsisdiv>
+  <refsect1><title>Description</title><para><command>demo</command> prints <emphasis>nothing</emphasis>. It's a "test" - really.</para></refsect1>
+  <refsect1><title>Options</title><variablelist><varlistentry><term><option>-v</option></term><listitem><para>Be verbose.</para></listitem></varlistentry></variablelist>
+    <screen>$ demo -v a\b</screen></refsect1>
+</refentry>

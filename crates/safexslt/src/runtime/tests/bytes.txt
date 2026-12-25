@@ -1,0 +1,1050 @@
+=== <a>\xc3\xa9 x\xe9y\xc3\xa9\x0a</b>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x79 0xC3 0xA9
+<a>é x
+       ^
+in.xml:2: parser error : Opening and ending tag mismatch: a line 1 and b
+</b>
+    ^
+=== <a b="\xe9"/>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x22 0x2F 0x3E
+<a b="
+      ^
+=== <a b="1" \xe9="2"/>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3D 0x22 0x32
+<a b="1" 
+         ^
+=== <a\xe9/>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+<a
+  ^
+=== <\xe9/>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+<
+ ^
+=== <a>\x0a <!-- c \xe9 -->\x0a</a>
+in.xml:2: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x20 0x2D 0x2D
+ <!-- c 
+        ^
+=== <a><!-- c \xe9 -- x --></a>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x20 0x2D 0x2D
+<a><!-- c 
+          ^
+in.xml:1: parser error : Comment must not contain '--' (double-hyphen)
+<a><!-- c 
+          ^
+=== <a><?p x\xe9?></a>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3F 0x3E 0x3C
+<a><?p x
+        ^
+=== <a><![CDATA[\xe9]]></a>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x5D 0x5D 0x3E
+<a><![CDATA[
+            ^
+=== <a/>\xe9
+in.xml:1: parser error : Extra content at the end of the document
+<a/>
+    ^
+=== <a/>\x0a<!--\xe9-->
+in.xml:2: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x2D 0x2D 0x3E
+<!--
+    ^
+=== <!--\xe9--><a/>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x2D 0x2D 0x3E
+<!--
+    ^
+=== <!DOCTYPE a [<!ENTITY x "\xe9">]><a>&x;</a>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x22 0x3E 0x5D
+<!DOCTYPE a [<!ENTITY x "
+                         ^
+in.xml:1: parser error : Entity 'x' not defined
+<!DOCTYPE a [<!ENTITY x "
+                         ^
+=== <!DOCTYPE a [<!ENTITY x "yy"><!-- \xe9-->]><a>&x;</a>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x2D 0x2D 0x3E
+<!DOCTYPE a [<!ENTITY x "yy"><!-- 
+                                  ^
+=== <!DOCTYPE a [<!ENTITY x "yyyyyyyy">]><a>&x;&x;\xe9<b></a>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3C 0x62 0x3E
+<!DOCTYPE a [<!ENTITY x "yyyyyyyy">]><a>&x;&x;
+                                              ^
+in.xml:1: parser error : Opening and ending tag mismatch: b line 1 and a
+<!DOCTYPE a [<!ENTITY x "yyyyyyyy">]><a>&x;&x;
+                                              ^
+in.xml:1: parser error : Premature end of data in tag a line 1
+<!DOCTYPE a [<!ENTITY x "yyyyyyyy">]><a>&x;&x;
+                                              ^
+=== <!DOCTYPE a [<!ENTITY x "yyyyyyyy">]><a>&x;\xe9&x;&n;</a>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x26 0x78 0x3B
+<!DOCTYPE a [<!ENTITY x "yyyyyyyy">]><a>&x;
+                                           ^
+in.xml:1: parser error : Entity 'n' not defined
+<!DOCTYPE a [<!ENTITY x "yyyyyyyy">]><a>&x;
+                                           ^
+=== <!DOCTYPE a [<!ENTITY % x "<!ELEMENT a ANY>">%x;<!ELEMENT b\xe9 ANY>]><a>&n;</a>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x20 0x41 0x4E
+<!DOCTYPE a [<!ENTITY % x "<!ELEMENT a ANY>">%x;<!ELEMENT b
+                                                           ^
+in.xml:1: parser error : Entity 'n' not defined
+<!DOCTYPE a [<!ENTITY % x "<!ELEMENT a ANY>">%x;<!ELEMENT b
+                                                           ^
+=== <!DOCTYPE \xe9><a/>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3E 0x3C 0x61
+<!DOCTYPE 
+          ^
+=== <a>\xe9
+in.xml:1: parser error : Incomplete UTF-8 sequence starting with E9
+<a>
+   ^
+in.xml:1: parser error : Premature end of data in tag a line 1
+<a>
+   ^
+=== <a>x\xc3
+in.xml:1: parser error : Incomplete UTF-8 sequence starting with C3
+<a>x
+    ^
+in.xml:1: parser error : Premature end of data in tag a line 1
+<a>x
+    ^
+=== <a/>\xc3
+in.xml:1: parser error : Extra content at the end of the document
+<a/>
+    ^
+=== <a/>\xe2\x82
+in.xml:1: parser error : Extra content at the end of the document
+<a/>
+    ^
+=== <a>\xe2\x82</a>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE2 0x82 0x3C 0x2F
+<a>
+   ^
+=== <a>\xef\xbf\xbe</a>
+in.xml:1: parser error : Char 0xFFFE out of allowed range
+<a>￾</a>
+   ^
+in.xml:1: parser error : PCDATA invalid Char value 65534
+<a>￾</a>
+   ^
+=== <a>x\x00y</a>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<a>x
+    ^
+in.xml:1: parser error : PCDATA invalid Char value 0
+<a>x
+    ^
+=== <a b="\x00"/>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<a b="
+      ^
+in.xml:1: parser error : AttValue: ' expected
+<a b="
+      ^
+in.xml:1: parser error : attributes construct error
+<a b="
+      ^
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<a b="
+      ^
+=== <a>x\x01y</a>
+in.xml:1: parser error : PCDATA invalid Char value 1
+<a>xy</a>
+    ^
+=== <a>\xef\xbf\xbf</a><b/>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a>￿</a><b/>
+   ^
+in.xml:1: parser error : PCDATA invalid Char value 65535
+<a>￿</a><b/>
+   ^
+in.xml:1: parser error : Extra content at the end of the document
+<a>￿</a><b/>
+          ^
+=== <a \x80="1"/>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0x80 0x3D 0x22 0x31
+<a 
+   ^
+in.xml:1: parser error : error parsing attribute name
+<a 
+   ^
+in.xml:1: parser error : internal error: xmlParseStartTag: problem parsing attributes
+
+<a 
+   ^
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<a 
+   ^
+in.xml:1: parser error : Extra content at the end of the document
+<a 
+   ^
+=== <a>\xe9</b></a>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3C 0x2F 0x62
+<a>
+   ^
+in.xml:1: parser error : Opening and ending tag mismatch: a line 1 and b
+<a>
+   ^
+in.xml:1: parser error : Extra content at the end of the document
+<a>
+   ^
+=== <a><b>\xe9</a>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3C 0x2F 0x61
+<a><b>
+      ^
+in.xml:1: parser error : Opening and ending tag mismatch: b line 1 and a
+<a><b>
+      ^
+in.xml:1: parser error : Premature end of data in tag a line 1
+<a><b>
+      ^
+=== \xef\xbb\xbf<a><b></a>
+in.xml:1: parser error : Opening and ending tag mismatch: b line 1 and a
+﻿<a><b></a>
+             ^
+in.xml:1: parser error : Premature end of data in tag a line 1
+﻿<a><b></a>
+             ^
+=== \xef\xbb\xbf\x0a<a><b></a>
+in.xml:2: parser error : Opening and ending tag mismatch: b line 2 and a
+<a><b></a>
+          ^
+in.xml:2: parser error : Premature end of data in tag a line 2
+<a><b></a>
+          ^
+=== \xef\xbb\xbf<a>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</b>
+in.xml:1: parser error : Opening and ending tag mismatch: a line 1 and b
+﻿<a>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</b>
+                                                                               ^
+=== \xef\xbb\xbf<a>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</b>
+in.xml:1: parser error : Opening and ending tag mismatch: a line 1 and b
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</b>
+                                                                               ^
+=== \xef\xbb\xbf
+in.xml:1: parser error : Start tag expected, '<' not found
+﻿
+^
+=== \xef\xbb\xbfx
+in.xml:1: parser error : Start tag expected, '<' not found
+﻿x
+   ^
+=== \xef\xbb\xbf<!DOCTYPE a [<!ELEMENT]><a/>
+in.xml:1: parser error : Space required after 'ELEMENT'
+﻿<!DOCTYPE a [<!ELEMENT]><a/>
+                         ^
+=== \xef\xbb\xbf<?xml version="1.0" encoding="utf-16"?><a/>
+in.xml:1: parser error : Document labelled UTF-16 but has UTF-8 content
+﻿<?xml version="1.0" encoding="utf-16"?><a/>
+                                        ^
+=== <?xml version="1.0" encoding="utf-16"?>\x0a<a>\xe9</a>
+in.xml:1: parser error : Document labelled UTF-16 but has UTF-8 content
+<?xml version="1.0" encoding="utf-16"?>
+                                     ^
+in.xml:2: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3C 0x2F 0x61
+<a>
+   ^
+=== <?xml version="1.0" encoding="UTF16" ?><a/>
+in.xml:1: parser error : Document labelled UTF-16 but has UTF-8 content
+<?xml version="1.0" encoding="UTF16" ?><a/>
+                                    ^
+=== <?xml version="1.0" encoding="utf-8"?>\x0d\x0a<a>\x0d\x0ax\x0d\xe9</a>
+in.xml:3: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3C 0x2F 0x61
+
+^
+=== <a>yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\xe9</a>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3C 0x2F 0x61
+yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+                                                                               ^
+=== <a>\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xe9</a>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3C 0x2F 0x61
+éééééééééééééééééééééééééééééééééééééééé
+                                                                               ^
+=== <a>\x09\xe9</a>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3C 0x2F 0x61
+<a>	
+   	^
+=== <a>\x0a\xe9\x0a</b>
+in.xml:2: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x0A 0x3C 0x2F
+
+^
+in.xml:3: parser error : Opening and ending tag mismatch: a line 1 and b
+</b>
+    ^
+=== <a>\xe9\x0a\xc3\xa9</b>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x0A 0xC3 0xA9
+<a>
+   ^
+in.xml:2: parser error : Opening and ending tag mismatch: a line 1 and b
+é</b>
+      ^
+=== <a xmlns:\xe9="x"/>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3D 0x22 0x78
+<a xmlns:
+         ^
+=== <a>]]>\xe9</a>
+in.xml:1: parser error : Sequence ']]>' not allowed in content
+<a>]]>
+   ^
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3C 0x2F 0x61
+<a>]]>
+      ^
+=== <a>\xe9]]></a>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x5D 0x5D 0x3E
+<a>
+   ^
+in.xml:1: parser error : Sequence ']]>' not allowed in content
+<a>
+   ^
+=== <a>&#0;\xe9</a>
+in.xml:1: parser error : xmlParseCharRef: invalid xmlChar value 0
+<a>&#0;
+       ^
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3C 0x2F 0x61
+<a>&#0;
+       ^
+=== <a><b c=\xe9/></a>
+in.xml:1: parser error : AttValue: " or ' expected
+<a><b c=
+        ^
+in.xml:1: parser error : internal error: xmlParseStartTag: problem parsing attributes
+
+<a><b c=
+        ^
+in.xml:1: parser error : Couldn't find end of Start Tag b line 1
+<a><b c=
+        ^
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x2F 0x3E 0x3C
+<a><b c=
+        ^
+=== <a>\xe9<b c=1/><d></a>
+in.xml:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3C 0x62 0x20
+<a>
+   ^
+in.xml:1: parser error : AttValue: " or ' expected
+<a>
+   ^
+in.xml:1: parser error : internal error: xmlParseStartTag: problem parsing attributes
+
+<a>
+   ^
+in.xml:1: parser error : Couldn't find end of Start Tag b line 1
+<a>
+   ^
+in.xml:1: parser error : Opening and ending tag mismatch: d line 1 and a
+<a>
+   ^
+in.xml:1: parser error : Premature end of data in tag a line 1
+<a>
+   ^
+=== <a/>\x00
+=== <a/>\x00x
+=== <a/>\x0a\x00<b/>
+=== \x00
+in.xml:1: parser error : Document is empty
+
+^
+=== \x00<a/>
+in.xml:1: parser error : Document is empty
+
+^
+=== <a>\x00</a>
+in.xml:1: parser error : Premature end of data in tag a line 1
+<a>
+   ^
+=== <a b="x\x00y"/>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<a b="x
+       ^
+in.xml:1: parser error : AttValue: ' expected
+<a b="x
+       ^
+in.xml:1: parser error : attributes construct error
+<a b="x
+       ^
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<a b="x
+       ^
+=== <a b="&amp;\x00y"/>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<a b="&amp;
+           ^
+in.xml:1: parser error : AttValue: ' expected
+<a b="&amp;
+           ^
+in.xml:1: parser error : attributes construct error
+<a b="&amp;
+           ^
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<a b="&amp;
+           ^
+=== <a \x00="1"/>
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<a 
+   ^
+=== <a\x00b="1"/>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<a
+  ^
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<a
+  ^
+=== <a><?p x\x00y?></a>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<a><?p x
+        ^
+in.xml:1: parser error : ParsePI: PI p never end ...
+<a><?p x
+        ^
+in.xml:1: parser error : Premature end of data in tag a line 1
+<a><?p x
+        ^
+=== <a><?p\x00y?></a>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<a><?p
+      ^
+in.xml:1: parser error : ParsePI: PI p space expected
+<a><?p
+      ^
+in.xml:1: parser error : Char 0x0 out of allowed range
+<a><?p
+      ^
+in.xml:1: parser error : ParsePI: PI p never end ...
+<a><?p
+      ^
+in.xml:1: parser error : Premature end of data in tag a line 1
+<a><?p
+      ^
+=== <a><!-- \x00 --></a>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<a><!-- 
+        ^
+in.xml:1: parser error : Comment not terminated
+<a><!-- 
+        ^
+in.xml:1: parser error : Premature end of data in tag a line 1
+<a><!-- 
+        ^
+=== <a><!--\x00 --></a>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<a><!--
+       ^
+in.xml:1: parser error : Comment not terminated
+<a><!--
+       ^
+in.xml:1: parser error : Premature end of data in tag a line 1
+<a><!--
+       ^
+=== <a><![CDATA[\x00]]></a>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<a><![CDATA[
+            ^
+in.xml:1: parser error : Unregistered error message
+<a><![CDATA[
+            ^
+in.xml:1: parser error : Premature end of data in tag a line 1
+<a><![CDATA[
+            ^
+=== <a><![CDATA[xyz\x00]]></a>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<a><![CDATA[xyz
+               ^
+in.xml:1: parser error : CData section not finished
+x
+<a><![CDATA[xyz
+               ^
+in.xml:1: parser error : Premature end of data in tag a line 1
+<a><![CDATA[xyz
+               ^
+=== <a></a\x00>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<a></a
+      ^
+in.xml:1: parser error : expected '>'
+<a></a
+      ^
+=== <a>&x\x00;</a>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<a>&x
+     ^
+in.xml:1: parser error : EntityRef: expecting ';'
+<a>&x
+     ^
+in.xml:1: parser error : Premature end of data in tag a line 1
+<a>&x
+     ^
+=== <a b=\x00"1"/>
+in.xml:1: parser error : AttValue: " or ' expected
+<a b=
+     ^
+in.xml:1: parser error : internal error: xmlParseStartTag: problem parsing attributes
+
+<a b=
+     ^
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<a b=
+     ^
+=== <a><\x00></a>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<a><
+    ^
+in.xml:1: parser error : StartTag: invalid element name
+<a><
+    ^
+in.xml:1: parser error : Premature end of data in tag a line 1
+<a><
+    ^
+=== <!DOCTYPE a [<!ENTITY x "\x00">]><a>&x;</a>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<!DOCTYPE a [<!ENTITY x "
+                         ^
+in.xml:1: parser error : EntityValue: " or ' expected
+<!DOCTYPE a [<!ENTITY x "
+                         ^
+in.xml:1: parser error : xmlParseEntityDecl: entity x not terminated
+<!DOCTYPE a [<!ENTITY x "
+                         ^
+=== <!DOCTYPE \x00a><a/>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<!DOCTYPE 
+          ^
+in.xml:1: parser error : xmlParseDocTypeDecl : no DOCTYPE name !
+<!DOCTYPE 
+          ^
+in.xml:1: parser error : DOCTYPE improperly terminated
+<!DOCTYPE 
+          ^
+in.xml:1: parser error : Start tag expected, '<' not found
+<!DOCTYPE 
+          ^
+=== <!DOCTYPE a [<!ELEMENT a\x00 ANY>]><a/>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<!DOCTYPE a [<!ELEMENT a
+                        ^
+in.xml:1: parser error : Space required after the element name
+<!DOCTYPE a [<!ELEMENT a
+                        ^
+in.xml:1: parser error : xmlParseElementDecl: 'EMPTY', 'ANY' or '(' expected
+<!DOCTYPE a [<!ELEMENT a
+                        ^
+in.xml:1: parser error : internal error: xmlParseInternalSubset: error detected in Markup declaration
+
+<!DOCTYPE a [<!ELEMENT a
+                        ^
+=== <!DOCTYPE a [\x00]><a/>
+in.xml:1: parser error : internal error: xmlParseInternalSubset: error detected in Markup declaration
+
+<!DOCTYPE a [
+             ^
+=== <a>\xc3\xa9\x00</a>
+in.xml:1: parser error : Char 0x0 out of allowed range
+<a>é
+     ^
+in.xml:1: parser error : PCDATA invalid Char value 0
+<a>é
+     ^
+=== <a/>\xef\xbf\xbf
+in.xml:1: parser error : Extra content at the end of the document
+<a/>￿
+    ^
+=== <a/>\xef\xbf\xbfx
+in.xml:1: parser error : Extra content at the end of the document
+<a/>￿x
+    ^
+=== <a/>\x0a\xef\xbf\xbf<b/>
+in.xml:2: parser error : Extra content at the end of the document
+￿<b/>
+^
+=== \xef\xbf\xbf
+in.xml:1: parser error : Start tag expected, '<' not found
+￿
+^
+=== \xef\xbf\xbf<a/>
+in.xml:1: parser error : Start tag expected, '<' not found
+￿<a/>
+^
+=== <a>\xef\xbf\xbf</a>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a>￿</a>
+   ^
+in.xml:1: parser error : PCDATA invalid Char value 65535
+<a>￿</a>
+   ^
+=== <a b="x\xef\xbf\xbfy"/>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a b="x￿y"/>
+       ^
+in.xml:1: parser error : invalid character in attribute value
+<a b="x￿y"/>
+       ^
+in.xml:1: parser error : attributes construct error
+<a b="x￿y"/>
+       ^
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<a b="x￿y"/>
+       ^
+in.xml:1: parser error : Extra content at the end of the document
+<a b="x￿y"/>
+       ^
+=== <a b="&amp;\xef\xbf\xbfy"/>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a b="&amp;￿y"/>
+           ^
+in.xml:1: parser error : invalid character in attribute value
+<a b="&amp;￿y"/>
+           ^
+in.xml:1: parser error : attributes construct error
+<a b="&amp;￿y"/>
+           ^
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<a b="&amp;￿y"/>
+           ^
+in.xml:1: parser error : Extra content at the end of the document
+<a b="&amp;￿y"/>
+           ^
+=== <a \xef\xbf\xbf="1"/>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a ￿="1"/>
+   ^
+in.xml:1: parser error : error parsing attribute name
+<a ￿="1"/>
+   ^
+in.xml:1: parser error : internal error: xmlParseStartTag: problem parsing attributes
+
+<a ￿="1"/>
+   ^
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<a ￿="1"/>
+   ^
+in.xml:1: parser error : Extra content at the end of the document
+<a ￿="1"/>
+   ^
+=== <a\xef\xbf\xbfb="1"/>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a￿b="1"/>
+  ^
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a￿b="1"/>
+  ^
+in.xml:1: parser error : error parsing attribute name
+<a￿b="1"/>
+  ^
+in.xml:1: parser error : internal error: xmlParseStartTag: problem parsing attributes
+
+<a￿b="1"/>
+  ^
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<a￿b="1"/>
+  ^
+in.xml:1: parser error : Extra content at the end of the document
+<a￿b="1"/>
+  ^
+=== <a><?p x\xef\xbf\xbfy?></a>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a><?p x￿y?></a>
+        ^
+in.xml:1: parser error : ParsePI: PI p never end ...
+<a><?p x￿y?></a>
+        ^
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a><?p x￿y?></a>
+        ^
+in.xml:1: parser error : PCDATA invalid Char value 65535
+<a><?p x￿y?></a>
+        ^
+=== <a><?p\xef\xbf\xbfy?></a>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a><?p￿y?></a>
+      ^
+in.xml:1: parser error : ParsePI: PI p space expected
+<a><?p￿y?></a>
+      ^
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a><?p￿y?></a>
+      ^
+in.xml:1: parser error : ParsePI: PI p never end ...
+<a><?p￿y?></a>
+      ^
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a><?p￿y?></a>
+      ^
+in.xml:1: parser error : PCDATA invalid Char value 65535
+<a><?p￿y?></a>
+      ^
+=== <a><!-- \xef\xbf\xbf --></a>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a><!-- ￿ --></a>
+        ^
+in.xml:1: parser error : xmlParseComment: invalid xmlChar value 65535
+<a><!-- ￿ --></a>
+        ^
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a><!-- ￿ --></a>
+        ^
+in.xml:1: parser error : PCDATA invalid Char value 65535
+<a><!-- ￿ --></a>
+        ^
+=== <a><!--\xef\xbf\xbf --></a>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a><!--￿ --></a>
+       ^
+in.xml:1: parser error : xmlParseComment: invalid xmlChar value 65535
+<a><!--￿ --></a>
+       ^
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a><!--￿ --></a>
+       ^
+in.xml:1: parser error : PCDATA invalid Char value 65535
+<a><!--￿ --></a>
+       ^
+=== <a><![CDATA[\xef\xbf\xbf]]></a>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a><![CDATA[￿]]></a>
+            ^
+in.xml:1: parser error : Unregistered error message
+<a><![CDATA[￿]]></a>
+            ^
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a><![CDATA[￿]]></a>
+            ^
+in.xml:1: parser error : PCDATA invalid Char value 65535
+<a><![CDATA[￿]]></a>
+            ^
+in.xml:1: parser error : Sequence ']]>' not allowed in content
+<a><![CDATA[￿]]></a>
+               ^
+=== <a><![CDATA[xyz\xef\xbf\xbf]]></a>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a><![CDATA[xyz￿]]></a>
+               ^
+in.xml:1: parser error : CData section not finished
+x
+<a><![CDATA[xyz￿]]></a>
+               ^
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a><![CDATA[xyz￿]]></a>
+               ^
+in.xml:1: parser error : PCDATA invalid Char value 65535
+<a><![CDATA[xyz￿]]></a>
+               ^
+in.xml:1: parser error : Sequence ']]>' not allowed in content
+<a><![CDATA[xyz￿]]></a>
+                  ^
+=== <a></a\xef\xbf\xbf>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a></a￿>
+      ^
+in.xml:1: parser error : expected '>'
+<a></a￿>
+      ^
+in.xml:1: parser error : Extra content at the end of the document
+<a></a￿>
+      ^
+=== <a>&x\xef\xbf\xbf;</a>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a>&x￿;</a>
+     ^
+in.xml:1: parser error : EntityRef: expecting ';'
+<a>&x￿;</a>
+     ^
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a>&x￿;</a>
+     ^
+in.xml:1: parser error : PCDATA invalid Char value 65535
+<a>&x￿;</a>
+     ^
+=== <a b=\xef\xbf\xbf"1"/>
+in.xml:1: parser error : AttValue: " or ' expected
+<a b=￿"1"/>
+     ^
+in.xml:1: parser error : internal error: xmlParseStartTag: problem parsing attributes
+
+<a b=￿"1"/>
+     ^
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<a b=￿"1"/>
+     ^
+in.xml:1: parser error : Extra content at the end of the document
+<a b=￿"1"/>
+     ^
+=== <a><\xef\xbf\xbf></a>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a><￿></a>
+    ^
+in.xml:1: parser error : StartTag: invalid element name
+<a><￿></a>
+    ^
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a><￿></a>
+    ^
+in.xml:1: parser error : PCDATA invalid Char value 65535
+<a><￿></a>
+    ^
+=== <!DOCTYPE a [<!ENTITY x "\xef\xbf\xbf">]><a>&x;</a>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<!DOCTYPE a [<!ENTITY x "￿">]><a>&x;</a>
+                         ^
+in.xml:1: parser error : EntityValue: " or ' expected
+<!DOCTYPE a [<!ENTITY x "￿">]><a>&x;</a>
+                         ^
+in.xml:1: parser error : xmlParseEntityDecl: entity x not terminated
+<!DOCTYPE a [<!ENTITY x "￿">]><a>&x;</a>
+                         ^
+=== <!DOCTYPE \xef\xbf\xbfa><a/>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<!DOCTYPE ￿a><a/>
+          ^
+in.xml:1: parser error : xmlParseDocTypeDecl : no DOCTYPE name !
+<!DOCTYPE ￿a><a/>
+          ^
+in.xml:1: parser error : DOCTYPE improperly terminated
+<!DOCTYPE ￿a><a/>
+          ^
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<!DOCTYPE ￿a><a/>
+             ^
+in.xml:1: parser error : Start tag expected, '<' not found
+<!DOCTYPE ￿a><a/>
+             ^
+=== <!DOCTYPE a [<!ELEMENT a\xef\xbf\xbf ANY>]><a/>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<!DOCTYPE a [<!ELEMENT a￿ ANY>]><a/>
+                        ^
+in.xml:1: parser error : Space required after the element name
+<!DOCTYPE a [<!ELEMENT a￿ ANY>]><a/>
+                        ^
+in.xml:1: parser error : xmlParseElementDecl: 'EMPTY', 'ANY' or '(' expected
+<!DOCTYPE a [<!ELEMENT a￿ ANY>]><a/>
+                        ^
+in.xml:1: parser error : internal error: xmlParseInternalSubset: error detected in Markup declaration
+
+<!DOCTYPE a [<!ELEMENT a￿ ANY>]><a/>
+                        ^
+=== <!DOCTYPE a [\xef\xbf\xbf]><a/>
+in.xml:1: parser error : internal error: xmlParseInternalSubset: error detected in Markup declaration
+
+<!DOCTYPE a [￿]><a/>
+             ^
+=== <a>\xc3\xa9\xef\xbf\xbf</a>
+in.xml:1: parser error : Char 0xFFFF out of allowed range
+<a>é￿</a>
+     ^
+in.xml:1: parser error : PCDATA invalid Char value 65535
+<a>é￿</a>
+     ^
+=== <a/>\x01
+in.xml:1: parser error : Extra content at the end of the document
+<a/>
+    ^
+=== <a/>\x01x
+in.xml:1: parser error : Extra content at the end of the document
+<a/>x
+    ^
+=== <a/>\x0a\x01<b/>
+in.xml:2: parser error : Extra content at the end of the document
+<b/>
+^
+=== \x01
+in.xml:1: parser error : Start tag expected, '<' not found
+
+^
+=== \x01<a/>
+in.xml:1: parser error : Start tag expected, '<' not found
+<a/>
+^
+=== <a>\x01</a>
+in.xml:1: parser error : PCDATA invalid Char value 1
+<a></a>
+   ^
+=== <a b="x\x01y"/>
+in.xml:1: parser error : invalid character in attribute value
+<a b="xy"/>
+       ^
+in.xml:1: parser error : attributes construct error
+<a b="xy"/>
+       ^
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<a b="xy"/>
+       ^
+in.xml:1: parser error : Extra content at the end of the document
+<a b="xy"/>
+       ^
+=== <a b="&amp;\x01y"/>
+in.xml:1: parser error : invalid character in attribute value
+<a b="&amp;y"/>
+           ^
+in.xml:1: parser error : attributes construct error
+<a b="&amp;y"/>
+           ^
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<a b="&amp;y"/>
+           ^
+in.xml:1: parser error : Extra content at the end of the document
+<a b="&amp;y"/>
+           ^
+=== <a \x01="1"/>
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<a ="1"/>
+   ^
+in.xml:1: parser error : Extra content at the end of the document
+<a ="1"/>
+   ^
+=== <a\x01b="1"/>
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<ab="1"/>
+  ^
+in.xml:1: parser error : Extra content at the end of the document
+<ab="1"/>
+  ^
+=== <a><?p x\x01y?></a>
+in.xml:1: parser error : ParsePI: PI p never end ...
+<a><?p xy?></a>
+        ^
+in.xml:1: parser error : PCDATA invalid Char value 1
+<a><?p xy?></a>
+        ^
+=== <a><?p\x01y?></a>
+in.xml:1: parser error : ParsePI: PI p space expected
+<a><?py?></a>
+      ^
+in.xml:1: parser error : ParsePI: PI p never end ...
+<a><?py?></a>
+      ^
+in.xml:1: parser error : PCDATA invalid Char value 1
+<a><?py?></a>
+      ^
+=== <a><!-- \x01 --></a>
+in.xml:1: parser error : xmlParseComment: invalid xmlChar value 1
+<a><!--  --></a>
+        ^
+in.xml:1: parser error : PCDATA invalid Char value 1
+<a><!--  --></a>
+        ^
+=== <a><!--\x01 --></a>
+in.xml:1: parser error : xmlParseComment: invalid xmlChar value 1
+<a><!-- --></a>
+       ^
+in.xml:1: parser error : PCDATA invalid Char value 1
+<a><!-- --></a>
+       ^
+=== <a><![CDATA[\x01]]></a>
+in.xml:1: parser error : Unregistered error message
+<a><![CDATA[]]></a>
+            ^
+in.xml:1: parser error : PCDATA invalid Char value 1
+<a><![CDATA[]]></a>
+            ^
+in.xml:1: parser error : Sequence ']]>' not allowed in content
+<a><![CDATA[]]></a>
+             ^
+=== <a><![CDATA[xyz\x01]]></a>
+in.xml:1: parser error : CData section not finished
+x
+<a><![CDATA[xyz]]></a>
+               ^
+in.xml:1: parser error : PCDATA invalid Char value 1
+<a><![CDATA[xyz]]></a>
+               ^
+in.xml:1: parser error : Sequence ']]>' not allowed in content
+<a><![CDATA[xyz]]></a>
+                ^
+=== <a></a\x01>
+in.xml:1: parser error : expected '>'
+<a></a>
+      ^
+in.xml:1: parser error : Extra content at the end of the document
+<a></a>
+      ^
+=== <a>&x\x01;</a>
+in.xml:1: parser error : EntityRef: expecting ';'
+<a>&x;</a>
+     ^
+in.xml:1: parser error : PCDATA invalid Char value 1
+<a>&x;</a>
+     ^
+=== <a b=\x01"1"/>
+in.xml:1: parser error : AttValue: " or ' expected
+<a b="1"/>
+     ^
+in.xml:1: parser error : internal error: xmlParseStartTag: problem parsing attributes
+
+<a b="1"/>
+     ^
+in.xml:1: parser error : Couldn't find end of Start Tag a line 1
+<a b="1"/>
+     ^
+in.xml:1: parser error : Extra content at the end of the document
+<a b="1"/>
+     ^
+=== <a><\x01></a>
+in.xml:1: parser error : StartTag: invalid element name
+<a><></a>
+    ^
+in.xml:1: parser error : PCDATA invalid Char value 1
+<a><></a>
+    ^
+=== <!DOCTYPE a [<!ENTITY x "\x01">]><a>&x;</a>
+in.xml:1: parser error : EntityValue: " or ' expected
+<!DOCTYPE a [<!ENTITY x "">]><a>&x;</a>
+                         ^
+in.xml:1: parser error : xmlParseEntityDecl: entity x not terminated
+<!DOCTYPE a [<!ENTITY x "">]><a>&x;</a>
+                         ^
+=== <!DOCTYPE \x01a><a/>
+in.xml:1: parser error : xmlParseDocTypeDecl : no DOCTYPE name !
+<!DOCTYPE a><a/>
+          ^
+in.xml:1: parser error : DOCTYPE improperly terminated
+<!DOCTYPE a><a/>
+          ^
+in.xml:1: parser error : Start tag expected, '<' not found
+<!DOCTYPE a><a/>
+           ^
+=== <!DOCTYPE a [<!ELEMENT a\x01 ANY>]><a/>
+in.xml:1: parser error : Space required after the element name
+<!DOCTYPE a [<!ELEMENT a ANY>]><a/>
+                        ^
+in.xml:1: parser error : xmlParseElementDecl: 'EMPTY', 'ANY' or '(' expected
+<!DOCTYPE a [<!ELEMENT a ANY>]><a/>
+                        ^
+in.xml:1: parser error : internal error: xmlParseInternalSubset: error detected in Markup declaration
+
+<!DOCTYPE a [<!ELEMENT a ANY>]><a/>
+                        ^
+=== <!DOCTYPE a [\x01]><a/>
+in.xml:1: parser error : internal error: xmlParseInternalSubset: error detected in Markup declaration
+
+<!DOCTYPE a []><a/>
+             ^
+=== <a>\xc3\xa9\x01</a>
+in.xml:1: parser error : PCDATA invalid Char value 1
+<a>é</a>
+     ^

@@ -1,0 +1,3 @@
+<?xml version="1.0"?>
+<!DOCTYPE res SYSTEM "res.dtd" [<!ENTITY img SYSTEM "a.png" NDATA png>]>
+<res><p>hi</p></res>

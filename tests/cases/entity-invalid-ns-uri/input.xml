@@ -1,0 +1,4 @@
+<!DOCTYPE doc [
+<!ENTITY e "<root xmlns:p='a b'/>">
+]>
+<doc>&e;</doc>

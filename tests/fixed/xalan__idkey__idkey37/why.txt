@@ -1,0 +1,2 @@
+24
+XSLT 5.2 and XPath 4.1: a pattern matches what its expression selects, and id() takes a list of ids.

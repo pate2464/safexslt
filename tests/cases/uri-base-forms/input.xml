@@ -1,0 +1,1 @@
+<r><a xml:base="sub/x"/><b xml:base="sub\x"/><c xml:base="urn:sub/x"/><d xml:base="sub/b.xml#zz"/><e xml:base="a b"/><f xml:base="sub%2Fq"/><g xml:base="sub/."/><h xml:base="./sub//..///sub/zz"/></r>

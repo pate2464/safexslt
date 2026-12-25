@@ -1,0 +1,2 @@
+20
+XSLT 12.3 refers to DecimalFormat of the JDK 1.1: infinity is one character, with the prefix and the suffix applied.

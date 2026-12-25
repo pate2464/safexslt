@@ -1,0 +1,2 @@
+21
+EXSLT date:add and XML Schema part 2, appendix E: the time zone of the result is the one of the date, or none.

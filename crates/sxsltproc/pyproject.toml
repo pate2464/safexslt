@@ -1,0 +1,38 @@
+# The Python wheel: it installs the program `sxsltproc` and needs no Python code of its own to run it.
+#   uvx maturin build --release -m crates/sxsltproc/Cargo.toml
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "safexslt"
+description = "Memory-safe XSLT 1.0 processor: sxsltproc, a replacement for xsltproc"
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE"]
+keywords = ["xslt", "xml", "exslt", "xsltproc", "libxslt"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Rust",
+    "Topic :: Text Processing :: Markup :: XML",
+]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/pate2464/safexslt"
+Documentation = "https://github.com/pate2464/safexslt/tree/main/docs/guide"
+Issues = "https://github.com/pate2464/safexslt/issues"
+Changelog = "https://github.com/pate2464/safexslt/blob/main/CHANGELOG.md"
+
+[tool.maturin]
+bindings = "bin"
+python-source = "python"
+module-name = "safexslt"
+strip = true
+locked = true

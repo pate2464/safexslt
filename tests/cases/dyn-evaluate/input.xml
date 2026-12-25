@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<doc>
+  <a>1</a>
+  <b>2</b>
+  <c>3</c>
+  <!-- The string-value of this element IS the expression dyn:evaluate is
+       handed, so the expression refers to itself: the recursion budget runs
+       out and the innermost call answers an empty node-set. -->
+  <e>dyn:evaluate(.)</e>
+</doc>

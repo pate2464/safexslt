@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!DOCTYPE test [
+<!ATTLIST doc id ID #IMPLIED>
+<!ATTLIST p id ID #IMPLIED>
+<!ATTLIST other id ID #IMPLIED>
+]>
+<test>
+  <doc id="d1"><p id="p1">hello</p><title>foo</title><p id="p2">goodbye</p></doc>
+  <other id="o1">x</other>
+</test>

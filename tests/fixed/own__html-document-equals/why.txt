@@ -1,0 +1,2 @@
+23
+XPath 3.4 and 5.1: the string-value of the document is all its text, so it is equal to ab.

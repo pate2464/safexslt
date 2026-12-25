@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:key name="k" match="val" use="current()/@k"/><xsl:template match="/"><result><xsl:value-of select="key('k','one')"/><xsl:text>|</xsl:text><xsl:value-of select="count(key('k','one'))"/></result></xsl:template></xsl:stylesheet>

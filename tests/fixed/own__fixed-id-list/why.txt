@@ -1,0 +1,2 @@
+24
+XPath 4.1: the argument is split into a whitespace-separated list of tokens; XSLT 5.2: a pattern matches what the expression selects.

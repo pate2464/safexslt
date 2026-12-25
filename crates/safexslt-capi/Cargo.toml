@@ -1,0 +1,27 @@
+[package]
+name = "safexslt-capi"
+description = "libxslt-compatible C ABI (drop-in libxslt.so / xslt.dll) on top of safexslt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+# A library for C programs: it comes as a package or from source, not from crates.io.
+publish = false
+# Defining a variadic C function (`xsltTransformError`) is stable since 1.99.
+rust-version = "1.99"
+
+[lib]
+name = "xslt"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Correct the mistakes of libxslt unless SAFEXSLT_MODE=exact is set: for the second package.
+fixed = []
+
+[dependencies]
+safexslt = { path = "../safexslt" }
+
+# The C ABI layer is the ONLY place unsafe code is allowed. Keep every unsafe
+# block small and documented with a `// SAFETY:` comment.
+[lints.rust]
+unsafe_code = "allow"

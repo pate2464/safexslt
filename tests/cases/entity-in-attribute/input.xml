@@ -1,0 +1,7 @@
+<!DOCTYPE r [
+  <!ENTITY e " e&#9;&#38;#10;&f; ">
+  <!ENTITY f "f&#13; ">
+  <!ENTITY t "T<i/>">
+  <!ATTLIST r n NMTOKENS #IMPLIED>
+]>
+<r n=" &e; b &f;" c=" &e; b"><b><![CDATA[]]>&t;</b><c>&t;</c></r>

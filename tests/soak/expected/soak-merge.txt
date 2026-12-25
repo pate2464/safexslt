@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<merged currency="EUR">
+  <products>
+    <product id="P3">
+      <name>Bolt M4</name>
+      <category>fastener</category>
+      <price>unknown</price>
+    </product>
+    <product id="P2">
+      <name>Gadget</name>
+      <category>hardware</category>
+      <price>249.50</price>
+    </product>
+    <product id="P1">
+      <name>Widget</name>
+      <category>hardware</category>
+      <price>19.99</price>
+    </product>
+  </products>
+  <orphans>
+    <orphan sku="P1">19.99</orphan>
+    <orphan sku="P2">249.50</orphan>
+    <orphan sku="P4">9.99</orphan>
+  </orphans>
+</merged>

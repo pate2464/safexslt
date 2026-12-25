@@ -1,0 +1,1 @@
+<!ENTITY % p7 SYSTEM "p7.ent">%p7;

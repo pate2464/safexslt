@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<book lang="en"><bookinfo><title>A Sample Book</title><copyright><year>2026</year><holder>Example</holder></copyright></bookinfo>
+  <preface><title>Preface</title><para>Hello.</para></preface>
+  <part><title>Part A</title>
+    <chapter id="c1"><title>One</title><para>Text<indexterm><primary>text</primary></indexterm>.</para>
+      <figure id="f1"><title>A picture</title><mediaobject><imageobject><imagedata fileref="p.png"/></imageobject>
+        <textobject><phrase>pic</phrase></textobject></mediaobject></figure></chapter>
+    <chapter id="c2"><title>Two</title><para>See <xref linkend="c1"/>, <xref linkend="f1"/> and <xref linkend="g-x"/>.</para>
+      <variablelist><varlistentry><term>key</term><listitem><para>value</para></listitem></varlistentry></variablelist></chapter></part>
+  <appendix><title>Extra</title><para>More.</para></appendix>
+  <glossary><title>Glossary</title><glossentry id="g-x"><glossterm>X</glossterm><glossdef><para>Unknown.</para></glossdef></glossentry></glossary>
+  <index/>
+</book>

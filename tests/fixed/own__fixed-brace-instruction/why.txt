@@ -1,0 +1,2 @@
+8
+XSLT 7.6.2: the same error in the attribute of an instruction, also if it has no opening brace.

@@ -1,0 +1,2 @@
+19
+XSLT 12.3: zero-digit is the first of ten characters for the digits, here the Arabic ones.

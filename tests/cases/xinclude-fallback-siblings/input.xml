@@ -1,0 +1,1 @@
+<doc xmlns:xi="http://www.w3.org/2003/XInclude">before<xi:include href="missing.xml">mid<xi:fallback><p>fb</p></xi:fallback>after</xi:include>end</doc>

@@ -1,0 +1,2 @@
+The inner document's file lands in this directory: git cannot track an empty
+directory, so this placeholder keeps sub/ in the repository.

@@ -1,0 +1,2 @@
+2
+XPath 4.4: 1e2 is no number, so it is NaN, sorted like abc, which stands before it in the input.

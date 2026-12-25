@@ -1,0 +1,1 @@
+<!ENTITY % p12 SYSTEM "p12.ent">%p12;

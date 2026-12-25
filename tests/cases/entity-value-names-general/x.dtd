@@ -1,0 +1,1 @@
+<!ENTITY u SYSTEM "np.ent" NDATA png><!ENTITY g "a%u;b">

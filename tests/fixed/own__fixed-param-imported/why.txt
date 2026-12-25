@@ -1,0 +1,2 @@
+10
+The guide of xsltproc: --param sets parameters. The variable a of the imported stylesheet is none; b is a parameter in the main stylesheet, which hides the variable.

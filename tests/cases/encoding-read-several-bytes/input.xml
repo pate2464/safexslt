@@ -1,0 +1,32 @@
+<q>
+  <f h="big5-hkscs.xml"/>
+  <f h="euc-tw.xml"/>
+  <f h="johab.xml"/>
+  <f h="euc-jp-ms.xml"/>
+  <f h="euc-jisx0213.xml"/>
+  <f h="shift_jisx0213.xml"/>
+  <f h="ibm932.xml"/>
+  <f h="ibm943.xml"/>
+  <f h="ibm930.xml"/>
+  <f h="ibm933.xml"/>
+  <f h="ibm935.xml"/>
+  <f h="ibm937.xml"/>
+  <f h="ibm939.xml"/>
+  <f h="ibm1364.xml"/>
+  <f h="ibm1371.xml"/>
+  <f h="ibm1388.xml"/>
+  <f h="ibm1390.xml"/>
+  <f h="ibm1399.xml"/>
+  <f h="iso-2022-kr.xml"/>
+  <f h="iso-2022-cn.xml"/>
+  <f h="iso-2022-cn-ext.xml"/>
+  <f h="iso-2022-jp-2.xml"/>
+  <f h="iso-2022-jp-3.xml"/>
+  <f h="utf-7.xml"/>
+  <f h="utf-7-imap.xml"/>
+  <f h="utf-32be.xml"/>
+  <f h="utf-32be-named.xml"/>
+  <f h="utf-32le.xml"/>
+  <f h="utf-32-mark.xml"/>
+  <f h="wrong-euc-tw.xml"/>
+</q>

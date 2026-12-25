@@ -1,0 +1,2810 @@
+=== - <html><head><title>x</title></head>\x0a<body>\x0a<nav class="a">x</nav>\x0a<section>\x0a<p>a</p></section></body></html>\x0a
+i.html:3: HTML parser error : Tag nav invalid
+<nav class="a">x</nav>
+              ^
+i.html:4: HTML parser error : Tag section invalid
+<section>
+        ^
+=== - <a><b></a>\x0a\x0a
+i.html:1: HTML parser error : Opening and ending tag mismatch: a and b
+<a><b></a>
+          ^
+=== - <p>a</b></p>\x0a
+i.html:1: HTML parser error : Unexpected end tag : b
+<p>a</b></p>
+        ^
+=== - <div><span>x</div></span>\x0a
+i.html:1: HTML parser error : Unexpected end tag : span
+<div><span>x</div></span>
+                         ^
+=== - <p>x</p foo>y\x0a
+i.html:1: HTML parser error : End tag : expected '>'
+<p>x</p foo>y
+        ^
+=== - <p a=1 a=2 A=3>x</p>\x0a
+i.html:1: HTML parser error : Attribute a redefined
+<p a=1 a=2 A=3>x</p>
+          ^
+i.html:1: HTML parser error : Attribute a redefined
+<p a=1 a=2 A=3>x</p>
+              ^
+=== - <p\x0a
+i.html:2: HTML parser error : Couldn't find end of Start Tag p
+
+^
+i.html:2: parser error : Memory allocation failed
+
+^
+=== - <p a='x>\x0a
+i.html:2: HTML parser error : AttValue: ' expected
+
+^
+i.html:2: HTML parser error : Couldn't find end of Start Tag p
+
+^
+i.html:2: parser error : Memory allocation failed
+
+^
+=== - <p a="x>y\x0a
+i.html:2: HTML parser error : AttValue: " expected
+
+^
+i.html:2: HTML parser error : Couldn't find end of Start Tag p
+
+^
+i.html:2: parser error : Memory allocation failed
+
+^
+=== - <p a=>x\x0a
+=== - <p a = b c d=e/>x\x0a
+=== - <html><head></head><body><html><head><body>x</body></body></html>\x0a
+i.html:1: HTML parser error : htmlParseStartTag: misplaced <html> tag
+<html><head></head><body><html><head><body>x</body></body></html>
+                              ^
+i.html:1: HTML parser error : htmlParseStartTag: misplaced <head> tag
+<html><head></head><body><html><head><body>x</body></body></html>
+                                    ^
+i.html:1: HTML parser error : htmlParseStartTag: misplaced <body> tag
+<html><head></head><body><html><head><body>x</body></body></html>
+                                          ^
+=== - <body><body><body>x\x0a
+i.html:1: HTML parser error : htmlParseStartTag: misplaced <body> tag
+<body><body><body>x
+           ^
+i.html:1: HTML parser error : htmlParseStartTag: misplaced <body> tag
+<body><body><body>x
+                 ^
+=== - <p>a & b &foo &amp &amp; &nbsp &#x41 &#65 &#x110000; &#0; &#xD800; &#; &#x;</p>\x0a
+i.html:1: HTML parser error : htmlParseEntityRef: no name
+<p>a & b &foo &amp &amp; &nbsp &#x41 &#65 &#x110000; &#0; &#xD800; &#; &#x;</p>
+      ^
+i.html:1: HTML parser error : htmlParseEntityRef: expecting ';'
+<p>a & b &foo &amp &amp; &nbsp &#x41 &#65 &#x110000; &#0; &#xD800; &#; &#x;</p>
+             ^
+i.html:1: HTML parser error : htmlParseEntityRef: expecting ';'
+<p>a & b &foo &amp &amp; &nbsp &#x41 &#65 &#x110000; &#0; &#xD800; &#; &#x;</p>
+                  ^
+i.html:1: HTML parser error : htmlParseEntityRef: expecting ';'
+<p>a & b &foo &amp &amp; &nbsp &#x41 &#65 &#x110000; &#0; &#xD800; &#; &#x;</p>
+                              ^
+i.html:1: HTML parser error : htmlParseCharRef: missing semicolon
+<p>a & b &foo &amp &amp; &nbsp &#x41 &#65 &#x110000; &#0; &#xD800; &#; &#x;</p>
+                                    ^
+i.html:1: HTML parser error : htmlParseCharRef: missing semicolon
+<p>a & b &foo &amp &amp; &nbsp &#x41 &#65 &#x110000; &#0; &#xD800; &#; &#x;</p>
+                                         ^
+i.html:1: HTML parser error : htmlParseCharRef: value too large
+<p>a & b &foo &amp &amp; &nbsp &#x41 &#65 &#x110000; &#0; &#xD800; &#; &#x;</p>
+                                                    ^
+i.html:1: HTML parser error : htmlParseCharRef: invalid xmlChar value 0
+<p>a & b &foo &amp &amp; &nbsp &#x41 &#65 &#x110000; &#0; &#xD800; &#; &#x;</p>
+                                                         ^
+i.html:1: HTML parser error : htmlParseCharRef: invalid xmlChar value 55296
+<p>a & b &foo &amp &amp; &nbsp &#x41 &#65 &#x110000; &#0; &#xD800; &#; &#x;</p>
+                                                                  ^
+i.html:1: HTML parser error : htmlParseCharRef: invalid xmlChar value 0
+<p>a & b &foo &amp &amp; &nbsp &#x41 &#65 &#x110000; &#0; &#xD800; &#; &#x;</p>
+                                                                      ^
+i.html:1: HTML parser error : htmlParseCharRef: invalid xmlChar value 0
+<p>a & b &foo &amp &amp; &nbsp &#x41 &#65 &#x110000; &#0; &#xD800; &#; &#x;</p>
+                                                                           ^
+=== - <p a="&foo;&bar &#x41 &">x</p>\x0a
+i.html:1: HTML parser error : htmlParseEntityRef: expecting ';'
+<p a="&foo;&bar &#x41 &">x</p>
+               ^
+i.html:1: HTML parser error : htmlParseCharRef: missing semicolon
+<p a="&foo;&bar &#x41 &">x</p>
+                     ^
+i.html:1: HTML parser error : htmlParseEntityRef: no name
+<p a="&foo;&bar &#x41 &">x</p>
+                       ^
+=== - <!-- a\x0a
+i.html:2: HTML parser error : Comment not terminated 
+<!-- 
+
+^
+=== - <!-->x\x0a
+i.html:1: HTML parser error : Comment abruptly ended
+<!-->x
+    ^
+=== - <!--->x\x0a
+i.html:1: HTML parser error : Comment abruptly ended
+<!--->x
+     ^
+=== - <!-- a --!>x\x0a
+i.html:1: HTML parser error : Comment incorrectly closed by '--!>'
+<!-- a --!>x
+          ^
+=== - <!-- a -- b -->x\x0a
+=== - <!foo>x\x0a
+i.html:1: HTML parser error : Incorrectly opened comment
+<!foo>x
+^
+=== - <!>x\x0a
+i.html:1: HTML parser error : Incorrectly opened comment
+<!>x
+^
+=== - <![CDATA[x]]>y\x0a
+i.html:1: HTML parser error : Incorrectly opened comment
+<![CDATA[x]]>y
+^
+=== - <?pi\x0a
+i.html:2: HTML parser error : ParsePI: PI pi never end ...
+
+^
+=== - <?pi x?>y\x0a
+=== - <?pi>y\x0a
+=== - <? x>y\x0a
+i.html:1: HTML parser error : PI is not started correctly
+<? x>y
+  ^
+=== - <?pi+x>y\x0a
+i.html:1: HTML parser error : ParsePI: PI pi space expected
+<?pi+x>y
+    ^
+=== - <!DOCTYPE>x\x0a
+i.html:1: HTML parser error : htmlParseDocTypeDecl : no DOCTYPE name !
+<!DOCTYPE>x
+         ^
+=== - <!DOCTYPE html PUBLIC>x\x0a
+i.html:1: HTML parser error : Space required after 'PUBLIC'
+<!DOCTYPE html PUBLIC>x
+                     ^
+i.html:1: HTML parser error : PubidLiteral " or ' expected
+<!DOCTYPE html PUBLIC>x
+                     ^
+i.html:1: HTML parser error : htmlParseExternalID: PUBLIC, no Public Identifier
+<!DOCTYPE html PUBLIC>x
+                     ^
+=== - <!DOCTYPE html PUBLIC "a">x\x0a
+=== - <!DOCTYPE html PUBLIC "a{" "b">x\x0a
+i.html:1: HTML parser error : Invalid char in PubidLiteral 0x7B
+<!DOCTYPE html PUBLIC "a{" "b">x
+                        ^
+i.html:1: HTML parser error : htmlParseExternalID: PUBLIC, no Public Identifier
+<!DOCTYPE html PUBLIC "a{" "b">x
+                          ^
+=== - <!DOCTYPE html PUBLIC"a" "b">x\x0a
+i.html:1: HTML parser error : Space required after 'PUBLIC'
+<!DOCTYPE html PUBLIC"a" "b">x
+                     ^
+=== - <!DOCTYPE html SYSTEM>x\x0a
+i.html:1: HTML parser error : Space required after 'SYSTEM'
+<!DOCTYPE html SYSTEM>x
+                     ^
+i.html:1: HTML parser error : SystemLiteral " or ' expected
+<!DOCTYPE html SYSTEM>x
+                     ^
+i.html:1: HTML parser error : htmlParseExternalID: SYSTEM, no URI
+<!DOCTYPE html SYSTEM>x
+                     ^
+=== - <!DOCTYPE html SYSTEM"a">x\x0a
+i.html:1: HTML parser error : Space required after 'SYSTEM'
+<!DOCTYPE html SYSTEM"a">x
+                     ^
+=== - <!DOCTYPE html SYSTEM "a>x\x0a
+i.html:2: HTML parser error : Unfinished SystemLiteral
+
+^
+i.html:2: HTML parser error : htmlParseExternalID: SYSTEM, no URI
+
+^
+i.html:2: HTML parser error : DOCTYPE improperly terminated
+
+^
+=== - <!DOCTYPE html foo>x\x0a
+i.html:1: HTML parser error : DOCTYPE improperly terminated
+<!DOCTYPE html foo>x
+               ^
+=== - <p>x</p><!DOCTYPE html>y\x0a
+i.html:1: HTML parser error : Misplaced DOCTYPE declaration
+<p>x</p><!DOCTYPE html>y
+        ^
+=== - \x0a
+i.html:2: HTML parser error : Document is empty
+
+^
+=== -   \x0a \x0a
+i.html:3: HTML parser error : Document is empty
+
+^
+=== - x\x01y<b>\x02</b><!-- \x03 --><?a \x04?><script>\x05</script>\x0a
+i.html:1: HTML parser error : Invalid char in CDATA 0x1
+xy<b></b><!--  --><?a ?><script></script>
+ ^
+i.html:1: HTML parser error : Invalid char in CDATA 0x2
+xy<b></b><!--  --><?a ?><script></script>
+      ^
+i.html:1: HTML parser error : Invalid char in comment 0x3
+xy<b></b><!--  --><?a ?><script></script>
+                   ^
+i.html:1: HTML parser error : Invalid char in processing instruction 0x4
+xy<b></b><!--  --><?a ?><script></script>
+                         ^
+i.html:1: HTML parser error : Invalid char in CDATA 0x5
+xy<b></b><!--  --><?a ?><script></script>
+                                    ^
+=== - <p\x01>x\x0a
+i.html:1: HTML parser error : error parsing attribute name
+<p>x
+  ^
+=== - </>x\x0a
+=== - </p>x\x0a
+i.html:1: HTML parser error : Unexpected end tag : p
+</p>x
+    ^
+=== - < p>x\x0a
+=== - <1>x\x0a
+=== - <p <b>x</b>\x0a
+i.html:1: HTML parser error : error parsing attribute name
+<p <b>x</b>
+   ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<p <b>x</b>
+           ^
+=== - <p "a">x\x0a
+i.html:1: HTML parser error : error parsing attribute name
+<p "a">x
+   ^
+=== - <script>a</b>c</script>\x0a
+i.html:1: HTML parser error : Unexpected end tag : b
+<script>a</b>c</script>
+             ^
+=== - <script>a\x0a
+=== - <foo/><foo a="1"/>\x0a
+i.html:1: HTML parser error : Tag foo invalid
+<foo/><foo a="1"/>
+    ^
+i.html:1: HTML parser error : Tag foo invalid
+<foo/><foo a="1"/>
+                ^
+=== - <br></br><br/>x\x0a
+i.html:1: HTML parser error : Unexpected end tag : br
+<br></br><br/>x
+         ^
+=== - <table><tr><td>a<tr><td>b</table></td>\x0a
+i.html:1: HTML parser error : Unexpected end tag : td
+<table><tr><td>a<tr><td>b</table></td>
+                                      ^
+=== - <ul><li>a<li>b</ul>\x0a
+=== - <svg viewBox="0 0 1 1"><path d="M0"/></svg>\x0a
+i.html:1: HTML parser error : Tag svg invalid
+<svg viewBox="0 0 1 1"><path d="M0"/></svg>
+                      ^
+i.html:1: HTML parser error : Tag path invalid
+<svg viewBox="0 0 1 1"><path d="M0"/></svg>
+                                   ^
+=== - <p>a\x0a\x0a\x0a</b>\x0a\x0a</i>\x0a
+i.html:4: HTML parser error : Unexpected end tag : b
+</b>
+    ^
+i.html:6: HTML parser error : Unexpected end tag : i
+</i>
+    ^
+=== - <p>\xc3\xa9</p><nav>\xc3\xbc</nav>\x0a
+i.html:1: HTML parser error : Tag nav invalid
+Ã©</p><nav>Ã¼</nav>
+            ^
+=== - <nav>\xc3\xa9</nav><main>\xc3\xa9</main>\x0a
+i.html:1: HTML parser error : Tag nav invalid
+<nav>é</nav><main>é</main>
+    ^
+i.html:1: HTML parser error : Tag main invalid
+Ã©</nav><main>Ã©</main>
+               ^
+=== - <meta charset="utf-8"><nav>\xc3\xa9</nav>\x0a
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="utf-8"><nav>é</nav>
+                          ^
+=== - <meta charset="foo"><nav>\xc3\xa9</nav>\x0a
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+<meta charset="foo"><nav>é</nav>
+                   ^
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="foo"><nav>é</nav>
+                        ^
+=== - <meta charset="iso-8859-1"><nav>\xc3\xa9</nav><nav>\x0a
+i.html:1: HTML parser error : Tag nav invalid
+><nav>Ã©</nav><nav>
+     ^
+i.html:1: HTML parser error : Tag nav invalid
+><nav>Ã©</nav><nav>
+                    ^
+=== - <meta charset="utf-16"><nav>\xc3\xa9</nav>\x0a
+i.html:1: HTML parser error : htmlCheckEncoding: wrong encoding meta
+<meta charset="utf-16"><nav>é</nav>
+                      ^
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="utf-16"><nav>é</nav>
+                           ^
+=== - <meta http-equiv="Content-Type" content="text/html; charset=utf-8"><nav>\xc3\xa9</nav>\x0a
+i.html:1: HTML parser error : Tag nav invalid
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"><nav>é</nav>
+                                                                       ^
+=== - <nav>\xc3\xa9</nav><meta charset="utf-8"><nav>\xc3\xa9</nav>\x0a
+i.html:1: HTML parser error : Tag nav invalid
+<nav>é</nav><meta charset="utf-8"><nav>é</nav>
+    ^
+i.html:1: HTML parser error : Tag nav invalid
+><nav>Ã©</nav>
+     ^
+=== - <nav>\xc3\xa9</nav><meta charset="foo"><nav>\xc3\xa9</nav>\x0a
+i.html:1: HTML parser error : Tag nav invalid
+<nav>é</nav><meta charset="foo"><nav>é</nav>
+    ^
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+Ã©</nav><meta charset="foo"><nav>Ã©</nav>
+                             ^
+i.html:1: HTML parser error : Tag nav invalid
+><nav>Ã©</nav>
+     ^
+=== - \xef\xbb\xbf<nav>\xc3\xa9</nav>\x0a
+i.html:1: HTML parser error : Tag nav invalid
+﻿<nav>é</nav>
+       ^
+=== - <nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/>\x0a
+i.html:1: HTML parser error : Tag nav invalid
+<nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><n
+    ^
+i.html:1: HTML parser error : Tag nav invalid
+<nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><n
+          ^
+i.html:1: HTML parser error : Tag nav invalid
+<nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><n
+                ^
+i.html:1: HTML parser error : Tag nav invalid
+<nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><n
+                      ^
+i.html:1: HTML parser error : Tag nav invalid
+<nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><n
+                            ^
+i.html:1: HTML parser error : Tag nav invalid
+<nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><n
+                                  ^
+i.html:1: HTML parser error : Tag nav invalid
+<nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><n
+                                        ^
+i.html:1: HTML parser error : Tag nav invalid
+<nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><n
+                                              ^
+i.html:1: HTML parser error : Tag nav invalid
+<nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><n
+                                                    ^
+i.html:1: HTML parser error : Tag nav invalid
+<nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><n
+                                                          ^
+i.html:1: HTML parser error : Tag nav invalid
+<nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><n
+                                                                ^
+i.html:1: HTML parser error : Tag nav invalid
+<nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><n
+                                                                      ^
+i.html:1: HTML parser error : Tag nav invalid
+<nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><n
+                                                                            ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+i.html:1: HTML parser error : Tag nav invalid
+av/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav/><nav
+                                                                               ^
+=== - <p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</b>yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\x0a
+i.html:1: HTML parser error : Unexpected end tag : b
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</b>
+                                                                               ^
+=== - <p>\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9</b>\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\xc3\xa9\x0a
+i.html:1: HTML parser error : Unexpected end tag : b
+Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©</b>
+                                                                               ^
+=== - \x09<p>\x09</b>\x0a
+i.html:1: HTML parser error : Unexpected end tag : b
+	<p>	</b>
+	   	    ^
+=== - <p>x</p>\x0d\x0a\x0d\x0a</b>\x0d\x0a\x0a
+i.html:3: HTML parser error : Unexpected end tag : b
+</b>
+    ^
+=== - <a:b c:d="1">x</a:b>\x0a
+i.html:1: HTML parser error : Tag a:b invalid
+<a:b c:d="1">x</a:b>
+            ^
+=== - <form><form></form></form>\x0a
+i.html:1: HTML parser error : Unexpected end tag : form
+<form><form></form></form>
+                          ^
+=== - <b><i>x</b></i>\x0a
+i.html:1: HTML parser error : Opening and ending tag mismatch: b and i
+<b><i>x</b></i>
+           ^
+i.html:1: HTML parser error : Unexpected end tag : i
+<b><i>x</b></i>
+               ^
+=== - <h1><h2>x</h1></h2>\x0a
+i.html:1: HTML parser error : Unexpected end tag : h2
+<h1><h2>x</h1></h2>
+                   ^
+=== - <p a\x00b>x\x0a
+i.html:1: HTML parser error : Couldn't find end of Start Tag p
+<p a
+    ^
+i.html:1: parser error : Memory allocation failed
+<p a
+    ^
+=== - x\x00y</b>\x0a
+i.html:1: HTML parser error : Char 0x0 out of allowed range
+x
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+x
+ ^
+=== - <p>a\x00\x00b</p></i>\x0a
+i.html:1: HTML parser error : Char 0x0 out of allowed range
+<p>a
+    ^
+i.html:1: HTML parser error : Char 0x0 out of allowed range
+<p>a
+    ^
+i.html:1: HTML parser error : Unexpected end tag : i
+<p>a
+    ^
+=== - </html>x\x0a
+i.html:1: HTML parser error : Unexpected end tag : html
+</html>x
+       ^
+=== - <html></html></html>\x0a
+i.html:1: HTML parser error : Unexpected end tag : html
+<html></html></html>
+                    ^
+=== - <html><body></body></html><p>x</p></body>\x0a
+i.html:1: HTML parser error : Unexpected end tag : body
+<html><body></body></html><p>x</p></body>
+                                         ^
+=== - <head><nav></head>\x0a
+i.html:1: HTML parser error : Tag nav invalid
+<head><nav></head>
+          ^
+=== - <title><b>x</b></title>\x0a
+=== - <textarea></nav></textarea>\x0a
+i.html:1: HTML parser error : Unexpected end tag : nav
+<textarea></nav></textarea>
+                ^
+=== - <p><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b>\x0a
+i.html:1: parser error : Excessive depth in document: 256 use XML_PARSE_HUGE option
+<b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b
+                                                                               ^
+=== - <style></p></style><style>\x0a
+i.html:1: HTML parser error : Unexpected end tag : p
+<style></p></style><style>
+           ^
+=== - <a b<c>x</a>\x0a
+i.html:1: HTML parser error : error parsing attribute name
+<a b<c>x</a>
+    ^
+=== - <p a='"' b="'" c=d"e f>x\x0a
+=== - <option>a<option>b</select>\x0a
+i.html:1: HTML parser error : Unexpected end tag : select
+<option>a<option>b</select>
+                           ^
+=== - &\x0a
+i.html:1: HTML parser error : htmlParseEntityRef: no name
+&
+ ^
+=== - &;\x0a
+i.html:1: HTML parser error : htmlParseEntityRef: no name
+&;
+ ^
+=== - <p title=a&b;c>x\x0a
+=== - <p/ a>x\x0a
+i.html:1: HTML parser error : error parsing attribute name
+<p/ a>x
+  ^
+=== - <p /a>x\x0a
+i.html:1: HTML parser error : error parsing attribute name
+<p /a>x
+   ^
+=== - <p>x</p\x0a
+i.html:2: HTML parser error : End tag : expected '>'
+
+^
+=== - </p x="1"\x0a
+i.html:1: HTML parser error : End tag : expected '>'
+</p x="1"
+    ^
+i.html:2: HTML parser error : Unexpected end tag : p
+
+^
+=== - <select><p>x</select>\x0a
+=== utf-8 <nav>\xc3\xa9</nav>\x0a
+i.html:1: HTML parser error : Tag nav invalid
+<nav>é</nav>
+    ^
+=== iso-8859-1 <nav>\xc3\xa9</nav><meta charset="foo">\x0a
+i.html:1: HTML parser error : Tag nav invalid
+<nav>Ã©</nav><meta charset="foo">
+    ^
+=== - <html/><p>x</p>\x0a
+i.html:1: parser error : Memory allocation failed
+<html/><p>x</p>
+       ^
+=== - <html/>x\x0a
+i.html:1: parser error : Memory allocation failed
+<html/>x
+       ^
+=== - <html foo\x0a
+i.html:2: HTML parser error : Couldn't find end of Start Tag html
+
+^
+i.html:2: parser error : Memory allocation failed
+
+^
+=== - <p/>x\x0a
+=== - <html></html><p>x</p>\x0a
+=== - <html><head>x\x0a
+=== - <html><head/>x<p>y\x0a
+=== - <html\x00><p>\x0a
+i.html:1: HTML parser error : Couldn't find end of Start Tag html
+<html
+     ^
+i.html:1: parser error : Memory allocation failed
+<html
+     ^
+=== - <br/>x\x0a
+=== - </html/>x\x0a
+i.html:1: HTML parser error : End tag : expected '>'
+</html/>x
+      ^
+i.html:1: HTML parser error : Unexpected end tag : html
+</html/>x
+        ^
+=== - <html><body/><p>x</p></html>\x0a
+=== - <head/>x<head/><nav>\x0a
+i.html:1: HTML parser error : htmlParseStartTag: misplaced <head> tag
+<head/>x<head/><nav>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+<head/>x<head/><nav>
+                   ^
+=== - <p><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b></i><nav>x\x0a
+i.html:1: parser error : Excessive depth in document: 256 use XML_PARSE_HUGE option
+<b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b><b
+                                                                               ^
+=== - <!DOCTYPE html/><html/><nav>\x0a
+i.html:1: HTML parser error : DOCTYPE improperly terminated
+<!DOCTYPE html/><html/><nav>
+              ^
+i.html:1: parser error : Memory allocation failed
+<!DOCTYPE html/><html/><nav>
+                       ^
+=== - <p id="a">x</p>\x0a<b id="a">y</b><nav id="a">\x0a
+i.html:2: element b: validity error : ID a already defined
+<b id="a">y</b><nav id="a">
+         ^
+i.html:2: element nav: validity error : ID a already defined
+<b id="a">y</b><nav id="a">
+                          ^
+i.html:2: HTML parser error : Tag nav invalid
+<b id="a">y</b><nav id="a">
+                          ^
+=== - <a name="x">c</a><p name="x"><a name="x" id="x">d</a>\x0a
+i.html:1: element a: validity error : ID x already defined
+<a name="x">c</a><p name="x"><a name="x" id="x">d</a>
+                                               ^
+i.html:1: element a: validity error : ID x already defined
+<a name="x">c</a><p name="x"><a name="x" id="x">d</a>
+                                               ^
+=== - <p xml:id="1a">x</p><p xml:id=" b ">y</p><p xml:id="c d" id="c d">\x0a
+i.html:1: validity error : xml:id : attribute value 1a is not an NCName
+<p xml:id="1a">x</p><p xml:id=" b ">y</p><p xml:id="c d" id="c d">
+              ^
+i.html:1: validity error : xml:id : attribute value c d is not an NCName
+<p xml:id="1a">x</p><p xml:id=" b ">y</p><p xml:id="c d" id="c d">
+                                                                 ^
+i.html:1: element p: validity error : ID c d already defined
+<p xml:id="1a">x</p><p xml:id=" b ">y</p><p xml:id="c d" id="c d">
+                                                                 ^
+=== - <p id="">x</p><p id="">y</p><p id><p id>\x0a
+=== - <p xml:id="">z</p>\x0a
+i.html:1: validity error : xml:id : attribute value  is not an NCName
+<p xml:id="">z</p>
+            ^
+=== - <p id="a" id="a">z</p>\x0a
+i.html:1: HTML parser error : Attribute id redefined
+<p id="a" id="a">z</p>
+                ^
+=== - <p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a">\x0a
+i.html:1: element p: validity error : ID a already defined
+<p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a">
+                   ^
+i.html:1: element p: validity error : ID a already defined
+<p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a">
+                             ^
+i.html:1: element p: validity error : ID a already defined
+<p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a">
+                                       ^
+i.html:1: element p: validity error : ID a already defined
+<p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a">
+                                                 ^
+i.html:1: element p: validity error : ID a already defined
+<p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a">
+                                                           ^
+i.html:1: element p: validity error : ID a already defined
+<p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a">
+                                                                     ^
+i.html:1: element p: validity error : ID a already defined
+<p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a">
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+i.html:1: element p: validity error : ID a already defined
+><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"><p id="a"
+                                                                               ^
+=== - <html id="q"><body id="q"><html id="q">\x0a
+i.html:1: element body: validity error : ID q already defined
+<html id="q"><body id="q"><html id="q">
+                         ^
+i.html:1: HTML parser error : htmlParseStartTag: misplaced <html> tag
+<html id="q"><body id="q"><html id="q">
+                               ^
+=== - <p id="\xc3\xa9">x</p><i\x0aid="\xc3\xa9"\x0a>y</i>\x0a
+i.html:3: element i: validity error : ID Ã© already defined
+>y</i>
+^
+=== - <nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+<nav>x
+    ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b>
+             ^
+=== - <nav>x\xe9y</nav></b><nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+<nav>x
+    ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><nav>xéy</nav></b>
+                 ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+                                ^
+=== - <meta charset="utf-8"><nav>x\xe9y</nav></b><nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="utf-8"><nav>x
+                          ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<meta charset="utf-8"><nav>x
+                            ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b><nav>xéy</nav></b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><nav>xéy</nav></b>
+                 ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+                                ^
+=== - <meta charset="utf-8"><nav>\xc3\xa9</nav></b><nav>x\xe9y</nav></b><nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="utf-8"><nav>é</nav></b><nav>x
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><nav>é</nav></b><nav>x
+                                       ^
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="utf-8"><nav>é</nav></b><nav>x
+                                           ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<meta charset="utf-8"><nav>é</nav></b><nav>x
+                                             ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b><nav>xéy</nav></b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><nav>xéy</nav></b>
+                 ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+                                ^
+=== - <meta charset="utf-8">\x0a<nav>\xc3\xa9</nav></b>\x0a<nav>x\xe9y</nav></b>\x0a<nav>x\xe9y</nav></b>
+i.html:2: HTML parser error : Tag nav invalid
+<nav>é</nav></b>
+    ^
+i.html:2: HTML parser error : Unexpected end tag : b
+<nav>é</nav></b>
+                 ^
+i.html:3: HTML parser error : Tag nav invalid
+<nav>x
+    ^
+i.html:3: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<nav>x
+      ^
+i.html:3: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b>
+ ^
+i.html:3: HTML parser error : Unexpected end tag : b
+éy</nav></b>
+             ^
+i.html:4: HTML parser error : Tag nav invalid
+<nav>xéy</nav></b>
+    ^
+i.html:4: HTML parser error : Unexpected end tag : b
+<nav>xéy</nav></b>
+                   ^
+=== - \xef\xbb\xbf<nav>\xc3\xa9</nav></b><nav>x\xe9y</nav></b><nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+﻿<nav>é</nav></b><nav>x
+       ^
+i.html:1: HTML parser error : Unexpected end tag : b
+﻿<nav>é</nav></b><nav>x
+                    ^
+i.html:1: HTML parser error : Tag nav invalid
+﻿<nav>é</nav></b><nav>x
+                        ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+﻿<nav>é</nav></b><nav>x
+                          ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b><nav>xéy</nav></b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><nav>xéy</nav></b>
+                 ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+                                ^
+=== - \xef\xbb\xbf<nav>\xc3\xa9</nav></b><meta charset="foo"><nav>x\xe9y</nav></b><nav>
+i.html:1: HTML parser error : Tag nav invalid
+﻿<nav>é</nav></b><meta charset="foo"><nav>x
+       ^
+i.html:1: HTML parser error : Unexpected end tag : b
+﻿<nav>é</nav></b><meta charset="foo"><nav>x
+                    ^
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+﻿<nav>é</nav></b><meta charset="foo"><nav>x
+                                       ^
+i.html:1: HTML parser error : Tag nav invalid
+﻿<nav>é</nav></b><meta charset="foo"><nav>x
+                                            ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+﻿<nav>é</nav></b><meta charset="foo"><nav>x
+                                              ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b><nav>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><nav>
+                 ^
+=== - \xef\xbb\xbf<nav>x\xe9y</nav></b><meta charset="foo"><nav>x\xe9y</nav></b><nav>
+i.html:1: HTML parser error : Tag nav invalid
+﻿<nav>x
+       ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+﻿<nav>x
+         ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+             ^
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+éy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+                                ^
+i.html:1: HTML parser error : Tag nav invalid
+><nav>xéy</nav></b><nav>
+     ^
+i.html:1: HTML parser error : Unexpected end tag : b
+><nav>xéy</nav></b><nav>
+                    ^
+i.html:1: HTML parser error : Tag nav invalid
+><nav>xéy</nav></b><nav>
+                        ^
+=== - <!DOCTYPE html><nav>x\xe9y</nav></b><meta charset="utf-8"><nav>\xc3\xa9</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+<!DOCTYPE html><nav>x
+                   ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><meta charset="utf-8"><nav>Ã©</nav></b>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+><nav>Ã©</nav></b>
+     ^
+i.html:1: HTML parser error : Unexpected end tag : b
+><nav>Ã©</nav></b>
+                    ^
+=== - <p a="\xe9">x</b>
+i.html:1: HTML parser error : Unexpected end tag : b
+é">x</b>
+         ^
+=== - <p \xe9="1">x</b>
+i.html:1: HTML parser error : error parsing attribute name
+<p 
+   ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<p 
+   ^
+=== - <p\xe9>x</b>
+i.html:1: HTML parser error : error parsing attribute name
+<p
+  ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<p
+  ^
+=== - <!--\xe9--></b>
+i.html:1: HTML parser error : Unexpected end tag : b
+é--></b>
+         ^
+=== - <?a \xe9></b>
+i.html:1: HTML parser error : Unexpected end tag : b
+é></b>
+       ^
+=== - <script>\xe9</script></b>
+i.html:1: HTML parser error : Unexpected end tag : b
+é</script></b>
+               ^
+=== - <!DOCTYPE \xe9></b>
+i.html:1: HTML parser error : htmlParseDocTypeDecl : no DOCTYPE name !
+é></b>
+  ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é></b>
+       ^
+=== - <!DOCTYPE html PUBLIC "\xe9\xe8" "\xe9">x</b>
+i.html:1: HTML parser error : Invalid char in PubidLiteral 0xE9
+<!DOCTYPE html PUBLIC "
+                       ^
+i.html:1: HTML parser error : Invalid char in PubidLiteral 0xE8
+<!DOCTYPE html PUBLIC "
+                       ^
+i.html:1: HTML parser error : htmlParseExternalID: PUBLIC, no Public Identifier
+<!DOCTYPE html PUBLIC "
+                       ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<!DOCTYPE html PUBLIC "
+                       ^
+=== - </p \xe9></b>
+i.html:1: HTML parser error : End tag : expected '>'
+</p 
+    ^
+i.html:1: HTML parser error : Unexpected end tag : p
+</p 
+    ^
+i.html:1: HTML parser error : Unexpected end tag : b
+</p 
+    ^
+=== - <!\xe9></b>
+i.html:1: HTML parser error : Incorrectly opened comment
+<!
+^
+i.html:1: HTML parser error : Unexpected end tag : b
+<!
+  ^
+=== - <meta charset="utf-8"><p a="\xe9">x</b>
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<meta charset="utf-8"><p a="
+                            ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é">x</b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é">x</b>
+         ^
+=== - <meta charset="utf-8"><p \xe9="1">x</b>
+i.html:1: HTML parser error : error parsing attribute name
+<meta charset="utf-8"><p 
+                         ^
+i.html:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3D 0x22 0x31
+<meta charset="utf-8"><p 
+                         ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><p 
+                         ^
+=== - <meta charset="utf-8"><p b \xe9\xe9c>x</b>
+i.html:1: HTML parser error : error parsing attribute name
+<meta charset="utf-8"><p b 
+                           ^
+i.html:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0xE9 0x63 0x3E
+<meta charset="utf-8"><p b 
+                           ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><p b 
+                           ^
+=== - <meta charset="utf-8"></b \xe9>x</b>
+i.html:1: HTML parser error : End tag : expected '>'
+<meta charset="utf-8"></b 
+                          ^
+i.html:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3E 0x78 0x3C
+<meta charset="utf-8"></b 
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"></b 
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"></b 
+                          ^
+=== - <meta charset="utf-8"><!foo \xe9>x</b>
+i.html:1: HTML parser error : Incorrectly opened comment
+<meta charset="utf-8"><!foo 
+                      ^
+i.html:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3E 0x78 0x3C
+<meta charset="utf-8"><!foo 
+                            ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><!foo 
+                            ^
+=== - <meta charset="utf-8"><p>x\xe9</b><p>\xe9\xe9
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<meta charset="utf-8"><p>x
+                          ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é</b><p>éé
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é</b><p>éé
+      ^
+=== - <p>&\xe9;</b>
+i.html:1: HTML parser error : htmlParseEntityRef: no name
+é;</b>
+  ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é;</b>
+       ^
+=== - <meta charset="utf-8"><p a="\xe9
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<meta charset="utf-8"><p a="
+                            ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é
+ ^
+i.html:1: HTML parser error : AttValue: " expected
+é
+  ^
+i.html:1: HTML parser error : Couldn't find end of Start Tag p
+é
+  ^
+i.html:1: parser error : Memory allocation failed
+é
+  ^
+=== - \xe9
+=== - <p>x\xe9
+=== - <nav>\xe9 CHARSET=bogus <nav>x</b>
+i.html:1: HTML parser error : Tag nav invalid
+<nav>
+    ^
+i.html:1: HTML parser error : Tag nav invalid
+é CHARSET=bogus <nav>x</b>
+                     ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é CHARSET=bogus <nav>x</b>
+                           ^
+=== - <nav>\xe9 CHARSET=utf-8 <nav>x</b>
+i.html:1: HTML parser error : Tag nav invalid
+<nav>
+    ^
+i.html:1: HTML parser error : Tag nav invalid
+é CHARSET=utf-8 <nav>x</b>
+                     ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é CHARSET=utf-8 <nav>x</b>
+                           ^
+=== - <nav>\xe9 CHARSET=iso-8859-2 <nav>x</b><meta charset="foo"><nav>
+i.html:1: HTML parser error : Tag nav invalid
+<nav>
+    ^
+i.html:1: HTML parser error : Tag nav invalid
+é CHARSET=iso-8859-2 <nav>x</b><meta charset="foo"><nav>
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é CHARSET=iso-8859-2 <nav>x</b><meta charset="foo"><nav>
+                                ^
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+é CHARSET=iso-8859-2 <nav>x</b><meta charset="foo"><nav>
+                                                   ^
+i.html:1: HTML parser error : Tag nav invalid
+><nav>
+     ^
+=== - <meta charset="iso-8859-2"><nav>\xe9</b><meta charset="foo"><nav>
+i.html:1: HTML parser error : Tag nav invalid
+><nav>é</b><meta charset="foo"><nav>
+     ^
+i.html:1: HTML parser error : Unexpected end tag : b
+><nav>é</b><meta charset="foo"><nav>
+            ^
+i.html:1: HTML parser error : Tag nav invalid
+><nav>é</b><meta charset="foo"><nav>
+                                    ^
+=== - <meta charset="ascii"><nav>x</b>
+i.html:1: HTML parser error : Tag nav invalid
+><nav>x</b>
+     ^
+i.html:1: HTML parser error : Unexpected end tag : b
+><nav>x</b>
+           ^
+=== - <meta charset="utf-16le"><nav>x</b>
+i.html:1: HTML parser error : Couldn't find end of Start Tag meta
+㰾慮㹶㱸戯
+^
+=== - <meta charset="ucs-4"><nav>x</b>
+i.html:1: HTML parser error : htmlCheckEncoding: wrong encoding meta
+<meta charset="ucs-4"><nav>x</b>
+                     ^
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="ucs-4"><nav>x</b>
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="ucs-4"><nav>x</b>
+                                ^
+=== - \xff\xfe<\x00n\x00a\x00v\x00>\x00\xe9\x00<\x00/\x00n\x00a\x00v\x00>\x00<\x00/\x00b\x00>\x00
+i.html:1: HTML parser error : Tag nav invalid
+<nav>é</nav></b>
+    ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<nav>é</nav></b>
+                 ^
+=== - \xff\xfe<\x00n\x00a\x00v\x00>\x00\xe9\x00<\x00/\x00n\x00a\x00v\x00>\x00<\x00m\x00e\x00t\x00a\x00 \x00c\x00h\x00a\x00r\x00s\x00e\x00t\x00=\x00"\x00f\x00o\x00o\x00"\x00>\x00<\x00n\x00a\x00v\x00>\x00<\x00/\x00b\x00>\x00
+i.html:1: HTML parser error : Tag nav invalid
+<nav>é</nav><meta charset="foo"><nav></b>
+    ^
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+<nav>é</nav><meta charset="foo"><nav></b>
+                                ^
+i.html:1: HTML parser error : Tag nav invalid
+><nav></b>
+     ^
+i.html:1: HTML parser error : Unexpected end tag : b
+><nav></b>
+          ^
+=== - \xfe\xff\x00<\x00n\x00a\x00v\x00>\x00\xe9\x00<\x00/\x00n\x00a\x00v\x00>\x00<\x00/\x00b\x00>
+i.html:1: HTML parser error : Tag nav invalid
+<nav>é</nav></b>
+    ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<nav>é</nav></b>
+                 ^
+=== - <p>\x0d\x0a\xe9</b>\x0d\x0a</i>\x0d\x0a
+i.html:2: HTML parser error : Unexpected end tag : b
+é</b>
+      ^
+i.html:3: HTML parser error : Unexpected end tag : i
+</i>
+    ^
+=== utf-8 <nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+<nav>x
+    ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<nav>x
+      ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b>
+             ^
+=== utf-8 <nav>x\xe9y</nav></b><nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+<nav>x
+    ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<nav>x
+      ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b><nav>xéy</nav></b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><nav>xéy</nav></b>
+                 ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+                                ^
+=== utf-8 <meta charset="utf-8"><nav>x\xe9y</nav></b><nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="utf-8"><nav>x
+                          ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<meta charset="utf-8"><nav>x
+                            ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b><nav>xéy</nav></b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><nav>xéy</nav></b>
+                 ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+                                ^
+=== utf-8 <meta charset="utf-8"><nav>\xc3\xa9</nav></b><nav>x\xe9y</nav></b><nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="utf-8"><nav>é</nav></b><nav>x
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><nav>é</nav></b><nav>x
+                                       ^
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="utf-8"><nav>é</nav></b><nav>x
+                                           ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<meta charset="utf-8"><nav>é</nav></b><nav>x
+                                             ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b><nav>xéy</nav></b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><nav>xéy</nav></b>
+                 ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+                                ^
+=== utf-8 <meta charset="utf-8">\x0a<nav>\xc3\xa9</nav></b>\x0a<nav>x\xe9y</nav></b>\x0a<nav>x\xe9y</nav></b>
+i.html:2: HTML parser error : Tag nav invalid
+<nav>é</nav></b>
+    ^
+i.html:2: HTML parser error : Unexpected end tag : b
+<nav>é</nav></b>
+                 ^
+i.html:3: HTML parser error : Tag nav invalid
+<nav>x
+    ^
+i.html:3: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<nav>x
+      ^
+i.html:3: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b>
+ ^
+i.html:3: HTML parser error : Unexpected end tag : b
+éy</nav></b>
+             ^
+i.html:4: HTML parser error : Tag nav invalid
+<nav>xéy</nav></b>
+    ^
+i.html:4: HTML parser error : Unexpected end tag : b
+<nav>xéy</nav></b>
+                   ^
+=== utf-8 \xef\xbb\xbf<nav>\xc3\xa9</nav></b><nav>x\xe9y</nav></b><nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+﻿<nav>é</nav></b><nav>x
+       ^
+i.html:1: HTML parser error : Unexpected end tag : b
+﻿<nav>é</nav></b><nav>x
+                    ^
+i.html:1: HTML parser error : Tag nav invalid
+﻿<nav>é</nav></b><nav>x
+                        ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+﻿<nav>é</nav></b><nav>x
+                          ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b><nav>xéy</nav></b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><nav>xéy</nav></b>
+                 ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+                                ^
+=== utf-8 \xef\xbb\xbf<nav>\xc3\xa9</nav></b><meta charset="foo"><nav>x\xe9y</nav></b><nav>
+i.html:1: HTML parser error : Tag nav invalid
+﻿<nav>é</nav></b><meta charset="foo"><nav>x
+       ^
+i.html:1: HTML parser error : Unexpected end tag : b
+﻿<nav>é</nav></b><meta charset="foo"><nav>x
+                    ^
+i.html:1: HTML parser error : Tag nav invalid
+﻿<nav>é</nav></b><meta charset="foo"><nav>x
+                                            ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+﻿<nav>é</nav></b><meta charset="foo"><nav>x
+                                              ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b><nav>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><nav>
+                 ^
+=== utf-8 \xef\xbb\xbf<nav>x\xe9y</nav></b><meta charset="foo"><nav>x\xe9y</nav></b><nav>
+i.html:1: HTML parser error : Tag nav invalid
+﻿<nav>x
+       ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+﻿<nav>x
+         ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+                                     ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+                                                    ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+                                                        ^
+=== utf-8 <!DOCTYPE html><nav>x\xe9y</nav></b><meta charset="utf-8"><nav>\xc3\xa9</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+<!DOCTYPE html><nav>x
+                   ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<!DOCTYPE html><nav>x
+                     ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b><meta charset="utf-8"><nav>Ã©</nav></b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><meta charset="utf-8"><nav>Ã©</nav></b>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><meta charset="utf-8"><nav>Ã©</nav></b>
+                                       ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><meta charset="utf-8"><nav>Ã©</nav></b>
+                                                      ^
+=== utf-8 <p a="\xe9">x</b>
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<p a="
+      ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é">x</b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é">x</b>
+         ^
+=== utf-8 <p \xe9="1">x</b>
+i.html:1: HTML parser error : error parsing attribute name
+<p 
+   ^
+i.html:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3D 0x22 0x31
+<p 
+   ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<p 
+   ^
+=== utf-8 <p\xe9>x</b>
+i.html:1: HTML parser error : error parsing attribute name
+<p
+  ^
+i.html:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3E 0x78 0x3C
+<p
+  ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<p
+  ^
+=== utf-8 <!--\xe9--></b>
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<!--
+    ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é--></b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é--></b>
+         ^
+=== utf-8 <?a \xe9></b>
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<?a 
+    ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é></b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é></b>
+       ^
+=== utf-8 <script>\xe9</script></b>
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<script>
+        ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é</script></b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é</script></b>
+               ^
+=== utf-8 <!DOCTYPE html PUBLIC "\xe9\xe8" "\xe9">x</b>
+i.html:1: HTML parser error : Invalid char in PubidLiteral 0xE9
+<!DOCTYPE html PUBLIC "
+                       ^
+i.html:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0xE8 0x22 0x20
+<!DOCTYPE html PUBLIC "
+                       ^
+i.html:1: HTML parser error : Invalid char in PubidLiteral 0xE8
+<!DOCTYPE html PUBLIC "
+                       ^
+i.html:1: HTML parser error : htmlParseExternalID: PUBLIC, no Public Identifier
+<!DOCTYPE html PUBLIC "
+                       ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<!DOCTYPE html PUBLIC "
+                       ^
+=== utf-8 </p \xe9></b>
+i.html:1: HTML parser error : End tag : expected '>'
+</p 
+    ^
+i.html:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3E 0x3C 0x2F
+</p 
+    ^
+i.html:1: HTML parser error : Unexpected end tag : p
+</p 
+    ^
+i.html:1: HTML parser error : Unexpected end tag : b
+</p 
+    ^
+=== utf-8 <!\xe9></b>
+i.html:1: HTML parser error : Incorrectly opened comment
+<!
+^
+i.html:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3E 0x3C 0x2F
+<!
+  ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<!
+  ^
+=== utf-8 <meta charset="utf-8"><p a="\xe9">x</b>
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<meta charset="utf-8"><p a="
+                            ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é">x</b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é">x</b>
+         ^
+=== utf-8 <meta charset="utf-8"><p \xe9="1">x</b>
+i.html:1: HTML parser error : error parsing attribute name
+<meta charset="utf-8"><p 
+                         ^
+i.html:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3D 0x22 0x31
+<meta charset="utf-8"><p 
+                         ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><p 
+                         ^
+=== utf-8 <meta charset="utf-8"><p b \xe9\xe9c>x</b>
+i.html:1: HTML parser error : error parsing attribute name
+<meta charset="utf-8"><p b 
+                           ^
+i.html:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0xE9 0x63 0x3E
+<meta charset="utf-8"><p b 
+                           ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><p b 
+                           ^
+=== utf-8 <meta charset="utf-8"></b \xe9>x</b>
+i.html:1: HTML parser error : End tag : expected '>'
+<meta charset="utf-8"></b 
+                          ^
+i.html:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3E 0x78 0x3C
+<meta charset="utf-8"></b 
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"></b 
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"></b 
+                          ^
+=== utf-8 <meta charset="utf-8"><!foo \xe9>x</b>
+i.html:1: HTML parser error : Incorrectly opened comment
+<meta charset="utf-8"><!foo 
+                      ^
+i.html:1: parser error : Input is not proper UTF-8, indicate encoding !
+Bytes: 0xE9 0x3E 0x78 0x3C
+<meta charset="utf-8"><!foo 
+                            ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><!foo 
+                            ^
+=== utf-8 <meta charset="utf-8"><p>x\xe9</b><p>\xe9\xe9
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<meta charset="utf-8"><p>x
+                          ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é</b><p>éé
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é</b><p>éé
+      ^
+=== utf-8 <meta charset="utf-8"><p a="\xe9
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<meta charset="utf-8"><p a="
+                            ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é
+ ^
+i.html:1: HTML parser error : AttValue: " expected
+é
+  ^
+i.html:1: HTML parser error : Couldn't find end of Start Tag p
+é
+  ^
+i.html:1: parser error : Memory allocation failed
+é
+  ^
+=== utf-8 \xe9
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+
+^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é
+ ^
+=== utf-8 <p>x\xe9
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<p>x
+    ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é
+ ^
+=== utf-8 <nav>\xe9 CHARSET=bogus <nav>x</b>
+i.html:1: HTML parser error : Tag nav invalid
+<nav>
+    ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<nav>
+     ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é CHARSET=bogus <nav>x</b>
+ ^
+i.html:1: HTML parser error : Tag nav invalid
+é CHARSET=bogus <nav>x</b>
+                     ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é CHARSET=bogus <nav>x</b>
+                           ^
+=== utf-8 <nav>\xe9 CHARSET=utf-8 <nav>x</b>
+i.html:1: HTML parser error : Tag nav invalid
+<nav>
+    ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<nav>
+     ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é CHARSET=utf-8 <nav>x</b>
+ ^
+i.html:1: HTML parser error : Tag nav invalid
+é CHARSET=utf-8 <nav>x</b>
+                     ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é CHARSET=utf-8 <nav>x</b>
+                           ^
+=== utf-8 <nav>\xe9 CHARSET=iso-8859-2 <nav>x</b><meta charset="foo"><nav>
+i.html:1: HTML parser error : Tag nav invalid
+<nav>
+    ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<nav>
+     ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é CHARSET=iso-8859-2 <nav>x</b><meta charset="foo"><nav>
+ ^
+i.html:1: HTML parser error : Tag nav invalid
+é CHARSET=iso-8859-2 <nav>x</b><meta charset="foo"><nav>
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é CHARSET=iso-8859-2 <nav>x</b><meta charset="foo"><nav>
+                                ^
+i.html:1: HTML parser error : Tag nav invalid
+é CHARSET=iso-8859-2 <nav>x</b><meta charset="foo"><nav>
+                                                        ^
+=== utf-8 <meta charset="iso-8859-2"><nav>\xe9</b><meta charset="foo"><nav>
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="iso-8859-2"><nav>
+                               ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<meta charset="iso-8859-2"><nav>
+                                ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é</b><meta charset="foo"><nav>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é</b><meta charset="foo"><nav>
+      ^
+i.html:1: HTML parser error : Tag nav invalid
+é</b><meta charset="foo"><nav>
+                              ^
+=== utf-8 <meta charset="ascii"><nav>x</b>
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="ascii"><nav>x</b>
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="ascii"><nav>x</b>
+                                ^
+=== utf-8 <meta charset="ascii"><nav>\xe9</b>
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="ascii"><nav>
+                          ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+<meta charset="ascii"><nav>
+                           ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é</b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é</b>
+      ^
+=== utf-8 <meta charset="ucs-2"><nav>x</b>
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="ucs-2"><nav>x</b>
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="ucs-2"><nav>x</b>
+                                ^
+=== utf-8 <meta charset="HTML"><nav>x</b>
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="HTML"><nav>x</b>
+                         ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="HTML"><nav>x</b>
+                               ^
+=== utf-8 <meta charset="utf-16le"><nav>x</b>
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="utf-16le"><nav>x</b>
+                             ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-16le"><nav>x</b>
+                                   ^
+=== utf-8 <meta charset="ucs-4"><nav>x</b>
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="ucs-4"><nav>x</b>
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="ucs-4"><nav>x</b>
+                                ^
+=== utf-8 \xff\xfe<\x00n\x00a\x00v\x00>\x00\xe9\x00<\x00/\x00n\x00a\x00v\x00>\x00<\x00/\x00b\x00>\x00
+i.html:1: HTML parser error : Tag nav invalid
+<nav>é</nav></b>
+    ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<nav>é</nav></b>
+                 ^
+=== utf-8 \xff\xfe<\x00n\x00a\x00v\x00>\x00\xe9\x00<\x00/\x00n\x00a\x00v\x00>\x00<\x00m\x00e\x00t\x00a\x00 \x00c\x00h\x00a\x00r\x00s\x00e\x00t\x00=\x00"\x00f\x00o\x00o\x00"\x00>\x00<\x00n\x00a\x00v\x00>\x00<\x00/\x00b\x00>\x00
+i.html:1: HTML parser error : Tag nav invalid
+<nav>é</nav><meta charset="foo"><nav></b>
+    ^
+i.html:1: HTML parser error : Tag nav invalid
+<nav>é</nav><meta charset="foo"><nav></b>
+                                     ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<nav>é</nav><meta charset="foo"><nav></b>
+                                          ^
+=== utf-8 \xfe\xff\x00<\x00n\x00a\x00v\x00>\x00\xe9\x00<\x00/\x00n\x00a\x00v\x00>\x00<\x00/\x00b\x00>
+i.html:1: HTML parser error : Tag nav invalid
+<nav>é</nav></b>
+    ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<nav>é</nav></b>
+                 ^
+=== utf-8 <p>\x0d\x0a\xe9</b>\x0d\x0a</i>\x0d\x0a
+i.html:2: HTML parser error : Input is not proper UTF-8, indicate encoding !
+
+^
+i.html:2: HTML parser error : Input is not proper UTF-8, indicate encoding !
+é</b>
+ ^
+i.html:2: HTML parser error : Unexpected end tag : b
+é</b>
+      ^
+i.html:3: HTML parser error : Unexpected end tag : i
+</i>
+    ^
+=== iso-8859-1 <nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+<nav>xéy</nav></b>
+    ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<nav>xéy</nav></b>
+                   ^
+=== iso-8859-1 <nav>x\xe9y</nav></b><nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+<nav>xéy</nav></b><nav>xéy</nav></b>
+    ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<nav>xéy</nav></b><nav>xéy</nav></b>
+                   ^
+i.html:1: HTML parser error : Tag nav invalid
+<nav>xéy</nav></b><nav>xéy</nav></b>
+                       ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<nav>xéy</nav></b><nav>xéy</nav></b>
+                                      ^
+=== iso-8859-1 <meta charset="utf-8"><nav>x\xe9y</nav></b><nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="utf-8"><nav>xéy</nav></b><nav>xéy</nav></b>
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><nav>xéy</nav></b><nav>xéy</nav></b>
+                                         ^
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="utf-8"><nav>xéy</nav></b><nav>xéy</nav></b>
+                                             ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><nav>xéy</nav></b><nav>xéy</nav></b>
+                                                            ^
+=== iso-8859-1 <meta charset="utf-8"><nav>\xc3\xa9</nav></b><nav>x\xe9y</nav></b><nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="utf-8"><nav>Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><nav>Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+                                         ^
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="utf-8"><nav>Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+                                             ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><nav>Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+                                                            ^
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="utf-8"><nav>Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+                                                                ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><nav>Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+                                                                               ^
+=== iso-8859-1 <meta charset="utf-8">\x0a<nav>\xc3\xa9</nav></b>\x0a<nav>x\xe9y</nav></b>\x0a<nav>x\xe9y</nav></b>
+i.html:2: HTML parser error : Tag nav invalid
+<nav>Ã©</nav></b>
+    ^
+i.html:2: HTML parser error : Unexpected end tag : b
+<nav>Ã©</nav></b>
+                   ^
+i.html:3: HTML parser error : Tag nav invalid
+<nav>xéy</nav></b>
+    ^
+i.html:3: HTML parser error : Unexpected end tag : b
+<nav>xéy</nav></b>
+                   ^
+i.html:4: HTML parser error : Tag nav invalid
+<nav>xéy</nav></b>
+    ^
+i.html:4: HTML parser error : Unexpected end tag : b
+<nav>xéy</nav></b>
+                   ^
+=== iso-8859-1 \xef\xbb\xbf<nav>\xc3\xa9</nav></b><nav>x\xe9y</nav></b><nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+ï»¿<nav>Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+ï»¿<nav>Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+                         ^
+i.html:1: HTML parser error : Tag nav invalid
+ï»¿<nav>Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+                             ^
+i.html:1: HTML parser error : Unexpected end tag : b
+ï»¿<nav>Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+                                            ^
+i.html:1: HTML parser error : Tag nav invalid
+ï»¿<nav>Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+                                                ^
+i.html:1: HTML parser error : Unexpected end tag : b
+ï»¿<nav>Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+                                                               ^
+=== iso-8859-1 \xef\xbb\xbf<nav>\xc3\xa9</nav></b><meta charset="foo"><nav>x\xe9y</nav></b><nav>
+i.html:1: HTML parser error : Tag nav invalid
+ï»¿<nav>Ã©</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+ï»¿<nav>Ã©</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+                         ^
+i.html:1: HTML parser error : Tag nav invalid
+ï»¿<nav>Ã©</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+                                                 ^
+i.html:1: HTML parser error : Unexpected end tag : b
+ï»¿<nav>Ã©</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+                                                                ^
+i.html:1: HTML parser error : Tag nav invalid
+ï»¿<nav>Ã©</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+                                                                    ^
+=== iso-8859-1 \xef\xbb\xbf<nav>x\xe9y</nav></b><meta charset="foo"><nav>x\xe9y</nav></b><nav>
+i.html:1: HTML parser error : Tag nav invalid
+ï»¿<nav>xéy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+ï»¿<nav>xéy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+                         ^
+i.html:1: HTML parser error : Tag nav invalid
+ï»¿<nav>xéy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+                                                 ^
+i.html:1: HTML parser error : Unexpected end tag : b
+ï»¿<nav>xéy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+                                                                ^
+i.html:1: HTML parser error : Tag nav invalid
+ï»¿<nav>xéy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+                                                                    ^
+=== iso-8859-1 <!DOCTYPE html><nav>x\xe9y</nav></b><meta charset="utf-8"><nav>\xc3\xa9</nav></b>
+i.html:1: HTML parser error : Tag nav invalid
+<!DOCTYPE html><nav>xéy</nav></b><meta charset="utf-8"><nav>Ã©</nav></b>
+                   ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<!DOCTYPE html><nav>xéy</nav></b><meta charset="utf-8"><nav>Ã©</nav></b>
+                                  ^
+i.html:1: HTML parser error : Tag nav invalid
+<!DOCTYPE html><nav>xéy</nav></b><meta charset="utf-8"><nav>Ã©</nav></b>
+                                                            ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<!DOCTYPE html><nav>xéy</nav></b><meta charset="utf-8"><nav>Ã©</nav></b>
+                                                                           ^
+=== iso-8859-1 <p a="\xe9">x</b>
+i.html:1: HTML parser error : Unexpected end tag : b
+<p a="é">x</b>
+               ^
+=== iso-8859-1 <p \xe9="1">x</b>
+i.html:1: HTML parser error : error parsing attribute name
+<p é="1">x</b>
+   ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<p é="1">x</b>
+               ^
+=== iso-8859-1 <p\xe9>x</b>
+i.html:1: HTML parser error : error parsing attribute name
+<pé>x</b>
+  ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<pé>x</b>
+          ^
+=== iso-8859-1 <!--\xe9--></b>
+i.html:1: HTML parser error : Unexpected end tag : b
+<!--é--></b>
+             ^
+=== iso-8859-1 <?a \xe9></b>
+i.html:1: HTML parser error : Unexpected end tag : b
+<?a é></b>
+           ^
+=== iso-8859-1 <script>\xe9</script></b>
+i.html:1: HTML parser error : Unexpected end tag : b
+<script>é</script></b>
+                       ^
+=== iso-8859-1 <!DOCTYPE \xe9></b>
+i.html:1: HTML parser error : Unexpected end tag : b
+<!DOCTYPE é></b>
+                 ^
+=== iso-8859-1 <!DOCTYPE html PUBLIC "\xe9\xe8" "\xe9">x</b>
+i.html:1: HTML parser error : Invalid char in PubidLiteral 0xC3
+<!DOCTYPE html PUBLIC "éè" "é">x</b>
+                       ^
+i.html:1: HTML parser error : Invalid char in PubidLiteral 0xC3
+<!DOCTYPE html PUBLIC "éè" "é">x</b>
+                         ^
+i.html:1: HTML parser error : htmlParseExternalID: PUBLIC, no Public Identifier
+<!DOCTYPE html PUBLIC "éè" "é">x</b>
+                            ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<!DOCTYPE html PUBLIC "éè" "é">x</b>
+                                       ^
+=== iso-8859-1 </p \xe9></b>
+i.html:1: HTML parser error : End tag : expected '>'
+</p é></b>
+    ^
+i.html:1: HTML parser error : Unexpected end tag : p
+</p é></b>
+       ^
+i.html:1: HTML parser error : Unexpected end tag : b
+</p é></b>
+           ^
+=== iso-8859-1 <!\xe9></b>
+i.html:1: HTML parser error : Incorrectly opened comment
+<!é></b>
+^
+i.html:1: HTML parser error : Unexpected end tag : b
+<!é></b>
+         ^
+=== iso-8859-1 <meta charset="utf-8"><p a="\xe9">x</b>
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><p a="é">x</b>
+                                     ^
+=== iso-8859-1 <meta charset="utf-8"><p \xe9="1">x</b>
+i.html:1: HTML parser error : error parsing attribute name
+<meta charset="utf-8"><p é="1">x</b>
+                         ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><p é="1">x</b>
+                                     ^
+=== iso-8859-1 <meta charset="utf-8"><p b \xe9\xe9c>x</b>
+i.html:1: HTML parser error : error parsing attribute name
+<meta charset="utf-8"><p b ééc>x</b>
+                           ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><p b ééc>x</b>
+                                      ^
+=== iso-8859-1 <meta charset="utf-8"></b \xe9>x</b>
+i.html:1: HTML parser error : End tag : expected '>'
+<meta charset="utf-8"></b é>x</b>
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"></b é>x</b>
+                             ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"></b é>x</b>
+                                  ^
+=== iso-8859-1 <meta charset="utf-8"><!foo \xe9>x</b>
+i.html:1: HTML parser error : Incorrectly opened comment
+<meta charset="utf-8"><!foo é>x</b>
+                      ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><!foo é>x</b>
+                                    ^
+=== iso-8859-1 <meta charset="utf-8"><p>\xed\xa0\x80\xef\xbf\xbe</b>
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><p>í ï¿¾</b>
+                                         ^
+=== iso-8859-1 <meta charset="utf-8"><p>x\xe9</b><p>\xe9\xe9
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><p>xé</b><p>éé
+                                ^
+=== iso-8859-1 <p>&\xe9;</b>
+i.html:1: HTML parser error : Unexpected end tag : b
+<p>&é;</b>
+           ^
+=== iso-8859-1 <meta charset="utf-8"><p a="\xe9
+i.html:1: HTML parser error : AttValue: " expected
+<meta charset="utf-8"><p a="é
+                              ^
+i.html:1: HTML parser error : Couldn't find end of Start Tag p
+<meta charset="utf-8"><p a="é
+                              ^
+i.html:1: parser error : Memory allocation failed
+<meta charset="utf-8"><p a="é
+                              ^
+=== iso-8859-1 \xe9
+=== iso-8859-1 <p>x\xe9
+=== foo <nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Tag nav invalid
+<nav>x
+    ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b>
+             ^
+=== foo <nav>x\xe9y</nav></b><nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Tag nav invalid
+<nav>x
+    ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><nav>xéy</nav></b>
+                 ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+                                ^
+=== foo <meta charset="utf-8"><nav>x\xe9y</nav></b><nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="utf-8"><nav>x
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><nav>xéy</nav></b>
+                 ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+                                ^
+=== foo <meta charset="utf-8"><nav>\xc3\xa9</nav></b><nav>x\xe9y</nav></b><nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Tag nav invalid
+<meta charset="utf-8"><nav>é</nav></b><nav>x
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+              ^
+i.html:1: HTML parser error : Tag nav invalid
+Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+                  ^
+i.html:1: HTML parser error : Unexpected end tag : b
+Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+                                 ^
+i.html:1: HTML parser error : Tag nav invalid
+Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+                                     ^
+i.html:1: HTML parser error : Unexpected end tag : b
+Ã©</nav></b><nav>xéy</nav></b><nav>xéy</nav></b>
+                                                    ^
+=== foo <meta charset="utf-8">\x0a<nav>\xc3\xa9</nav></b>\x0a<nav>x\xe9y</nav></b>\x0a<nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:2: HTML parser error : Tag nav invalid
+<nav>é</nav></b>
+    ^
+i.html:2: HTML parser error : Unexpected end tag : b
+Ã©</nav></b>
+              ^
+i.html:3: HTML parser error : Tag nav invalid
+<nav>xéy</nav></b>
+    ^
+i.html:3: HTML parser error : Unexpected end tag : b
+<nav>xéy</nav></b>
+                   ^
+i.html:4: HTML parser error : Tag nav invalid
+<nav>xéy</nav></b>
+    ^
+i.html:4: HTML parser error : Unexpected end tag : b
+<nav>xéy</nav></b>
+                   ^
+=== foo \xef\xbb\xbf<nav>\xc3\xa9</nav></b><nav>x\xe9y</nav></b><nav>x\xe9y</nav></b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Tag nav invalid
+﻿<nav>é</nav></b><nav>x
+       ^
+i.html:1: HTML parser error : Unexpected end tag : b
+﻿<nav>é</nav></b><nav>x
+                    ^
+i.html:1: HTML parser error : Tag nav invalid
+﻿<nav>é</nav></b><nav>x
+                        ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+﻿<nav>é</nav></b><nav>x
+                          ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b><nav>xéy</nav></b>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><nav>xéy</nav></b>
+                 ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>xéy</nav></b>
+                                ^
+=== foo \xef\xbb\xbf<nav>\xc3\xa9</nav></b><meta charset="foo"><nav>x\xe9y</nav></b><nav>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Tag nav invalid
+﻿<nav>é</nav></b><meta charset="foo"><nav>x
+       ^
+i.html:1: HTML parser error : Unexpected end tag : b
+﻿<nav>é</nav></b><meta charset="foo"><nav>x
+                    ^
+i.html:1: HTML parser error : Tag nav invalid
+﻿<nav>é</nav></b><meta charset="foo"><nav>x
+                                            ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+﻿<nav>é</nav></b><meta charset="foo"><nav>x
+                                              ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b><nav>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><nav>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><nav>
+                 ^
+=== foo \xef\xbb\xbf<nav>x\xe9y</nav></b><meta charset="foo"><nav>x\xe9y</nav></b><nav>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Tag nav invalid
+﻿<nav>x
+       ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+﻿<nav>x
+         ^
+i.html:1: HTML parser error : Input is not proper UTF-8, indicate encoding !
+éy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+ ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+                                     ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+                                                    ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><meta charset="foo"><nav>xéy</nav></b><nav>
+                                                        ^
+=== foo <!DOCTYPE html><nav>x\xe9y</nav></b><meta charset="utf-8"><nav>\xc3\xa9</nav></b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Tag nav invalid
+<!DOCTYPE html><nav>x
+                   ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><meta charset="utf-8"><nav>Ã©</nav></b>
+             ^
+i.html:1: HTML parser error : Tag nav invalid
+éy</nav></b><meta charset="utf-8"><nav>Ã©</nav></b>
+                                       ^
+i.html:1: HTML parser error : Unexpected end tag : b
+éy</nav></b><meta charset="utf-8"><nav>Ã©</nav></b>
+                                                      ^
+=== foo <p a="\xe9">x</b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Unexpected end tag : b
+é">x</b>
+         ^
+=== foo <p \xe9="1">x</b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : error parsing attribute name
+<p 
+   ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<p 
+   ^
+=== foo <p\xe9>x</b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : error parsing attribute name
+<p
+  ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<p
+  ^
+=== foo <!--\xe9--></b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Unexpected end tag : b
+é--></b>
+         ^
+=== foo <?a \xe9></b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Unexpected end tag : b
+é></b>
+       ^
+=== foo <script>\xe9</script></b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Unexpected end tag : b
+é</script></b>
+               ^
+=== foo <!DOCTYPE \xe9></b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : htmlParseDocTypeDecl : no DOCTYPE name !
+é></b>
+  ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é></b>
+       ^
+=== foo <!DOCTYPE html PUBLIC "\xe9\xe8" "\xe9">x</b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Invalid char in PubidLiteral 0xE9
+<!DOCTYPE html PUBLIC "
+                       ^
+i.html:1: HTML parser error : Invalid char in PubidLiteral 0xE8
+<!DOCTYPE html PUBLIC "
+                       ^
+i.html:1: HTML parser error : htmlParseExternalID: PUBLIC, no Public Identifier
+<!DOCTYPE html PUBLIC "
+                       ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<!DOCTYPE html PUBLIC "
+                       ^
+=== foo </p \xe9></b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : End tag : expected '>'
+</p 
+    ^
+i.html:1: HTML parser error : Unexpected end tag : p
+</p 
+    ^
+i.html:1: HTML parser error : Unexpected end tag : b
+</p 
+    ^
+=== foo <!\xe9></b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Incorrectly opened comment
+<!
+^
+i.html:1: HTML parser error : Unexpected end tag : b
+<!
+  ^
+=== foo <meta charset="utf-8"><p a="\xe9">x</b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Unexpected end tag : b
+é">x</b>
+         ^
+=== foo <meta charset="utf-8"><p \xe9="1">x</b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : error parsing attribute name
+<meta charset="utf-8"><p 
+                         ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><p 
+                         ^
+=== foo <meta charset="utf-8"><p b \xe9\xe9c>x</b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : error parsing attribute name
+<meta charset="utf-8"><p b 
+                           ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><p b 
+                           ^
+=== foo <meta charset="utf-8"></b \xe9>x</b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : End tag : expected '>'
+<meta charset="utf-8"></b 
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"></b 
+                          ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"></b 
+                          ^
+=== foo <meta charset="utf-8"><!foo \xe9>x</b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Incorrectly opened comment
+<meta charset="utf-8"><!foo 
+                      ^
+i.html:1: HTML parser error : Unexpected end tag : b
+<meta charset="utf-8"><!foo 
+                            ^
+=== foo <meta charset="utf-8"><p>\xed\xa0\x80\xef\xbf\xbe</b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Unexpected end tag : b
+í ï¿¾</b>
+                ^
+=== foo <meta charset="utf-8"><p>x\xe9</b><p>\xe9\xe9
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : Unexpected end tag : b
+é</b><p>éé
+      ^
+=== foo <p>&\xe9;</b>
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : htmlParseEntityRef: no name
+é;</b>
+  ^
+i.html:1: HTML parser error : Unexpected end tag : b
+é;</b>
+       ^
+=== foo <meta charset="utf-8"><p a="\xe9
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+i.html:1: HTML parser error : AttValue: " expected
+é
+  ^
+i.html:1: HTML parser error : Couldn't find end of Start Tag p
+é
+  ^
+i.html:1: parser error : Memory allocation failed
+é
+  ^
+=== foo \xe9
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+=== foo <p>x\xe9
+i.html:1: HTML parser error : htmlCheckEncoding: unknown encoding foo
+
+^
+=== - <p>a\xf4\x90\x80\x80b<i c="\xf5\x80\x80\x80">x</i>
