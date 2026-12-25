@@ -52,12 +52,14 @@ impl Run<'_> {
     /// Compile the stylesheet, transform the inputs and answer the exit code.
     pub(super) fn run(&self, stylesheet: Source, inputs: &[String]) -> u8 {
         timing::expect(Some(stylesheet.name), true);
+        let ahead = safexslt::compile::ReadAhead::start();
         let front = prepare_stylesheet_front(
             stylesheet.bytes,
             stylesheet.base,
             self.parse_opts,
             self.xincludestyle,
         );
+        drop(ahead);
         let style = match front {
             // Never freed: the program ends after the last input, and taking a big stylesheet apart takes time.
             Ok(FrontStylesheet::Plain(style)) => std::mem::ManuallyDrop::new(style),

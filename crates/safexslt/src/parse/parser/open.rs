@@ -485,6 +485,18 @@ pub(crate) fn open_resource(url: Option<&str>, id: Option<&str>, nonet: bool) ->
             by_path: false,
         });
     }
+    // A file that is there is taken as it is, without the catalogs (xmlIO.c:3863, :4003). Opening it answers that too,
+    // when both would look for the same path.
+    if let Some(name) = url.filter(|url| names_a_path(url)) {
+        if let Some(bytes) = file_open_read(name) {
+            crate::load_trace::emit(name, id);
+            return Some(Opened {
+                name: name.to_string(),
+                bytes,
+                by_path: false,
+            });
+        }
+    }
     let asked = url;
     let url = url.map(load_external_entity_url);
     let name = resolve(url.as_deref(), id, nonet).or_else(|| url.clone())?;
@@ -605,6 +617,11 @@ pub fn read_local(uri: &str) -> Option<Vec<u8>> {
     }
 }
 
+/// Whether [`read_local`] would open an ordinary file first.
+pub(crate) fn is_regular_file(uri: &str) -> bool {
+    std::path::Path::new(file_open_path(uri)).is_file()
+}
+
 /// How often [`read_local`] meets a directory in place of a file.
 pub(crate) fn directories_opened(uri: &str) -> usize {
     if uri
@@ -615,6 +632,14 @@ pub(crate) fn directories_opened(uri: &str) -> usize {
     }
     let is_dir = |name: &str| std::path::Path::new(file_open_path(name)).is_dir();
     usize::from(is_dir(uri)) + usize::from(is_dir(&uri_unescape(uri)))
+}
+
+/// Whether `url` is a path as it stands: no address, and not standard input.
+fn names_a_path(url: &str) -> bool {
+    let scheme = url
+        .get(..5)
+        .is_some_and(|s| s.eq_ignore_ascii_case("file:"));
+    url != "-" && !scheme && !url.contains("://")
 }
 
 /// The name for entities and XInclude, which never read standard input (parser.c:13603-13605, xinclude.c:408-409).

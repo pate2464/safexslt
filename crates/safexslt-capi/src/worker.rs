@@ -12,11 +12,12 @@
 //! * A thread whose run panicked or went deep is not kept: the first may have left something behind, the second holds on
 //!   to the memory of its stack.
 
-use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::sync::{Mutex, TryLockError};
 use std::time::Duration;
 
 use safexslt::locks::LockAnyway;
+
+use crate::channel::{Late, Receiver, Sender, channel};
 
 type Job = Box<dyn FnOnce() + Send>;
 
@@ -98,8 +99,8 @@ fn work(todo: &Receiver<Job>, number: u64) {
             None => todo.recv().ok(),
             Some(idle) => match todo.recv_timeout(idle) {
                 Ok(job) => Some(job),
-                Err(RecvTimeoutError::Disconnected) => None,
-                Err(RecvTimeoutError::Timeout) => {
+                Err(Late::Closed) => None,
+                Err(Late::Timeout) => {
                     let mut waiting = WAITING.lock_anyway();
                     if let Some(at) = waiting.iter().position(|w| w.number == number) {
                         waiting.remove(at);
@@ -153,8 +154,7 @@ pub(crate) fn run<T: Send, J: FnOnce() -> (T, bool) + Send>(
     // for the end of the sender in it, on every way out. Both come after the job's own part is used up or dropped.
     let job: Job = unsafe { std::mem::transmute::<Box<dyn FnOnce() + Send + '_>, Job>(job) };
     // A thread in the list, or a new one, is always there to take it.
-    let sent = worker.jobs.send(job);
-    drop(sent);
+    let _ = worker.jobs.send(job);
     meanwhile();
     wait.now();
     let (value, good) = wait.1.take().expect("the transform thread answers");

@@ -17,6 +17,7 @@ pub mod apply;
 pub mod avtex;
 #[cfg(test)]
 mod capi_corpus;
+mod channel;
 mod compexpr;
 pub mod context;
 pub mod copyin;

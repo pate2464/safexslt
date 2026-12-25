@@ -911,6 +911,33 @@ pub fn deepest_stack() -> usize {
     crate::stack::deepest()
 }
 
+thread_local! {
+    /// Whether this is the thread of [`on_one_deep_stack`], and no run is using its stack.
+    static FREE_DEEP_STACK: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+#[doc(hidden)]
+/// Run a whole program on one thread with a large stack: the engine's runs in it take that stack, one after the other,
+/// and don't start threads of their own. A start costs as much as a small transformation.
+pub fn on_one_deep_stack<T: Send>(program: impl FnOnce() -> T + Send) -> T {
+    use crate::locks::LockAnyway;
+    let work = std::sync::Mutex::new(Some(program));
+    let take = || work.lock_anyway().take().expect("nobody took it yet");
+    std::thread::scope(|scope| {
+        let thread = std::thread::Builder::new().stack_size(TRANSFORM_STACK);
+        let started = thread.spawn_scoped(scope, || {
+            FREE_DEEP_STACK.set(true);
+            take()()
+        });
+        match started {
+            Ok(thread) => thread
+                .join()
+                .unwrap_or_else(|panic| std::panic::resume_unwind(panic)),
+            Err(_) => take()(),
+        }
+    })
+}
+
 #[doc(hidden)]
 /// Run `f` on a [`TRANSFORM_STACK`]-sized thread.
 ///
@@ -940,6 +967,13 @@ where
     F: FnOnce() -> T + Send,
     T: Send,
 {
+    if FREE_DEEP_STACK.replace(false) {
+        // The same start as on a thread of its own.
+        install_run_globals(&capture_run_globals());
+        let value = f();
+        FREE_DEEP_STACK.set(true);
+        return value;
+    }
     // The slot lives in THIS frame (not inside the scope) so the worker closure
     // can borrow it for the scope's lifetime, and so a FAILED spawn still
     // leaves the work reachable for the fallback below.
@@ -982,6 +1016,23 @@ where
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_program_on_one_stack_starts_no_other_threads() {
+        let here = || std::thread::current().id();
+        let caller = here();
+        on_one_deep_stack(|| {
+            let program = here();
+            assert_ne!(program, caller);
+            for _ in 0..2 {
+                let (run, inner) = run_on_deep_stack(|| (here(), run_on_deep_stack(here)));
+                assert_eq!(run, program);
+                // The stack is in use then.
+                assert_ne!(inner, program);
+            }
+        });
+        assert_ne!(run_on_deep_stack(here), caller);
+    }
 
     #[test]
     fn stopped_and_parse_errors_display_and_read_verbatim() {

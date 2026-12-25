@@ -24,6 +24,10 @@
 // `expect` stays possible: its text says why the value is always there.
 #![cfg_attr(not(test), deny(clippy::unwrap_used))]
 
+#[cfg(windows)]
+#[global_allocator]
+static ALLOCATOR: dlmalloc::GlobalDlmalloc = dlmalloc::GlobalDlmalloc;
+
 mod files;
 mod options;
 mod transform;
@@ -80,7 +84,27 @@ fn run_inputs(
     run.run(stylesheet, inputs)
 }
 
+/// Keep room in this thread, the engine's.
+///
+/// In every thread but the first, glibc asks the system for memory page by page. After a block of this size was given
+/// back, it takes blocks up to that size from the thread's pool and keeps twice as much in there (mallopt(3),
+/// M_MMAP_THRESHOLD), so the second block stays with the pool.
+#[cfg(all(target_os = "linux", target_env = "gnu"))]
+fn reserve_memory() {
+    const ROOM: usize = 30 << 20;
+    for size in [ROOM, ROOM - 4096] {
+        drop(std::hint::black_box(Vec::<u8>::with_capacity(size)));
+    }
+}
+
 fn main() -> ExitCode {
+    ExitCode::from(safexslt::on_one_deep_stack(program))
+}
+
+/// The whole program. The answer is the exit code.
+fn program() -> u8 {
+    #[cfg(all(target_os = "linux", target_env = "gnu"))]
+    reserve_memory();
     let args: Vec<String> = std::env::args().skip(1).collect();
     // xsltproc.c:533-535: ZERO arguments prints the LONG usage on STDOUT and returns 1 (probed:
     // stderr EMPTY). Before this the CLI printed one short usage line on stderr + rc 2 — both sides
@@ -89,14 +113,14 @@ fn main() -> ExitCode {
         let (usage, code) = zero_args_result();
         print!("{usage}");
         let _ = std::io::stdout().flush();
-        return ExitCode::from(code);
+        return code;
     }
     // The C's two loops (xsltproc.c:555-756 and :775-866): EVERY option
     // is recognised (an UNKNOWN one exits 3 with the long usage on stdout), the
     // first bare "-" ends option validation, and a run with NO positional is a
     // quiet rc 0 — `cur` stays NULL and the input loop is skipped.
     let code = match scan(&args) {
-        Scanned::Exit(code) => return ExitCode::from(code),
+        Scanned::Exit(code) => return code,
         Scanned::Empty => 0,
         Scanned::Run {
             style,
@@ -106,7 +130,7 @@ fn main() -> ExitCode {
     };
     // `xmlCleanupParser` at the end of every run (xsltproc.c:894).
     safexslt::parse::catalog::cleanup();
-    ExitCode::from(code)
+    code
 }
 
 /// Load the stylesheet, transform the inputs and answer the exit code.

@@ -87,7 +87,9 @@ def main() -> int:
     known = {t.rsplit("::", 1)[-1] for t in base["unit_failing"]}
     new = [t for t in failed if t.rsplit("::", 1)[-1] not in known]
     if new and not record:
-        return fail("unit tests that fail only on Linux", "\n".join(new) + "\n\n" + out)
+        # What the failed tests printed comes last: `fail` cuts off the beginning.
+        said = re.findall(r"^---- \S+ stdout ----\n.*?(?=^---- |^failures:$)", r.stdout, re.M | re.S)
+        return fail("unit tests that fail only on Linux", "\n".join(new) + "\n\n" + "\n".join(s[-3000:] for s in said))
     if passed < base["unit_tests"]:
         return fail("unit-test count", f"passed unit tests on Linux dropped from {base['unit_tests']} to {passed}")
     b = release.result()

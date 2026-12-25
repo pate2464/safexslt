@@ -351,6 +351,8 @@ pub struct Document {
     pub(crate) numbered: bool,
     /// The nodes that belong to entities and not to the tree. They have no document order number.
     entity_copies: Vec<std::ops::Range<u32>>,
+    /// The elements by name, for the walks through the whole document.
+    names: names::ElementNames,
 }
 
 impl std::fmt::Debug for Document {
@@ -468,6 +470,7 @@ impl Document {
             // A loaded document gets its own id later, with `retag`.
             numbered: doc == PRIMARY_DOC,
             entity_copies: Vec::new(),
+            names: names::ElementNames::default(),
         }
     }
 
@@ -645,6 +648,7 @@ impl Document {
     }
 
     pub fn get_mut(&mut self, id: NodeId) -> &mut Node {
+        self.changes();
         &mut self.nodes[id.node as usize]
     }
 
@@ -680,6 +684,7 @@ impl Document {
     /// lists drive [`Document::document_order`], serialization and the XPath
     /// axes — so the detach is observably complete.
     pub fn unlink(&mut self, node: NodeId) {
+        self.changes();
         let had_parent = self.nodes[node.node as usize].parent.is_some();
         if let Some(parent) = self.nodes[node.node as usize].parent {
             // Splice the links out (xmlUnlinkNode, tree.c:3966-3969): the
@@ -1861,6 +1866,7 @@ impl Document {
 }
 
 mod copy;
+mod names;
 mod view;
 
 #[cfg(test)]

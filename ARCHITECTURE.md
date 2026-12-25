@@ -45,7 +45,7 @@ in the worker's top frame), so a runaway recursion at a raised `--maxdepth` answ
 ## Main types
 | Type | Where | What it is |
 |---|---|---|
-| `Document`, `Node`, `NodeKind` | `safexslt/src/tree.rs` | A document as an arena: nodes sit in a vector and refer to each other by number. `tree/view.rs` is what XPath sees, `tree/copy.rs` copies inside a document |
+| `Document`, `Node`, `NodeKind` | `safexslt/src/tree.rs` | A document as an arena: nodes sit in a vector and refer to each other by number. `tree/view.rs` is what XPath sees, `tree/names.rs` lists elements by name, `tree/copy.rs` copies inside a document |
 | `NodeRef` (also called `NodeId`) | `safexslt-xpath/src/value.rs` | A node: document number plus node number. Small, copyable, never dangling |
 | `Value` | `safexslt-xpath/src/value.rs` | An XPath result: node-set, string, number, boolean |
 | `Expr` | `safexslt-xpath/src/ast.rs` | A compiled XPath expression |
@@ -78,7 +78,7 @@ half; `process_sequence` in `sequence.rs` calls it by name:
 | `func:function`, `func:result` | `func_elements.rs` |
 | `strip-space`, `preserve-space` | rules in `../compile/space_rules.rs`, applied in `run.rs` |
 | `output` | `../compile/output.rs`, `../pipeline.rs`, `../serialize.rs` |
-| `import`, `include` | `../compile/imports.rs` |
+| `import`, `include`; reading their files ahead | `../compile/imports.rs`, `ahead.rs` |
 
 `runtime/errors.rs` decides what is printed when something fails, when a run stops and what it returns.
 
@@ -135,7 +135,7 @@ A program that uses libxslt passes libxml2 documents in and expects libxml2 docu
 | Symbol version script (Linux link only): `libxslt.syms` next to Cargo.toml — libxslt 1.1.45's own file, copied verbatim; `build.rs` passes `-Wl,--version-script` + `-Wl,-soname,libxslt.so.1` on Linux only (Windows emits nothing); `version_script.rs` (test-only) parses the copy and pins its 27 nodes / 249 symbols |
 | macOS exported-symbol list (Apple link only): the same 249 public names of `libxslt.syms`, in Mach-O form (each with the leading `_` ld64 matches on), written to `OUT_DIR/exported-symbols.txt` and passed as `-Wl,-exported_symbols_list`, so the `.dylib` exports the real library's surface and hides the crate's internals; `exported_symbols.rs` (test-only) is the pure generator `build.rs` `include!`s |
 | Functions and elements the host registers | `extreg.rs`, `extdata.rs` (the module callbacks: per-style `extInfos` + the context's init/shutdown across the IMPORT chain), `hostext.rs`, `hostfn.rs` (the ext-FUNCTION value exchange: argument/result ↔ libxml2 objects — a RESULT node of a document the run never saw is copied in and registered as a fragment (`foreign_result_node` → the engine's `register_foreign_document`); an ARGUMENT node of a `document()` fragment crosses through a copy of the fragment's own document (`fragment_document` + `copy_out`, one copy per DocId per call, freed after the call) — plus the CALL half — the two hook closures `apply.rs` installs and the FUNC-op protocol around the host callback) |
-| Callback dispatch: the engine walk rides the deep-stack worker (kept between runs: `worker.rs`), but only the HOST-FUNCTION callback crosses to the CALLER's thread (libxslt calls a registered function from the thread that entered the transform — a host that checks its own thread, PHP's stack limit, rejects one from any other); the worker end (`PumpEnd`, `Send+Sync`) sends a job and blocks on a per-dispatch ack, the caller end (`Pump`, a `Receiver` — never crosses) serves until `Done` then joins; a nested run builds its own pair; the spawn-failed fallback runs inline | `pump.rs` |
+| Callback dispatch: the engine walk rides the deep-stack worker (kept between runs: `worker.rs`), but only the HOST-FUNCTION callback crosses to the CALLER's thread (as in libxslt; PHP checks its stack limit there); the worker end (`PumpEnd`, `Send+Sync`) sends a job and blocks on a per-dispatch ack, the caller end (`Pump`, a `Receiver` — never crosses) serves until `Done` then joins; a nested run builds its own pair; the spawn-failed fallback runs inline | `pump.rs`, `channel.rs` |
 | Security callbacks | `secprefs.rs` |
 | Result tree fragments that extension code makes | `rvt.rs` |
 | Text and namespaces that extension code writes to the result | `fixup.rs` |

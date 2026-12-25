@@ -8,6 +8,7 @@ use std::ffi::{CString, c_void};
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 use std::sync::atomic::{AtomicIsize, Ordering::Relaxed};
+use std::time::Duration;
 
 use safexslt::parse::{XSLT_PARSE_OPTIONS, parse_at};
 use xslt::apply::apply_stylesheets;
@@ -117,6 +118,13 @@ fn live() -> [isize; 3] {
     [&BLOCKS, &BYTES, &XML_BLOCKS].map(|n| n.load(Relaxed))
 }
 
+/// The numbers once the thread of the last run is done with it. A run has its answer a moment before that, and an idle
+/// thread ends after a while (not on Windows), so a number taken at once depends on how busy the computer is.
+fn live_when_idle() -> [isize; 3] {
+    std::thread::sleep(Duration::from_millis(300));
+    live()
+}
+
 #[test]
 fn two_hundred_rounds_leave_nothing_behind() {
     let cases = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/cases");
@@ -145,10 +153,17 @@ fn two_hundred_rounds_leave_nothing_behind() {
                 case.display()
             );
             if round == 20 {
-                after_20 = live();
+                after_20 = live_when_idle();
             }
         }
-        let after_200 = live();
+        let mut after_200 = live_when_idle();
+        // What is only late goes away, a leak stays.
+        for _ in 0..20 {
+            if after_200 == after_20 {
+                break;
+            }
+            after_200 = live_when_idle();
+        }
         if after_200 != after_20 {
             grown.push(format!("{}: {after_20:?} -> {after_200:?}", case.display()));
         }

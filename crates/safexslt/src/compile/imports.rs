@@ -1212,7 +1212,9 @@ pub(super) fn load_import(
             if by_path {
                 record_first_try(doc, node, diags, &uri);
             }
-            let child = match parse_at(&bytes, Some(&name), XSLT_PARSE_OPTIONS) {
+            let read = ahead::take(&name, &bytes).map(Ok);
+            let parse = || parse_at(&bytes, Some(&name), XSLT_PARSE_OPTIONS);
+            let child = match read.unwrap_or_else(parse) {
                 Ok(c) => c,
                 Err(e) => {
                     // libxml2's `parser error :` block belongs to the LOAD, so its rows go into the
@@ -1413,7 +1415,9 @@ pub(super) fn load_include(
             if by_path {
                 record_first_try(doc, node, diags, &uri);
             }
-            let child = match parse_at(&bytes, Some(&name), XSLT_PARSE_OPTIONS) {
+            let read = ahead::take(&name, &bytes).map(Ok);
+            let parse = || parse_at(&bytes, Some(&name), XSLT_PARSE_OPTIONS);
+            let child = match read.unwrap_or_else(parse) {
                 Ok(c) => c,
                 Err(e) => {
                     // The same block-ahead-of-the-pair rule as [`load_import`]

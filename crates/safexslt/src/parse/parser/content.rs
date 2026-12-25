@@ -445,8 +445,7 @@ impl Parser {
             }
         }
         if pure {
-            let mut buf = String::with_capacity(k);
-            buf.extend(self.input[scan..scan + k].iter().copied());
+            let buf = string_of(&self.input[scan..scan + k]);
             self.pos = scan + k;
             if !buf.is_empty() {
                 self.push_text_from(parent, buf, start)?;

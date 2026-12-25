@@ -354,6 +354,11 @@ pub(super) fn no_net_exists(url: &str) -> bool {
     if cfg!(windows) && path.starts_with("\\\\?\\") {
         return true; // :701-703 — the `\\?\` arm answers 1 without a stat.
     }
+    // No file on Windows has a name like `file:/C:/x`, the form of every included stylesheet's address, and asking the
+    // system costs as much as opening a file.
+    if cfg!(windows) && path.len() > 5 && path.as_bytes()[..6].eq_ignore_ascii_case(b"file:/") {
+        return false;
+    }
     check_filename(path) != 0
 }
 

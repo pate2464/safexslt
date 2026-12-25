@@ -505,3 +505,20 @@ fn nodes_built_outside_a_parse_carry_no_line() {
     let t = doc.push_text(e, "text");
     assert_eq!(doc.get(t).line, 0);
 }
+
+#[test]
+fn runs_of_characters_become_the_same_text() {
+    for text in [
+        "",
+        "a",
+        "xsl:value-of",
+        "\u{7f}\t\n",
+        "Stra\u{df}e",
+        "a\u{20ac}\u{1d11e}b",
+    ] {
+        let run: Vec<char> = text.chars().collect();
+        let copied = string_of(&run);
+        assert_eq!(copied, text);
+        assert_eq!(copied.capacity(), text.len());
+    }
+}

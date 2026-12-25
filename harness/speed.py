@@ -1,6 +1,7 @@
-"""Speed of the two programs: sxsltproc and the real xsltproc (Windows).
+"""Speed of the two programs: sxsltproc and the real xsltproc.
 
   uv run --project harness python harness/speed.py [part of a name] [--runs 5] [--write reports/run/speed.md]
+  bash harness/linux/run.sh speed [the same arguments]     # Linux
 
 Cases: the corpus stylesheets of harness/corpus/cases.json, libxslt's XSLTMark, tests/cases/soak-table, and a DocBook article
 with 100 times as many sections. Each number is the best time of --runs whole processes in milliseconds: start, compile,
@@ -12,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -25,7 +27,8 @@ sys.path.insert(0, str(ROOT / "harness" / "capi"))
 import run  # noqa: E402
 import speed as library  # noqa: E402
 
-PROGRAMS = {"real": run.LIBS / "xsltproc.exe", "ours": ROOT / "target" / "release" / "sxsltproc.exe"}
+TARGET = Path(os.environ.get("CARGO_TARGET_DIR", ROOT / "target"))
+PROGRAMS = {"real": library.XSLTPROC, "ours": TARGET / "release" / f"sxsltproc{run.EXE}"}
 
 
 def long_article(docs: Path) -> list[str]:

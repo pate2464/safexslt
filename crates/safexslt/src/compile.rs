@@ -16,6 +16,7 @@
 //! are the variants for that case. The submodules hold one part each; [`passes`] lists the steps in
 //! their order.
 
+mod ahead;
 mod attribute_sets;
 mod diagnostics;
 mod functions;
@@ -31,6 +32,7 @@ mod reading;
 mod space_rules;
 mod top_level;
 
+pub use ahead::ReadAhead;
 pub(crate) use attribute_sets::*;
 pub use diagnostics::*;
 use functions::*;
@@ -763,6 +765,7 @@ impl Stylesheet {
         diags: &mut Vec<CompileDiag>,
     ) -> Result<Stylesheet, Error> {
         let root = stylesheet_root(&doc)?;
+        ahead::expect(&doc, root);
         let kind = root_kind(&doc, root);
         let has_functions = outer.hooks.has_functions();
 

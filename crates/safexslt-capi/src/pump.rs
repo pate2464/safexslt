@@ -26,11 +26,11 @@
 //! synchronization either side needs. The job carries the callback's code
 //! address and its arguments as `usize`s (a raw pointer is not `Send`).
 
+use crate::channel::{Receiver, Sender, channel};
 use std::any::Any;
 use std::cell::RefCell;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::mpsc::{Receiver, Sender, channel};
 
 /// One message on the worker → caller channel: a callback to run (with its own
 /// answer channel — the ack rides the job, so neither end holds a receiver it

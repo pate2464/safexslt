@@ -748,7 +748,7 @@ impl Parser {
     }
 
     fn slice(&self, start: usize) -> String {
-        self.input[start..self.pos].iter().collect()
+        string_of(&self.input[start..self.pos])
     }
 
     // -- names --------------------------------------------------------------
@@ -896,6 +896,20 @@ impl Parser {
         }
         Ok(Some((None, first)))
     }
+}
+
+/// The characters as a string. Nearly all runs are ASCII, which is copied without a look at the
+/// length of each character.
+fn string_of(run: &[char]) -> String {
+    if run.iter().all(char::is_ascii) {
+        let bytes = run.iter().map(|&c| c as u8).collect();
+        if let Ok(text) = String::from_utf8(bytes) {
+            return text;
+        }
+    }
+    let mut text = String::with_capacity(run.iter().map(|c| c.len_utf8()).sum());
+    text.extend(run);
+    text
 }
 
 // ---------------------------------------------------------------------------

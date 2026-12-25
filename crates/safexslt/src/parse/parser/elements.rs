@@ -765,8 +765,7 @@ impl Parser {
             .position(|&c| c == quote || c == '&' || c == '<' || is_blank(c) || !is_char(c as u32))
         {
             if self.input[scan + k] == quote && !slowly && k * 4 <= crate::parse::TEXT_MAX {
-                let mut buf = String::with_capacity(k);
-                buf.extend(self.input[scan..scan + k].iter().copied());
+                let buf = string_of(&self.input[scan..scan + k]);
                 self.pos = scan + k + 1;
                 return Ok(Some(buf));
             }

@@ -171,6 +171,11 @@ pub trait Tree {
         }
         Some(node)
     }
+    /// The document order numbers ([`Tree::docord`]) of all elements called `name`, in document order. None when they are
+    /// not listed: then only a walk can find them.
+    fn elements_named(&self, _name: &str) -> Option<&[u32]> {
+        None
+    }
     /// Append the nodes that a step finds from `from`, a node of this tree.
     fn collect(&self, query: &StepQuery, from: NodeRef, out: &mut Vec<NodeRef>) {
         Walk { tree: self }.collect(query, from, out);

@@ -493,6 +493,7 @@ impl<'a> TransformContext<'a> {
         out.finish_mirror();
         std::mem::swap(&mut *out, &mut frags[idx]);
         res?;
+        frags[idx].complete();
         Ok((Value::Rtf(vec![frag_root]), doc_id))
     }
 }

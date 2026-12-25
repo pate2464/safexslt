@@ -913,8 +913,10 @@ pub fn lex_spans(input: &str) -> Result<(Vec<Token>, Vec<usize>), LexFail> {
         pos: 0,
         tok_start: 0,
     };
-    let mut tokens = Vec::new();
-    let mut starts = Vec::new();
+    // Room for most expressions of stylesheets, so that the lists rarely grow.
+    let room = (input.len() / 3 + 1).min(16);
+    let mut tokens = Vec::with_capacity(room);
+    let mut starts = Vec::with_capacity(room);
     loop {
         match lx.next_token(tokens.last()) {
             Ok(None) => break,

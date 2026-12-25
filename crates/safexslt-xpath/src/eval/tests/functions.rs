@@ -910,3 +910,23 @@ fn count_args_keep_traversal_order_other_functions_sort() {
     let sorted = ev.eval_args(&args, &mut state, true).unwrap();
     assert_eq!(names(&sorted[0]), ["A", "B"]);
 }
+
+#[test]
+fn a_position_test_keeps_what_the_whole_predicate_keeps() {
+    let t = doc_tree();
+    let all: usize = run_str(&t, "count((//node())[true()])", &no_ns())
+        .parse()
+        .unwrap();
+    assert!(all > 5);
+    for op in ["<", "<=", ">", ">="] {
+        for number in ["0", "1", "2", "2.5", "4", "1000"] {
+            for (a, b) in [("position()", number), (number, "position()")] {
+                // The second form is no plain comparison, so it is evaluated for each node.
+                let short = format!("count((//node())[{a} {op} {b}])");
+                let whole = format!("count((//node())[({a}) {op} ({b} + 0)])");
+                let answer = run_str(&t, &short, &no_ns());
+                assert_eq!(answer, run_str(&t, &whole, &no_ns()), "{short}");
+            }
+        }
+    }
+}

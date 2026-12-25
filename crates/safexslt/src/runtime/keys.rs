@@ -125,8 +125,8 @@ impl<'a> TransformContext<'a> {
         };
         if let Some(ns) = nodes {
             let mut out: Vec<NodeId> = Vec::new();
-            let mut seen: std::collections::HashSet<NodeId> = Default::default();
-            for &n in ns {
+            let mut seen = safexslt_xpath::value::NodeHashSet::default();
+            for (round, &n) in ns.iter().enumerate() {
                 // A key-table initialisation failure propagates (the
                 // XSLT_STATE_STOPPED equivalent) and fails the transform. The
                 // recursive C call (:413-419) does NOT change `xpctxt->node`, so
@@ -135,7 +135,9 @@ impl<'a> TransformContext<'a> {
                 if let Some(list) = self.get_key(doc, &key, key_uri.as_deref(), &sv(n))? {
                     let first = out.len();
                     out.extend(list.into_iter().filter(|n| !seen.contains(n)));
-                    seen.extend(&out[first..]);
+                    if round + 1 < ns.len() {
+                        seen.extend(&out[first..]);
+                    }
                 }
             }
             return Ok(Value::Nodes(out));

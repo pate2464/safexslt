@@ -31,10 +31,10 @@ for byte, or when both programs report an error.
 
 Two things to know when you read these numbers:
 - The one C program that doesn't pass on Windows crashes in the real library there, so there is nothing to compare with.
-- The command is about as fast as `xsltproc`: 0.99 times its time over 46 cases, 1.02 for real-world stylesheets. The C library is slower
-  than libxslt, mostly for tiny documents. [Performance](docs/guide/performance.md) has all figures.
+- With real-world stylesheets the command takes 0.79 times as long as `xsltproc` on Windows, 0.85 times on Linux and
+  about 0.75 times on macOS. The C library is slower than libxslt, 1.1 to 1.2 times for whole runs and more for tiny documents. [Performance](docs/guide/performance.md) has all figures.
 
-macOS runs the unit tests and the C programs, without the comparison with the real `xsltproc`.
+macOS runs the unit tests and the tests of the C library, but not the comparison of the command with the real `xsltproc`.
 [Where it differs from libxslt](docs/guide/differences.md) lists what is known.
 
 ## Install

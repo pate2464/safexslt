@@ -42,9 +42,75 @@ impl<T: Tree + ?Sized> Walk<'_, T> {
             }
             return;
         }
+        if let NodeTest::Name(NameTest::Named { local, .. }) = query.test {
+            if self.collect_listed(query, local, from, out).is_some() {
+                return;
+            }
+        }
         let first = self.axis_next(axis, from, None);
         let next = |&node: &NodeRef| self.axis_next(axis, from, Some(node));
         self.keep(query, std::iter::successors(first, next), out);
+    }
+
+    /// The same for an element's name on an axis that can lead through the whole document, from the list of the
+    /// elements with that name. None when the tree has no such list.
+    fn collect_listed(
+        &self,
+        query: &StepQuery,
+        name: &str,
+        from: NodeRef,
+        out: &mut Vec<NodeRef>,
+    ) -> Option<()> {
+        if !matches!(
+            query.axis,
+            Axis::Preceding | Axis::Descendant | Axis::DescendantOrSelf
+        ) || matches!(self.tree.kind(from), Kind::Attribute | Kind::Namespace)
+        {
+            return None;
+        }
+        // Without children there is nothing to look for.
+        if query.axis != Axis::Preceding {
+            self.tree.first_child(from)?;
+        }
+        let place = self.tree.docord(from)?;
+        let listed = self.tree.elements_named(name)?;
+        let node = |&place: &u32| NodeRef::new(from.doc, place);
+        let from_here = listed.partition_point(|&other| other < place);
+        if query.axis != Axis::Preceding {
+            let mut start = from_here;
+            if query.axis == Axis::Descendant && listed.get(start) == Some(&place) {
+                start += 1;
+            }
+            let end = self.behind(from).map_or(listed.len(), |end| {
+                let end = self.tree.docord(end).unwrap_or(u32::MAX);
+                start + listed[start..].partition_point(|&other| other < end)
+            });
+            self.keep(query, listed[start..end].iter().map(node), out);
+            return Some(());
+        }
+        // The walk below ends at the first node of the document (xpath.c:8291), which it only meets when that has no
+        // children.
+        let first = self.tree.first_child(self.tree.root_of(from));
+        let first = first.filter(|&first| self.tree.first_child(first).is_some());
+        let mut above = self.tree.parent(from);
+        let before = listed[..from_here].iter().rev().map(node).filter(|&node| {
+            while let Some(ancestor) = above.filter(|ancestor| ancestor.node > node.node) {
+                above = self.tree.parent(ancestor);
+            }
+            above != Some(node) && first != Some(node)
+        });
+        self.keep(query, before, out);
+        Some(())
+    }
+
+    /// The first node in document order behind `node` and all below it.
+    fn behind(&self, mut node: NodeRef) -> Option<NodeRef> {
+        loop {
+            if let Some(next) = self.tree.next_sibling(node) {
+                return Some(next);
+            }
+            node = self.tree.parent(node)?;
+        }
     }
 
     fn keep(

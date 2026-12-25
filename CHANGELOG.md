@@ -12,6 +12,7 @@ The first release.
 - The EXSLT modules common, crypto, date, dynamic, functions, math, saxon, sets and strings.
 - `sxsltproc`, which takes the options of `xsltproc`. It installs with pip and cargo, or as a single file.
 - A Rust interface: compile a stylesheet once, run it from many threads, with messages and errors as values.
+- Faster than `xsltproc`: 0.79 times its time with real-world stylesheets on Windows, 0.85 on Linux, about 0.75 on macOS ([figures](docs/guide/performance.md)).
 - `--fixed` (`Mode::Fixed` in Rust) corrects 31 mistakes of libxslt that are copied otherwise.
 
 ### The C library
@@ -20,7 +21,6 @@ The first release.
 - A second package, `safexslt-fixed`, has the corrections as its default.
 
 ### Known problems
-- The C library takes longer than libxslt, 1.9 to 3.3 times for tiny documents in a loop. The command is about as fast as `xsltproc`
-  ([figures](docs/guide/performance.md)).
+- The C library takes longer than libxslt, up to 2.5 times for tiny documents in a loop ([figures](docs/guide/performance.md)).
 - Some internal functions of the C library do nothing ([the list](docs/guide/capi.md#known-limits)).
 - The few places where the output differs are in [differences.md](docs/guide/differences.md).

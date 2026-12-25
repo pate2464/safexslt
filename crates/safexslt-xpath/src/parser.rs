@@ -103,12 +103,12 @@ pub fn parse_simple_path(input: &str) -> Result<Expr, LocatedError> {
 }
 
 fn parse_with(input: &str, any_letter: bool) -> Result<Expr, LocatedError> {
-    let (tokens, spans) = match lex_spans(input) {
+    let (mut tokens, spans) = match lex_spans(input) {
         Ok(v) => v,
         Err(fail) => return Err(lexical_error(input, any_letter, fail)),
     };
     let mut parser = Parser {
-        tokens: &tokens,
+        tokens: &mut tokens,
         spans: &spans,
         input,
         any_letter,
@@ -148,7 +148,7 @@ fn lexical_error(input: &str, any_letter: bool, fail: LexFail) -> LocatedError {
     });
     spans.push(fail.start);
     let mut parser = Parser {
-        tokens: &tokens,
+        tokens: &mut tokens,
         spans: &spans,
         input,
         any_letter,
@@ -249,7 +249,8 @@ fn error_message(kind: &ParseError) -> &'static str {
 }
 
 struct Parser<'a> {
-    tokens: &'a [Token],
+    /// They move into the expression one by one ([`Self::take`]).
+    tokens: &'a mut [Token],
     /// Start offset of each token (parallel to `tokens`) — [`Self::fail_pos`].
     spans: &'a [usize],
     /// The expression. Its length is the offset libxml2 raises at when the parser ran out of
@@ -279,6 +280,12 @@ fn descendant_or_self_step() -> Step {
 impl<'a> Parser<'a> {
     fn peek(&self) -> Option<&Token> {
         self.tokens.get(self.pos)
+    }
+
+    /// The current token itself, not a copy: the parser never goes back. A comma stays in its place.
+    fn take(&mut self) -> Option<Token> {
+        let token = self.tokens.get_mut(self.pos)?;
+        Some(std::mem::replace(token, Token::Comma))
     }
 
     fn advance(&mut self) {
@@ -542,7 +549,7 @@ impl<'a> Parser<'a> {
 
     /// [15] PrimaryExpr ::= VariableReference | '(' Expr ')' | Literal | Number | FunctionCall.
     fn parse_primary_expr(&mut self) -> Result<Expr, ParseError> {
-        match self.peek().cloned() {
+        match self.take() {
             Some(Token::Var(q)) => {
                 self.advance();
                 Ok(Expr::Variable(q))
@@ -568,7 +575,7 @@ impl<'a> Parser<'a> {
                 self.advance();
                 Ok(Expr::Literal(s))
             }
-            Some(Token::Function(_)) => self.parse_function_call(),
+            Some(Token::Function(name)) => self.parse_function_call(name),
             _ => Err(ParseError::Expr),
         }
     }
@@ -576,11 +583,7 @@ impl<'a> Parser<'a> {
     /// FunctionCall ::= FunctionName '(' [Expr (',' Expr)*] ')'. The lexer emits
     /// the function NAME only; `(`, args and `)` are separate tokens
     /// ([`xmlXPathCompFunctionCall`] :10330).
-    fn parse_function_call(&mut self) -> Result<Expr, ParseError> {
-        let name = match self.peek().cloned() {
-            Some(Token::Function(q)) => q,
-            _ => return Err(ParseError::Expr),
-        };
+    fn parse_function_call(&mut self, name: QName) -> Result<Expr, ParseError> {
         self.advance();
         if self.peek() != Some(&Token::LParen) {
             return Err(ParseError::Expr);
@@ -685,7 +688,7 @@ impl<'a> Parser<'a> {
     /// level shallower than an explicit `self::node()` (`.` trips at 997, `self::node()` at 996).
     /// Neither abbreviated form takes predicates.
     fn parse_step(&mut self, steps: &mut Vec<Step>) -> Result<(), ParseError> {
-        let (axis, preloaded) = match self.peek().cloned() {
+        let (axis, preloaded) = match self.take() {
             Some(Token::Axis(a)) => {
                 self.advance();
                 if self.peek() != Some(&Token::ColonColon) {
@@ -746,7 +749,7 @@ impl<'a> Parser<'a> {
     /// The lexer already resolved the node-test position, so this just tags the
     /// resolved token ([`xmlXPathCompNodeTest`] :11036).
     fn parse_node_test(&mut self) -> Result<NodeTest, ParseError> {
-        match self.peek().cloned() {
+        match self.take() {
             Some(Token::NameTest(nt)) => {
                 self.advance();
                 Ok(NodeTest::Name(nt))
@@ -1823,5 +1826,22 @@ mod tests {
         assert_eq!(parse_located("/\u{e9} = 1").unwrap_err().pos, 1);
         assert!(parse_simple_path("/\u{e9}").is_ok());
         assert!(parse("//\u{e9} = 1").is_ok());
+    }
+
+    /// Tokens move out of the list as they are read, and an error behind them still has its place.
+    #[test]
+    fn an_error_behind_a_name_keeps_its_place() {
+        for (text, at) in [
+            ("concat($a, 'b'", 14),
+            ("concat($a 'b')", 10),
+            ("a/b[c", 5),
+            ("@x)", 2),
+            ("f(1) g", 5),
+        ] {
+            let Err(error) = parse_located(text) else {
+                panic!("{text} was accepted")
+            };
+            assert_eq!(error.pos, at, "{text}");
+        }
     }
 }

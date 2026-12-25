@@ -1,6 +1,7 @@
-"""Speed through the C library: the real xsltproc on the real libxslt and on ours (Windows).
+"""Speed through the C library: the real xsltproc on the real libxslt and on ours.
 
   uv run --project harness python harness/capi/speed.py [part of a name] [--runs 5] [--write reports/run/capi-speed.md]
+  bash harness/linux/run.sh speed-capi [the same arguments]     # Linux
 
 Cases: tests/cases/soak-*, the corpus stylesheets of harness/corpus/cases.json, and libxslt's XSLTMark. "whole run" is one
 process: start, compile, transform, save. "transform" is xsltproc's own time for one of 20 or 100 transforms with one
@@ -21,6 +22,7 @@ from pathlib import Path
 
 import run
 
+XSLTPROC = run.LIBS / "xsltproc.exe" if run.WINDOWS else run.REAL / "bin" / "xsltproc"
 CORPUS_DOCS = run.ROOT / "harness" / "corpus"
 MARK = run.CORPUS / "XSLTMark"
 
@@ -41,8 +43,10 @@ def cases(docs: Path) -> list[tuple[str, Path, list[str]]]:
 
 
 def once(box: Path, folder: Path, args: list[str], *options: str) -> tuple[float, bytes, str]:
+    # Windows finds the libraries next to the program, Linux and macOS by a variable.
+    program, env = (box / XSLTPROC.name, run.ENV) if run.WINDOWS else (XSLTPROC, {**run.ENV, run.LIBRARY_PATH: str(box)})
     start = time.perf_counter()
-    r = subprocess.run([str(box / "xsltproc.exe"), "--nonet", *options, *args], cwd=folder, capture_output=True, env=run.ENV, stdin=subprocess.DEVNULL, timeout=600)
+    r = subprocess.run([str(program), "--nonet", *options, *args], cwd=folder, capture_output=True, env=env, stdin=subprocess.DEVNULL, timeout=600)
     return (time.perf_counter() - start) * 1000, r.stdout, r.stderr.decode("utf-8", "replace")
 
 
@@ -59,7 +63,8 @@ def main() -> int:
         for side, xslt, exslt in (("real", run.LIBS / run.XSLT, run.LIBS / run.EXSLT), ("ours", run.OURS, run.OURS_EXSLT)):
             boxes[side] = box = Path(tmp) / side
             box.mkdir()
-            shutil.copy(run.LIBS / "xsltproc.exe", box)
+            if run.WINDOWS:
+                shutil.copy(XSLTPROC, box)
             shutil.copy(run.LIBS / run.XML2, box)
             shutil.copy(xslt, box / run.XSLT)
             shutil.copy(exslt, box / run.EXSLT)
@@ -86,7 +91,7 @@ def main() -> int:
         def ms(x: float | None) -> str:
             return "-" if x is None else f"{x:.2f}" if x < 10 else f"{x:.0f}"
         table = [f"| {n} | {ms(wr)} | {ms(wo)} | {times(wr, wo)} | {ms(ar)} | {ms(ao)} | {times(ar, ao)} | {x} |" for n, wr, wo, ar, ao, x in rows]
-        a.write.write_text("# Speed through the C library\n\nWritten by `harness/capi/speed.py`: xsltproc.exe with the real libxslt and with ours, milliseconds, "
+        a.write.write_text("# Speed through the C library\n\nWritten by `harness/capi/speed.py`: xsltproc with the real libxslt and with ours, milliseconds, "
                            f"best of {a.runs}.\n\n| case | whole run, real | ours | times | one transform, real | ours | times | |\n|---|---|---|---|---|---|---|---|\n"
                            + "\n".join(table) + "\n", encoding="utf-8", newline="\n")
     return 0

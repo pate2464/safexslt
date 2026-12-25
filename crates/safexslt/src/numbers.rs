@@ -839,7 +839,12 @@ fn count_any_level(
     let count_elements = count_pat.is_some_and(elements_only);
     let from_pat = from_pat.map(|list| (list, elements_only(list)));
     let mut cnt: i64 = 0;
-    let mut cur = Some(node);
+    let listed = Listed::new(tree, node, count_pat, from_pat.map(|(list, _)| list));
+    let (start, mut listed) = match listed {
+        Some(mut listed) => (listed.next(), Some(listed)),
+        None => (Some(node), None),
+    };
+    let mut cur = start;
     while let Some(c) = cur {
         let kind = tree.kind(c);
         if (kind == Kind::Element || !count_elements)
@@ -878,12 +883,64 @@ fn count_any_level(
             break;
         }
         cur = match kind {
+            _ if listed.is_some() => listed.as_mut().and_then(Listed::next),
             Kind::Namespace | Kind::Attribute => above(tree, c),
             // :660 is the same walk.
             _ => tree.node_before(c),
         };
     }
     Ok(cnt)
+}
+
+/// The elements that can match one of the patterns, from a node back to the start of its document.
+struct Listed<'t> {
+    doc: safexslt_xpath::value::DocId,
+    /// What is left for each of the names.
+    lists: Vec<&'t [u32]>,
+}
+
+impl<'t> Listed<'t> {
+    /// None when the tree has no list for one of the names, or when a pattern matches other nodes too.
+    fn new(
+        tree: &'t dyn Tree,
+        mut node: NodeId,
+        count: Option<&[CompiledPattern]>,
+        from: Option<&[CompiledPattern]>,
+    ) -> Option<Self> {
+        let default = match count {
+            Some(_) => None,
+            None if tree.kind(node) == Kind::Element => Some(tree.name(node)),
+            None => return None,
+        };
+        while matches!(tree.kind(node), Kind::Attribute | Kind::Namespace) {
+            node = above(tree, node)?;
+        }
+        let place = tree.docord(node)?;
+        let mut names: Vec<&str> = default.as_deref().into_iter().collect();
+        for pattern in count.into_iter().chain(from).flatten() {
+            let step = pattern.steps.first()?;
+            let name = step.value.as_deref().filter(|_| step.op == PatOp::Elem)?;
+            if !names.contains(&name) {
+                names.push(name);
+            }
+        }
+        let mut lists = Vec::new();
+        for name in names {
+            let list = tree.elements_named(name)?;
+            lists.push(&list[..list.partition_point(|&other| other <= place)]);
+        }
+        Some(Listed {
+            doc: node.doc,
+            lists,
+        })
+    }
+
+    fn next(&mut self) -> Option<NodeId> {
+        let list = self.lists.iter_mut().max_by_key(|list| list.last())?;
+        let (&last, rest) = list.split_last()?;
+        *list = rest;
+        Some(NodeId::new(self.doc, last))
+    }
 }
 
 /// The parent; for a namespace the element it was found at (xpath.c:2635).

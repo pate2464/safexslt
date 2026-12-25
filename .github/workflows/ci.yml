@@ -39,7 +39,7 @@ jobs:
   macos:   # macOS minutes count 10x in a private repository: once a week and by hand only, never on a push
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 5 * * 4'
     runs-on: macos-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7
@@ -69,6 +69,15 @@ jobs:
           git -C third_party/libxslt fetch -q --depth 1 https://gitlab.gnome.org/GNOME/libxslt.git 24ee4028314847b061c2a2a50919b36736828bea
           git -C third_party/libxslt checkout -q FETCH_HEAD
           bash harness/macos/capi.sh "$RUNNER_TEMP/capi-failures" | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - name: Speed, compared with the real xsltproc
+        env:
+          JUDGE_PREFIX: ${{ runner.temp }}/judge
+        run: |
+          python3 harness/corpus/fetch.py
+          cargo build --release -q -p sxsltproc
+          python3 harness/speed.py --runs 7 | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 harness/capi/speed.py --runs 5 | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash
       - uses: actions/upload-artifact@v7
         if: failure()

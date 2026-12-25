@@ -146,6 +146,7 @@ pub fn apply_stylesheet_with_opts(
     // It mutates the input tree in place (libxslt unlinks + frees the blank
     // nodes). A no-op when the stylesheet declares no strip/preserve-space.
     apply_strip_spaces(input, style);
+    input.complete();
     // A uri `xmlParseURI` rejects is RECORDED here and raised at the end:
     // libxslt pushes an EMPTY node-set and `goto error` without setting
     // `ctxt->error` (functions.c:297-302), so the walk continues and the failure

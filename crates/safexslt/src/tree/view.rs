@@ -170,6 +170,10 @@ impl Tree for Document {
         }
     }
 
+    fn elements_named(&self, name: &str) -> Option<&[u32]> {
+        self.listed_elements(name)
+    }
+
     fn is_numbered(&self, n: NodeRef) -> bool {
         self.numbered && !self.is_entity_copy(n)
     }

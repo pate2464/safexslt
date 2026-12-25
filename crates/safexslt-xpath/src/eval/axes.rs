@@ -391,12 +391,19 @@ impl<'a> Evaluator<'a> {
         // The nodes that stay move to the front.
         let mut kept = 0;
         let mut pos = 1usize; // rank among the true nodes
+        let by_position = position_test(pred);
         for i in 0..set.len() {
             let node = set[i];
             state.node = node;
             state.proximity_position = i + 1;
-            let value = self.eval_expr(pred, state)?;
-            let res = self.evaluate_predicate_result(&value, state.proximity_position);
+            let res = match &by_position {
+                // The first evaluation also finds what is wrong with the predicate, like a depth that is too large.
+                Some(test) if i > 0 => test.holds(i + 1),
+                _ => {
+                    let value = self.eval_expr(pred, state)?;
+                    self.evaluate_predicate_result(&value, state.proximity_position)
+                }
+            };
             if res && pos >= min_pos && pos <= max_pos {
                 set[kept] = node;
                 kept += 1;
@@ -459,14 +466,55 @@ impl<'a> Evaluator<'a> {
     }
 }
 
+/// A predicate that compares `position()` with a number, as in `$rows[position() > 1]`. A stylesheet that goes through a
+/// list with a recursive template evaluates it for every node that is left, in every round.
+struct PositionTest {
+    /// Whether `position()` is on the left.
+    left: bool,
+    op: RelOp,
+    number: f64,
+}
+
+impl PositionTest {
+    fn holds(&self, position: usize) -> bool {
+        let (a, b) = match self.left {
+            true => (position as f64, self.number),
+            false => (self.number, position as f64),
+        };
+        match self.op {
+            RelOp::Lt => a < b,
+            RelOp::Le => a <= b,
+            RelOp::Gt => a > b,
+            RelOp::Ge => a >= b,
+        }
+    }
+}
+
+fn is_position(expr: &Expr) -> bool {
+    matches!(expr, Expr::Function { name, args }
+        if name.prefix.is_none() && name.local == "position" && args.is_empty())
+}
+
+fn position_test(predicate: &Expr) -> Option<PositionTest> {
+    let Expr::Relational { lhs, rhs, op } = predicate else {
+        return None;
+    };
+    let (left, number) = match (&**lhs, &**rhs) {
+        (place, Expr::Number(number)) if is_position(place) => (true, *number),
+        (Expr::Number(number), place) if is_position(place) => (false, *number),
+        _ => return None,
+    };
+    Some(PositionTest {
+        left,
+        op: *op,
+        number,
+    })
+}
+
 /// The highest position that the first predicate of a step can keep, when it compares `position()` with a number, as in
 /// `item[position() <= 20]`. C walks the axis to its end and drops the rest; stopping there gives the same nodes, because
 /// neither the number of hits (`last()`) nor a later predicate can see the difference.
 fn last_position(step: &Step) -> usize {
-    let is_position = |expr: &Expr| {
-        matches!(expr, Expr::Function { name, args }
-            if name.prefix.is_none() && name.local == "position" && args.is_empty())
-    };
     let bound = match step.predicates.first() {
         Some(Expr::Relational { lhs, rhs, op }) => match (&**lhs, &**rhs, op) {
             (position, Expr::Number(n), RelOp::Lt | RelOp::Le) if is_position(position) => *n,

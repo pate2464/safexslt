@@ -16,5 +16,8 @@ categories = ["command-line-utilities", "text-processing"]
 # which a registry can resolve, so a path dependency without one cannot be packed.
 safexslt = { workspace = true }
 
+[target.'cfg(windows)'.dependencies]
+dlmalloc = { version = "0.2.14", features = ["global"] }
+
 [lints]
 workspace = true

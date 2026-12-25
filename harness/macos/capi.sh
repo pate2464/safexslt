@@ -41,4 +41,4 @@ cargo rustc --release -q -p safexslt-exslt-capi --crate-type cdylib -- -L "nativ
 cp "$target/libexslt.dylib" "$ours/libexslt.0.dylib"
 otool -L "$ours/libxslt.1.dylib" "$ours/libexslt.0.dylib"
 python3 harness/capi/build.py
-python3 harness/capi/run.py --out "$out"
+python3 harness/capi/run.py --out "$out" || { head -c 6000 "$out"/*; exit 1; }   # the log says what went wrong

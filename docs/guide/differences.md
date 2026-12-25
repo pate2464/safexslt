@@ -14,8 +14,9 @@ The engine itself passes every suite we compare it with: all of libxslt's and Xa
 programs, all the EXSLT tests, our own cases, and the DocBook and yelp-xsl real-world stylesheets, on
 both Windows and Linux. The known gaps are around the edges:
 
-- **Speed.** About the same on average. DocBook takes up to 1.1 times as long: see
-  [performance.md](performance.md).
+- **Speed.** Faster on average. On Linux tiny runs take about 0.1 ms longer: see [performance.md](performance.md).
+- **Order of reading.** Files that a stylesheet includes may be read before their turn, by other threads. Messages and output stay in
+  their usual order.
 - **Error text and exit codes.** When both programs fail on the same input, the exact wording on
   standard error, or which non-zero exit code is returned, can differ. The output itself (empty) is
   the same.
@@ -42,8 +43,8 @@ differences are known:
 
 - **Functions without effect.** About 80 exported names are steps inside libxslt's own compiler and run.
   They exist, but do nothing: [capi.md](capi.md#known-limits) names them.
-- **Speed.** Real-world stylesheets take 1.2 times as long on average, tiny documents in a loop
-  1.9 to 3.3 times: see [performance.md](performance.md).
+- **Speed.** Real-world stylesheets take 1.1 to 1.2 times as long on average, tiny documents in a loop up
+  to 2.5 times: see [performance.md](performance.md).
 - **Internal errors.** A panic inside the library is caught at every exported function, which then
   answers NULL or -1. Running out of memory or stack still ends the program, as it does with libxslt.
 - **libxml2.** The structure layouts are those of libxml2 2.11.9. Other versions are not tested.

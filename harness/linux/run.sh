@@ -2,6 +2,8 @@
 # The Linux leg. From Windows, in the repo folder:  wsl -d Ubuntu-24.04 -- bash harness/linux/run.sh <command>
 #   build | test [cargo test args] | difftest [difftest.py args] | fuzz <target> <seconds> | fuzzdiff [fuzzdiff.py args]
 #   real [xsltproc args] | gate-linux
+#   speed | speed-capi [speed.py args]   how long the command and the C library take, compared with the real ones
+#   profile [xsltproc args]             CPU time, page faults, system calls and the busiest functions of one run
 # Our C library, in place of the real libxslt.so.1 and libexslt.so.0:
 #   capi [--case capi/basic]      the C test programs and the real xsltproc, compared with the real libraries
 #   symbols                       exported names, symbol versions, SONAME and needed libraries (nm, readelf)
@@ -43,6 +45,9 @@ case $cmd in
   fuzzdiff) build; nice -n 10 python3 harness/fuzzdiff.py "$@" ;;
   fuzz) bash harness/linux/fuzz.sh "$@" ;;
   real) cd "$src"; "$JUDGE_PREFIX/bin/xsltproc" "$@" ;;
+  speed) build; python3 harness/speed.py "$@" ;;
+  profile) build; python3 harness/linux/profile.py "$@" ;;
+  speed-capi) build_capi; python3 harness/capi/speed.py "$@" ;;
   capi) build_capi; python3 harness/capi/run.py "$@" ;;
   symbols) build_capi; python3 harness/linux/symbols.py "$ours" "$JUDGE_PREFIX/lib" ;;
   asan|valgrind) build_capi; bash harness/docker/run.sh memcheck "$cmd" "$@" ;;

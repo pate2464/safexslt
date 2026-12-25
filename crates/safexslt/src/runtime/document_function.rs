@@ -1034,6 +1034,7 @@ impl<'a> TransformContext<'a> {
         // tree still resolves to the INPUT through `TreeSet::with` (dispatch on
         // `n.doc`). libxml2's nodes carry `node->doc` from the start.
         doc.retag(id);
+        doc.complete();
         let url = doc.url.clone();
         self.fragments.borrow_mut().push(doc);
         // The key can differ from `uri`: under `--path`, or when `uri` is a Windows path that
