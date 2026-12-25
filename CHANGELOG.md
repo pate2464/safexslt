@@ -3,7 +3,7 @@
 What changed, in plain words. The format follows [Keep a Changelog](https://keepachangelog.com), the version numbers
 [Semantic Versioning](https://semver.org). Before 1.0 the Rust interface can change with every minor version.
 
-## 0.1.0 (not released yet)
+## 0.1.0 (2026-12-25)
 
 The first release.
 
