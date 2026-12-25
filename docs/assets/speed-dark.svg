@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 218" width="640" height="218" role="img" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13">
+<title>Time of sxsltproc compared with xsltproc: Windows 0.79, Linux 0.85, macOS 0.75</title>
+<text x="0" y="16" font-size="15" font-weight="600" fill="#f0f6fc">Time per run, xsltproc = 1.00 (shorter is faster)</text>
+<text x="0" y="56" fill="#f0f6fc">Windows</text>
+<rect x="90" y="34" width="379" height="18" rx="3" fill="#f0883e"/>
+<text x="477" y="48" font-weight="600" fill="#f0f6fc">0.79 sxsltproc</text>
+<rect x="90" y="56" width="480" height="10" rx="3" fill="#3d444d"/>
+<text x="0" y="106" fill="#f0f6fc">Linux</text>
+<rect x="90" y="84" width="408" height="18" rx="3" fill="#f0883e"/>
+<text x="506" y="98" font-weight="600" fill="#f0f6fc">0.85 sxsltproc</text>
+<rect x="90" y="106" width="480" height="10" rx="3" fill="#3d444d"/>
+<text x="0" y="156" fill="#f0f6fc">macOS*</text>
+<rect x="90" y="134" width="360" height="18" rx="3" fill="#f0883e"/>
+<text x="458" y="148" font-weight="600" fill="#f0f6fc">0.75 sxsltproc</text>
+<rect x="90" y="156" width="480" height="10" rx="3" fill="#3d444d"/>
+<text x="0" y="196" font-size="12" fill="#9198a1">Grey: xsltproc. Average of 25 cases with DocBook, yelp-xsl, gtk-doc and AsciiDoc stylesheets.</text>
+<text x="0" y="213" font-size="12" fill="#9198a1">* measured on a shared machine of GitHub, so only a rough figure</text>
+</svg>

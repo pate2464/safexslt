@@ -1,11 +1,24 @@
 # safexslt
 
+[![CI](https://github.com/pate2464/safexslt/actions/workflows/ci.yml/badge.svg)](https://github.com/pate2464/safexslt/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/pate2464/safexslt?color=bc4c00)](https://github.com/pate2464/safexslt/releases)
+[![Licence](https://img.shields.io/badge/licence-MIT%20or%20Apache--2.0-blue)](#licence)
+[![Rust 1.85+](https://img.shields.io/badge/rust-1.85%2B-bc4c00?logo=rust)](docs/guide/install.md)
+[![Stars](https://img.shields.io/github/stars/pate2464/safexslt?style=flat&logo=github)](https://github.com/pate2464/safexslt/stargazers)
+
 **A memory-safe replacement for libxslt, written in Rust.** It runs XSLT 1.0 and EXSLT stylesheets and gives the same output as
 libxslt 1.1.45, byte for byte: as the command `sxsltproc`, as a Rust crate, and as a C library that takes the place of `libxslt`.
 
 > **Status: beta.** Everything we compare with libxslt gives the same result on Windows and Linux: its own tests, Xalan's tests and
 > real stylesheets (DocBook, yelp-xsl, gtk-doc, AsciiDoc). The C library passes the XSLT tests of PHP, lxml and xmlstarlet. It has not
 > been used in production yet, so try it with your stylesheets first.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/speed-dark.svg">
+  <img alt="Time compared with xsltproc on real-world stylesheets: 0.79 on Windows, 0.85 on Linux, about 0.75 on macOS" src="docs/assets/speed-light.svg">
+</picture>
+
+The C library is slower than libxslt instead: [all figures](docs/guide/performance.md).
 
 ## Why
 libxslt sits behind `xsltproc`, PHP's XSL extension, Python's lxml, GNOME and many documentation toolchains. It is a C library with a
@@ -103,3 +116,11 @@ Bug reports with a stylesheet, pull requests and tests are welcome: see [CONTRIB
 
 ## Licence
 [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), whichever you prefer. Credits are in [NOTICE](NOTICE).
+
+## Stars
+<a href="https://www.star-history.com/#pate2464/safexslt&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=pate2464/safexslt&type=Date&theme=dark">
+    <img alt="Stars of this repository over time" src="https://api.star-history.com/svg?repos=pate2464/safexslt&type=Date" width="600">
+  </picture>
+</a>
