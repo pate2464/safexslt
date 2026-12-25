@@ -1,6 +1,8 @@
 # Installing sxsltproc
 
-## With pip
+The packages are not on PyPI and crates.io yet: for now take a ready-made program, or build it with cargo from the repository.
+
+## With pip (not yet)
 
 ```sh
 pip install safexslt
@@ -13,7 +15,7 @@ without touching your other packages. There are wheels for Windows (x64), Linux 
 ## With cargo
 
 ```sh
-cargo install sxsltproc
+cargo install --git https://github.com/pate2464/safexslt sxsltproc
 ```
 
 ## Ready-made programs
@@ -24,7 +26,7 @@ The [releases](https://github.com/pate2464/safexslt/releases) have an archive fo
 ## From source
 
 You need [Rust](https://rustup.rs) 1.85 or newer (the C library 1.99) and nothing else. `sxsltproc` links no C library. The crates it uses
-are pure Rust: `chrono` for time zones and ICU4X for the order of letters in `xsl:sort`.
+are pure Rust: `chrono` for time zones, ICU4X for the order of letters in `xsl:sort`, and `dlmalloc` for memory on Windows.
 
 ```sh
 git clone https://github.com/pate2464/safexslt
@@ -56,8 +58,8 @@ command you ran — that is the most useful thing you can report.
 ## Platforms
 
 Windows and Linux are exercised on every change: the project runs its unit tests and compares its
-output with the real `xsltproc` on both. macOS runs the unit tests in the CI, but a macOS failure does
-not block a change, and the comparison with the real `xsltproc` is not run there.
+output with the real `xsltproc` on both. macOS runs the unit tests and the tests of the C library every
+week, but not the comparison of the command with the real `xsltproc`.
 
 ## The C library
 

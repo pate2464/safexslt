@@ -40,10 +40,11 @@ macOS runs the unit tests and the tests of the C library, but not the comparison
 ## Install
 | What | How |
 |---|---|
-| The command `sxsltproc` | `pip install safexslt` (or `pipx`, `uv tool`), `cargo install sxsltproc`, or a ready-made program from the [releases](https://github.com/pate2464/safexslt/releases) |
-| The Rust crate | `cargo add safexslt` |
+| The command `sxsltproc` | a ready-made program from the [releases](https://github.com/pate2464/safexslt/releases), or `cargo install --git https://github.com/pate2464/safexslt sxsltproc` |
+| The Rust crate | `cargo add safexslt --git https://github.com/pate2464/safexslt` |
 | The C library | a zip for Windows, a `.tar.gz` or `.deb` for Linux from the [releases](https://github.com/pate2464/safexslt/releases): see [the C library](docs/guide/capi.md) |
 
+**Not on PyPI and crates.io yet.** Until this line is gone, a package called safexslt there is not ours.
 [Installing](docs/guide/install.md) has the details, also for building from source with Rust 1.85 or later.
 
 ## Use it
@@ -69,8 +70,8 @@ If the output differs from `xsltproc`, please [open an issue](https://github.com
 the input. That is the most useful thing you can do for the project.
 
 ## What "memory-safe" covers
-- **The `sxsltproc` tool and the `safexslt` crates** are Rust, contain no `unsafe` code and use no C libraries. That includes the XML
-  and HTML parsers, XPath and the serializer.
+- **The `sxsltproc` tool and the `safexslt` crates** are Rust, contain no `unsafe` code of their own and use no C libraries. That includes the
+  XML and HTML parsers, XPath and the serializer. A few crates they use have some, such as `dlmalloc`, the allocator on Windows.
 - **The C library (`safexslt-capi`)** has to exchange documents with the program that loads it, as libxml2 structures. It contains
   `unsafe` code at that boundary, and the host's C libxml2 is still in the process. It is safer than libxslt, not fully memory-safe.
   How to link it: [docs/guide/capi.md](docs/guide/capi.md); what does not work yet:
