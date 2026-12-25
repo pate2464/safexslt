@@ -1,7 +1,7 @@
 # Using safexslt from Rust
 
 ```sh
-cargo add safexslt --git https://github.com/pate2464/safexslt
+cargo add safexslt
 ```
 
 Compile the stylesheet once, then run it as often as you like:

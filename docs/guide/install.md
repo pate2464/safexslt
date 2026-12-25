@@ -1,8 +1,6 @@
 # Installing sxsltproc
 
-The packages are not on PyPI and crates.io yet: for now take a ready-made program, or build it with cargo from the repository.
-
-## With pip (not yet)
+## With pip
 
 ```sh
 pip install safexslt
@@ -15,7 +13,7 @@ without touching your other packages. There are wheels for Windows (x64), Linux 
 ## With cargo
 
 ```sh
-cargo install --git https://github.com/pate2464/safexslt sxsltproc
+cargo install sxsltproc
 ```
 
 ## Ready-made programs

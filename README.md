@@ -2,6 +2,9 @@
 
 [![CI](https://github.com/pate2464/safexslt/actions/workflows/ci.yml/badge.svg)](https://github.com/pate2464/safexslt/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/pate2464/safexslt?color=bc4c00)](https://github.com/pate2464/safexslt/releases)
+[![PyPI](https://img.shields.io/pypi/v/safexslt?color=3775a9)](https://pypi.org/project/safexslt/)
+[![crates.io](https://img.shields.io/crates/v/safexslt?color=bc4c00)](https://crates.io/crates/safexslt)
+[![docs.rs](https://img.shields.io/docsrs/safexslt)](https://docs.rs/safexslt)
 [![Licence](https://img.shields.io/badge/licence-MIT%20or%20Apache--2.0-blue)](#licence)
 [![Rust 1.85+](https://img.shields.io/badge/rust-1.85%2B-bc4c00?logo=rust)](docs/guide/install.md)
 [![Stars](https://img.shields.io/github/stars/pate2464/safexslt?style=flat&logo=github)](https://github.com/pate2464/safexslt/stargazers)
@@ -53,11 +56,10 @@ macOS runs the unit tests and the tests of the C library, but not the comparison
 ## Install
 | What | How |
 |---|---|
-| The command `sxsltproc` | a ready-made program from the [releases](https://github.com/pate2464/safexslt/releases), or `cargo install --git https://github.com/pate2464/safexslt sxsltproc` |
-| The Rust crate | `cargo add safexslt --git https://github.com/pate2464/safexslt` |
+| The command `sxsltproc` | `pip install safexslt` (or `pipx`, `uv tool`), `cargo install sxsltproc`, or a ready-made program from the [releases](https://github.com/pate2464/safexslt/releases) |
+| The Rust crate | `cargo add safexslt` |
 | The C library | a zip for Windows, a `.tar.gz` or `.deb` for Linux from the [releases](https://github.com/pate2464/safexslt/releases): see [the C library](docs/guide/capi.md) |
 
-**Not on PyPI and crates.io yet.** Until this line is gone, a package called safexslt there is not ours.
 [Installing](docs/guide/install.md) has the details, also for building from source with Rust 1.85 or later.
 
 ## Use it
