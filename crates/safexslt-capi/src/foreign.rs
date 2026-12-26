@@ -15,6 +15,7 @@ use safexslt::locks::LockAnyway;
 use safexslt::runtime::TransformContext;
 use safexslt::tree::NodeId;
 
+use crate::later::Later;
 use crate::libxml2::{XML_DOCUMENT_NODE, XmlDoc, XmlNode, XmlNodeSet};
 use crate::libxslt::XsltStylesheet;
 use crate::stylesheet::{stylesheet_arena_node, stylesheet_host_node};
@@ -42,8 +43,8 @@ struct LoadedDoc {
 pub(crate) type InputHosts = (
     u32,
     Arc<Vec<usize>>,
-    Arc<HashMap<NodeId, usize>>,
-    Arc<HashMap<NodeId, usize>>,
+    Later<NodeId, usize>,
+    Later<NodeId, usize>,
 );
 
 thread_local! {

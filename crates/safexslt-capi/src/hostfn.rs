@@ -77,6 +77,7 @@
 use safexslt::tree::NumberMap as HashMap;
 use std::cell::RefCell;
 use std::ffi::{CStr, CString};
+use std::ops::Deref;
 use std::sync::Arc;
 
 use core::ffi::{c_char, c_int, c_void};
@@ -460,8 +461,8 @@ const STACK_SLOTS: usize = 10;
 /// `Send + Sync`.
 pub fn build(
     input_hosts: Arc<Vec<usize>>,
-    attr_hosts: Arc<HashMap<NodeId, usize>>,
-    ns_hosts: Arc<HashMap<NodeId, usize>>,
+    attr_hosts: impl Deref<Target = HashMap<NodeId, usize>> + Send + Sync + 'static,
+    ns_hosts: impl Deref<Target = HashMap<NodeId, usize>> + Send + Sync + 'static,
     input_doc_id: u32,
     ctxt_ptr: usize,
     pump: Arc<PumpEnd>,

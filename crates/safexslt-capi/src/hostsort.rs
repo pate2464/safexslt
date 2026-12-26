@@ -19,6 +19,7 @@ use safexslt::runtime::{HostSortForm, HostSortHook, SortAttribute, TransformCont
 use safexslt::tree::NodeId;
 
 use crate::hostfn::{fragment_host_node, host_input_node};
+use crate::later::Later;
 use crate::libxml2::{
     XmlChar, XmlNode, XmlXPathContext, xmlDictLookup, xmlFree, xmlMalloc, xmlXPathFreeNodeSet,
     xmlXPathNodeSetCreate,
@@ -48,10 +49,10 @@ thread_local! {
 static FORMS: Mutex<()> = Mutex::new(());
 
 /// Build the hook of one run from the input document's tables (node, attribute, namespace).
-pub fn build(
+pub(crate) fn build(
     hosts: Arc<Vec<usize>>,
-    attrs: Arc<HashMap<NodeId, usize>>,
-    nss: Arc<HashMap<NodeId, usize>>,
+    attrs: Later<NodeId, usize>,
+    nss: Later<NodeId, usize>,
     input_doc_id: u32,
 ) -> HostSortHook {
     Arc::new(

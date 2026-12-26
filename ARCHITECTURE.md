@@ -122,7 +122,7 @@ change that does more work fails them.
 
 ## The C library
 A program that uses libxslt passes libxml2 documents in and expects libxml2 documents back. The engine never touches those. For a run:
-1. `copyin.rs` copies the host's document into a `Document` and remembers which host node belongs to which of ours.
+1. `copyin.rs` copies the host's document into a `Document` and remembers which host node belongs to which of ours (`later.rs`: tables made at first use).
 2. `apply.rs` runs the engine that `stylesheet.rs` compiled; `apply/run.rs` has the hooks to the host and the thread.
 3. `copyout.rs` builds a libxml2 result document, which the host owns and frees (`dtdout.rs`: the DTD of a loaded file; `dtdtext.rs`: its text). While a run calls back into the host, `seam.rs`
    keeps such a document up to date (through `safexslt/src/mirror.rs`).

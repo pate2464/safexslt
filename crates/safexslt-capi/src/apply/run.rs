@@ -1,7 +1,6 @@
 //! One run of the engine for a host program: the input is copied in, the engine gets the hooks through which it
 //! reaches the host, and the run happens on a thread with a large stack.
 
-use safexslt::tree::NumberMap as HashMap;
 use std::ffi::CStr;
 use std::sync::{Arc, Mutex};
 
@@ -25,6 +24,7 @@ use super::{
 };
 use crate::copyin::copy_in;
 use crate::foreign::InputHosts;
+use crate::later::Later;
 use crate::libxml2::XmlDoc;
 use crate::libxslt::XsltTransformContext;
 use crate::pump::{Pump, PumpEnd};
@@ -37,7 +37,7 @@ pub(super) struct Input {
     /// Our nodes to the host's: the nodes, the attributes and the namespace declarations.
     hosts: InputHosts,
     /// The host's nodes of all three kinds to ours.
-    back: HashMap<usize, NodeId>,
+    back: Later<usize, NodeId>,
 }
 
 impl Input {
@@ -48,23 +48,31 @@ impl Input {
     /// `doc` is a live document.
     pub(super) unsafe fn new(doc: *mut XmlDoc) -> Option<Self> {
         // SAFETY: the contract above.
-        let mut copied = unsafe { copy_in(doc) }?;
-        let side = copied.take_side();
-        let attributes = side.attr_hosts.iter().map(|(&id, &p)| (id, p as usize));
-        let attributes: HashMap<_, _> = attributes.collect();
-        let namespaces = side.ns_hosts.iter().map(|(&id, &p)| (id, p as usize));
-        let namespaces: HashMap<_, _> = namespaces.collect();
-        let (document, nodes, mut back) = copied.into_parts();
-        back.extend(side.attr_back);
-        back.extend(side.ns_back);
+        let (document, pairs) = unsafe { copy_in(doc) }?.into_pairs();
+        let id = document.root().doc;
         // Addresses as numbers: a raw pointer cannot go to another thread.
-        let nodes: Vec<usize> = nodes.into_iter().map(|p| p as usize).collect();
+        let nodes: Vec<usize> = pairs.nodes.into_iter().map(|p| p as usize).collect();
+        let attributes = pairs.attributes.into_iter().map(|(id, p)| (id, p as usize));
+        let namespaces = pairs.namespaces.into_iter().map(|(id, p)| (id, p as usize));
+        let nodes = Arc::new(nodes);
+        let attributes: Arc<[(NodeId, usize)]> = attributes.collect();
+        let namespaces: Arc<[(NodeId, usize)]> = namespaces.collect();
+        let forward = |pairs: &Arc<[(NodeId, usize)]>| {
+            let pairs = Arc::clone(pairs);
+            Later::new(move || pairs.iter().copied().collect())
+        };
         let hosts = (
-            document.root().doc,
-            Arc::new(nodes),
-            Arc::new(attributes),
-            Arc::new(namespaces),
+            id,
+            Arc::clone(&nodes),
+            forward(&attributes),
+            forward(&namespaces),
         );
+        let back = Later::new(move || {
+            let nodes = (0..).zip(nodes.iter()).filter(|(_, host)| **host != 0);
+            let nodes = nodes.map(|(node, &host)| (host, NodeId::new(id, node)));
+            let others = attributes.iter().chain(namespaces.iter());
+            nodes.chain(others.map(|&(id, host)| (host, id))).collect()
+        });
         Some(Input {
             document,
             hosts,
@@ -78,8 +86,8 @@ impl Input {
         let id = document.root().doc;
         Input {
             document,
-            hosts: (id, Arc::default(), Arc::default(), Arc::default()),
-            back: HashMap::default(),
+            hosts: (id, Arc::default(), Later::default(), Later::default()),
+            back: Later::default(),
         }
     }
 }
@@ -269,7 +277,7 @@ pub(crate) unsafe fn outside_run<T: Send>(
 /// Where the engine works for a host: the input's nodes and the context.
 struct Place<'a> {
     hosts: &'a InputHosts,
-    back: &'a HashMap<usize, NodeId>,
+    back: &'a Later<usize, NodeId>,
     ctxt: usize,
     option_bits: c_int,
 }
@@ -284,7 +292,7 @@ impl Place<'_> {
         let work = move || {
             safexslt::install_run_globals(&process);
             crate::pump::work_for(Some(Arc::clone(&end)));
-            live::park_back(self.back);
+            live::park_back_later(self.back);
             crate::foreign::park_input(self.hosts.clone());
             live::park_mirror_ctxt(self.ctxt as *mut XsltTransformContext);
             install_log_sink(Some(Arc::clone(&hooks.errors)));

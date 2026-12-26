@@ -38,6 +38,8 @@
 //! back.
 
 use safexslt::tree::NumberMap as HashMap;
+use std::borrow::Cow;
+use std::cell::OnceCell;
 
 use core::ffi::{CStr, c_char};
 
@@ -72,6 +74,14 @@ unsafe fn cstr(p: *const XmlChar) -> Option<String> {
     }
 }
 
+/// [`cstr`] without a copy, for as long as the host's document stays as it is.
+///
+/// SAFETY: as [`cstr`]; the caller lets go of the text before the host can change the document.
+unsafe fn text<'a>(p: *const XmlChar) -> Option<Cow<'a, str>> {
+    // SAFETY: the contract above.
+    (!p.is_null()).then(|| unsafe { CStr::from_ptr(p as *const c_char) }.to_string_lossy())
+}
+
 /// The SECOND side table: the host pointers that are NOT an
 /// `xmlNodePtr`. libxslt hands an attribute over as an `xmlAttrPtr` and a
 /// namespace declaration as an `xmlNsPtr`, and `_xmlAttr` diverges from
@@ -104,11 +114,45 @@ pub(crate) struct AttrNsTables {
 /// `side` is the SECOND side table: attributes and namespace
 /// declarations are handed over as `xmlAttrPtr` / `xmlNsPtr`, not `xmlNodePtr`,
 /// so they ride their own tables (see [`AttrNsTables`]).
+///
+/// The walk only fills lists; the two tables for lookups are built from them when they are needed.
 pub struct CopiedDoc {
     doc: Document,
-    hosts: Vec<*mut XmlNode>,
-    back: HashMap<usize, NodeId>,
-    side: AttrNsTables,
+    pairs: Pairs,
+    back: OnceCell<HashMap<usize, NodeId>>,
+    side: OnceCell<AttrNsTables>,
+}
+
+/// Which node of the host became which of ours.
+#[derive(Default)]
+pub(crate) struct Pairs {
+    /// By the number of our node. NULL for one that is an attribute or a declaration.
+    pub(crate) nodes: Vec<*mut XmlNode>,
+    pub(crate) attributes: Vec<(NodeId, *mut XmlAttr)>,
+    pub(crate) namespaces: Vec<(NodeId, *mut XmlNs)>,
+}
+
+impl Pairs {
+    /// The table from the host's nodes to ours, without attributes and declarations. `doc` is the number of our document.
+    fn back(&self, doc: u32) -> HashMap<usize, NodeId> {
+        let nodes = (0..).zip(&self.nodes).filter(|(_, host)| !host.is_null());
+        nodes
+            .map(|(node, &host)| (host as usize, NodeId::new(doc, node)))
+            .collect()
+    }
+
+    fn side(&self) -> AttrNsTables {
+        AttrNsTables {
+            attr_hosts: self.attributes.iter().copied().collect(),
+            attr_back: (self.attributes.iter())
+                .map(|&(id, host)| (host as usize, id))
+                .collect(),
+            ns_hosts: self.namespaces.iter().copied().collect(),
+            ns_back: (self.namespaces.iter())
+                .map(|&(id, host)| (host as usize, id))
+                .collect(),
+        }
+    }
 }
 
 impl CopiedDoc {
@@ -126,19 +170,28 @@ impl CopiedDoc {
     /// The compiled [`Stylesheet`] takes ownership of the document, so the tables
     /// have to live on beside it — the stylesheet registry keeps all three.
     pub fn into_parts(self) -> (Document, Vec<*mut XmlNode>, HashMap<usize, NodeId>) {
-        (self.doc, self.hosts, self.back)
+        let doc = self.doc.root().doc;
+        let back = self
+            .back
+            .into_inner()
+            .unwrap_or_else(|| self.pairs.back(doc));
+        (self.doc, self.pairs.nodes, back)
     }
 
-    /// Hand over the second side table, which the calls to the host's functions need: the node table has no
-    /// attributes and declarations. [`Self::into_parts`] has the rest.
-    pub(crate) fn take_side(&mut self) -> AttrNsTables {
-        std::mem::take(&mut self.side)
+    /// The document and the lists behind the tables, for a caller that may not need the tables.
+    pub(crate) fn into_pairs(self) -> (Document, Pairs) {
+        (self.doc, self.pairs)
     }
 
-    /// The second side table, borrowed.
-    #[cfg(test)]
+    /// The table from the host's nodes to ours.
+    fn back(&self) -> &HashMap<usize, NodeId> {
+        self.back
+            .get_or_init(|| self.pairs.back(self.doc.root().doc))
+    }
+
+    /// The second side table.
     pub(crate) fn side(&self) -> &AttrNsTables {
-        &self.side
+        self.side.get_or_init(|| self.pairs.side())
     }
 
     /// Copy a tree that hangs in no document too, beside the document: its top has the document as its parent, as for
@@ -156,11 +209,11 @@ impl CopiedDoc {
             let top = topmost(node);
             let host = (*top).doc;
             let (root, xml_ns) = (self.doc.root(), self.doc.xml_namespace());
+            // They would miss the new nodes.
+            (self.back, self.side) = (OnceCell::new(), OnceCell::new());
             let mut walker = Walker {
                 doc: &mut self.doc,
-                hosts: &mut self.hosts,
-                back: &mut self.back,
-                side: &mut self.side,
+                pairs: &mut self.pairs,
                 nsmap: HashMap::default(),
                 xml_ns,
                 old_ns: if host.is_null() {
@@ -184,7 +237,7 @@ impl CopiedDoc {
     /// `None` for an index the table does not cover — the arena never grows past
     /// it during a copy, so this only guards a caller handing in a foreign id.
     pub fn host_node(&self, id: NodeId) -> Option<*mut XmlNode> {
-        self.hosts.get(id.node as usize).copied()
+        self.pairs.nodes.get(id.node as usize).copied()
     }
 
     /// The arena node a HOST node became (the reverse road — a host-built
@@ -194,31 +247,31 @@ impl CopiedDoc {
     /// (`atype` vs `content`), so one pointer type cannot carry both — they ride
     /// the SECOND table ([`arena_attr_node`] / [`arena_ns_node`]).
     pub fn arena_node(&self, host: *mut XmlNode) -> Option<NodeId> {
-        self.back.get(&(host as usize)).copied()
+        self.back().get(&(host as usize)).copied()
     }
 
     /// The host `xmlAttrPtr` an arena attribute node was copied FROM (the forward road — an
     /// `//@foo` result node handed to host code). `None` for a
     /// node the attribute table does not cover (an element, text, …).
     pub fn host_attr(&self, id: NodeId) -> Option<*mut XmlAttr> {
-        self.side.attr_hosts.get(&id).copied()
+        self.side().attr_hosts.get(&id).copied()
     }
 
     /// The arena attribute node a HOST `xmlAttrPtr` became (the reverse
     /// road — a host-built attribute in a node-set).
     pub fn arena_attr_node(&self, host: *mut XmlAttr) -> Option<NodeId> {
-        self.side.attr_back.get(&(host as usize)).copied()
+        self.side().attr_back.get(&(host as usize)).copied()
     }
 
     /// The host `xmlNsPtr` an arena namespace-declaration node was copied FROM
     /// (the forward road). `None` for a node the ns table does not cover.
     pub fn host_ns(&self, id: NodeId) -> Option<*mut XmlNs> {
-        self.side.ns_hosts.get(&id).copied()
+        self.side().ns_hosts.get(&id).copied()
     }
 
     /// The arena namespace-declaration node a HOST `xmlNsPtr` became (the reverse road).
     pub fn arena_ns_node(&self, host: *mut XmlNs) -> Option<NodeId> {
-        self.side.ns_back.get(&(host as usize)).copied()
+        self.side().ns_back.get(&(host as usize)).copied()
     }
 }
 
@@ -258,11 +311,7 @@ unsafe fn copy(host: *mut XmlDoc, tables: bool) -> Option<CopiedDoc> {
     // SAFETY: `host` is a live document the caller owns (see the contract above).
     unsafe {
         let mut doc = Document::new();
-        let mut hosts: Vec<*mut XmlNode> = Vec::new();
-        let mut back: HashMap<usize, NodeId> = HashMap::default();
-        // The SECOND side table (attributes / ns decls); filled by the
-        // walk's attribute and ns-decl arms, kept on the CopiedDoc.
-        let mut side = AttrNsTables::default();
+        let mut pairs = Pairs::default();
         let root = doc.root();
         let xml_ns = doc.xml_namespace();
         // doc->URL is the identity the document cache keys on (documents.c:364-370).
@@ -288,13 +337,11 @@ unsafe fn copy(host: *mut XmlDoc, tables: bool) -> Option<CopiedDoc> {
         scan_attr_table(&mut doc, (*host).intSubset);
         scan_attr_table(&mut doc, (*host).extSubset);
         let old_ns = (*host).oldNs;
-        register(&mut hosts, &mut back, root, host as *mut XmlNode);
+        register(&mut pairs.nodes, root, host as *mut XmlNode);
 
         let mut w = Walker {
             doc: &mut doc,
-            hosts: &mut hosts,
-            back: &mut back,
-            side: &mut side,
+            pairs: &mut pairs,
             nsmap: HashMap::default(),
             xml_ns,
             old_ns,
@@ -309,9 +356,9 @@ unsafe fn copy(host: *mut XmlDoc, tables: bool) -> Option<CopiedDoc> {
         }
         Some(CopiedDoc {
             doc,
-            hosts,
-            back,
-            side,
+            pairs,
+            back: OnceCell::new(),
+            side: OnceCell::new(),
         })
     }
 }
@@ -358,13 +405,13 @@ pub unsafe fn copy_in_around(node: *mut XmlNode) -> Option<CopiedDoc> {
         let host = (*top).doc;
         let mut doc = Document::new();
         let (root, xml_ns) = (doc.root(), doc.xml_namespace());
-        let (mut hosts, mut back) = (vec![core::ptr::null_mut()], HashMap::default());
-        let mut side = AttrNsTables::default();
+        let mut pairs = Pairs {
+            nodes: vec![core::ptr::null_mut()],
+            ..Pairs::default()
+        };
         let mut walker = Walker {
             doc: &mut doc,
-            hosts: &mut hosts,
-            back: &mut back,
-            side: &mut side,
+            pairs: &mut pairs,
             nsmap: HashMap::default(),
             xml_ns,
             old_ns: if host.is_null() {
@@ -378,20 +425,17 @@ pub unsafe fn copy_in_around(node: *mut XmlNode) -> Option<CopiedDoc> {
         walker.walk(top, root);
         Some(CopiedDoc {
             doc,
-            hosts,
-            back,
-            side,
+            pairs,
+            back: OnceCell::new(),
+            side: OnceCell::new(),
         })
     }
 }
 
-/// The walk's state: the arena being filled plus the two tables.
+/// The walk's state: the arena being filled plus the lists of what became what.
 struct Walker<'a> {
     doc: &'a mut Document,
-    hosts: &'a mut Vec<*mut XmlNode>,
-    back: &'a mut HashMap<usize, NodeId>,
-    /// the SECOND side table: attributes / ns decls.
-    side: &'a mut AttrNsTables,
+    pairs: &'a mut Pairs,
     /// host namespace pointer → the arena namespace node it became.
     nsmap: HashMap<*mut XmlNs, NodeId>,
     /// the hidden predefined `xml` namespace node.
@@ -401,7 +445,7 @@ struct Walker<'a> {
     /// the host document itself: `xmlIsID` needs it to consult the DTD
     /// when deciding whether an attribute is an ID.
     host: *mut XmlDoc,
-    /// Whether to fill the tables.
+    /// Whether to fill the lists.
     tables: bool,
 }
 
@@ -447,7 +491,7 @@ impl Walker<'_> {
                 // doc->children), so the DTD is skipped here.
                 _ => return None,
             };
-            let name = cstr((*cur).name).unwrap_or_default();
+            let name = text((*cur).name).unwrap_or_default();
             let id = match kind {
                 NodeKind::Element => self.doc.new_element(parent, &name),
                 NodeKind::Text => {
@@ -455,7 +499,7 @@ impl Walker<'_> {
                         parent,
                         NodeKind::Text,
                         "",
-                        cstr((*cur).content).as_deref(),
+                        text((*cur).content).as_deref(),
                     );
                     if (*cur).type_ == XML_CDATA_SECTION_NODE {
                         self.doc.get_mut(id).cdata = true;
@@ -476,17 +520,17 @@ impl Walker<'_> {
                 }
                 NodeKind::Comment => self
                     .doc
-                    .push_comment_opt(parent, cstr((*cur).content).as_deref()),
+                    .push_comment_opt(parent, text((*cur).content).as_deref()),
                 NodeKind::Pi => self
                     .doc
-                    .push_pi(parent, &name, cstr((*cur).content).as_deref()),
+                    .push_pi(parent, &name, text((*cur).content).as_deref()),
                 NodeKind::EntityRef => self.doc.push_entity_ref(parent, &name),
                 // the kinds above are the only ones the first match produces
                 NodeKind::Root | NodeKind::Attribute | NodeKind::Namespace => return None,
             };
             self.doc.get_mut(id).line = (*cur).line as u32;
             if self.tables {
-                register(self.hosts, self.back, id, cur);
+                register(&mut self.pairs.nodes, id, cur);
             }
 
             if kind == NodeKind::Element {
@@ -511,8 +555,8 @@ impl Walker<'_> {
             let mut ns = (*cur).nsDef;
             while !ns.is_null() {
                 let next = (*ns).next;
-                let prefix = cstr((*ns).prefix).unwrap_or_default();
-                let decl = match cstr((*ns).href) {
+                let prefix = text((*ns).prefix).unwrap_or_default();
+                let decl = match text((*ns).href) {
                     // `xmlns:xml` never becomes a declaration of its own — 2.11.9's
                     // xmlNewNs refuses it outright (tree.c:739-742) and our parser
                     // drops it too — so it maps to the hidden predefined node.
@@ -528,8 +572,7 @@ impl Walker<'_> {
                 // side table: it is an `xmlNsPtr`, a different struct from
                 // `_xmlNode`, so the node table cannot carry it.
                 if self.tables {
-                    self.side.ns_hosts.insert(decl, ns);
-                    self.side.ns_back.insert(ns as usize, decl);
+                    self.pairs.namespaces.push((decl, ns));
                 }
                 ns = next;
             }
@@ -549,11 +592,11 @@ impl Walker<'_> {
             let mut attr = (*cur).properties;
             while !attr.is_null() {
                 let next = (*attr).next;
-                let name = cstr((*attr).name).unwrap_or_default();
+                let name = text((*attr).name).unwrap_or_default();
                 let value = if (*attr).children.is_null() {
                     None
                 } else {
-                    cstr((*(*attr).children).content)
+                    text((*(*attr).children).content)
                 };
                 let ns = self.bind_ns((*attr).ns);
                 // Two attributes of the same namespace and name can stand here: under two
@@ -564,8 +607,7 @@ impl Walker<'_> {
                 // table: it is an `xmlAttrPtr`, not an `xmlNodePtr` (`_xmlAttr`
                 // diverges from `_xmlNode` at offset 80, `atype` vs `content`).
                 if self.tables {
-                    self.side.attr_hosts.insert(id, attr);
-                    self.side.attr_back.insert(attr as usize, id);
+                    self.pairs.attributes.push((id, attr));
                 }
                 // libxml2 never stamps an attribute's own line: xmlGetLineNoInternal
                 // (tree.c:4749, the non-element/text/comment/PI arm) falls through
@@ -611,19 +653,13 @@ impl Walker<'_> {
     }
 }
 
-/// Record one arena node ↔ host node pair in both directions.
-fn register(
-    hosts: &mut Vec<*mut XmlNode>,
-    back: &mut HashMap<usize, NodeId>,
-    id: NodeId,
-    host: *mut XmlNode,
-) {
+/// Record which host node an arena node was made from.
+fn register(hosts: &mut Vec<*mut XmlNode>, id: NodeId, host: *mut XmlNode) {
     let idx = id.node as usize;
     if hosts.len() <= idx {
         hosts.resize(idx + 1, core::ptr::null_mut());
     }
     hosts[idx] = host;
-    back.insert(host as usize, id);
 }
 
 /// Copy the DOCTYPE metadata: `standalone`, and the internal/external

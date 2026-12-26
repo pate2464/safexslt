@@ -160,6 +160,8 @@ pub(crate) unsafe fn copy_out_with_dict(
             old_ns: (*host).oldNs,
             base: 0,
             refs: HashSet::default(),
+            first: Text::default(),
+            second: Text::default(),
         };
         // The arena root stands for the xmlDoc; its children are the document's
         // top-level nodes, in document order (tree.rs's invariant).
@@ -202,6 +204,9 @@ struct Builder {
     base: u32,
     /// The attributes that name an ID.
     refs: HashSet<NodeId>,
+    /// For the text that libxml2 copies next, and for a second one at the same time.
+    first: Text,
+    second: Text,
 }
 
 /// Copy one file out of a document that several stylesheet files were merged into.
@@ -234,6 +239,8 @@ pub(crate) unsafe fn copy_out_file(
             old_ns: (*host).oldNs,
             base: file.node,
             refs: HashSet::default(),
+            first: Text::default(),
+            second: Text::default(),
         };
         for &child in doc.children(file) {
             b.build(doc, child, host.cast::<XmlNode>());
@@ -284,15 +291,11 @@ impl Builder {
                 NodeKind::Element => self.build_element(src, id),
                 NodeKind::Text => {
                     let node = src.get(id);
-                    let content = nul(node.value.as_deref().unwrap_or(""));
+                    let content = self.first.of(node.value.as_deref().unwrap_or(""));
                     let n = if node.cdata {
-                        xmlNewCDataBlock(
-                            self.doc,
-                            content.as_ptr().cast::<XmlChar>(),
-                            content.to_bytes().len() as c_int,
-                        )
+                        xmlNewCDataBlock(self.doc, content, self.first.len() as c_int)
                     } else {
-                        xmlNewDocText(self.doc, content.as_ptr().cast::<XmlChar>())
+                        xmlNewDocText(self.doc, content)
                     };
                     if n.is_null() {
                         return None;
@@ -351,13 +354,8 @@ impl Builder {
         // SAFETY: `src.get(id)` is an arena node the caller owns; libxml2 strdups
         // (or dict-interns) the name and copies nothing else.
         unsafe {
-            let name = nul(&src.get(id).name);
-            xmlNewDocNode(
-                self.doc,
-                core::ptr::null_mut(),
-                name.as_ptr().cast::<XmlChar>(),
-                core::ptr::null(),
-            )
+            let name = self.first.of(&src.get(id).name);
+            xmlNewDocNode(self.doc, core::ptr::null_mut(), name, core::ptr::null())
         }
     }
 
@@ -412,16 +410,16 @@ impl Builder {
             for &a in src.attributes(elem) {
                 let node = src.get(a);
                 let ns = self.bind(src, a);
-                let name = nul(&node.name);
-                let value = opt_nul(node.value.as_deref());
-                let attr = xmlNewNsProp(host, ns, name.as_ptr().cast::<XmlChar>(), px(&value));
+                let name = self.first.of(&node.name);
+                let value = self.second.of_optional(node.value.as_deref());
+                let attr = xmlNewNsProp(host, ns, name, value);
                 if attr.is_null() {
                     continue;
                 }
                 self.register(a, attr.cast());
                 if self.refs.contains(&a) {
                     let none = core::ptr::null_mut();
-                    crate::libxml2::xmlAddRef(none, self.doc, px(&value), attr);
+                    crate::libxml2::xmlAddRef(none, self.doc, value, attr);
                 }
             }
         }
@@ -536,9 +534,46 @@ pub(crate) fn px(c: &Option<CString>) -> *const XmlChar {
         .map_or(core::ptr::null(), |s| s.as_ptr().cast::<XmlChar>())
 }
 
+/// A text for libxml2, which wants a NUL at its end and copies it. The memory is used again for the next one.
+#[derive(Default)]
+struct Text(Vec<u8>);
+
+impl Text {
+    /// `text` up to its first NUL. It stays until the next call.
+    fn of(&mut self, text: &str) -> *const XmlChar {
+        let text = text.split('\0').next().unwrap_or_default();
+        self.0.clear();
+        self.0.extend_from_slice(text.as_bytes());
+        self.0.push(0);
+        self.0.as_ptr().cast()
+    }
+
+    fn of_optional(&mut self, text: Option<&str>) -> *const XmlChar {
+        text.map_or(core::ptr::null(), |text| self.of(text))
+    }
+
+    /// The length without the NUL.
+    fn len(&self) -> usize {
+        self.0.len().saturating_sub(1)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_text_ends_at_its_first_nul_and_the_next_one_replaces_it() {
+        let mut text = Text::default();
+        for (given, want) in [("long enough", "long enough"), ("a\0b", "a"), ("", "")] {
+            let at = text.of(given);
+            // SAFETY: `of` wrote a NUL, and `text` is not used in between.
+            let read = unsafe { CStr::from_ptr(at.cast()) }.to_str();
+            assert_eq!((read, text.len()), (Ok(want), want.len()));
+        }
+        assert!(text.of_optional(None).is_null());
+    }
+
     use core::ffi::CStr;
 
     // The host documents the tests read come back through the same mirrors the

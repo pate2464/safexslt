@@ -28,19 +28,19 @@ Linux ours takes about 0.1 ms longer to start.
 Part of the speed comes from a second processor: when a stylesheet includes many files, other threads read some of them ahead.
 
 ## The C library
-The real `xsltproc` on our library and on libxslt, best of 5. "One transformation" leaves out loading the stylesheet.
+The real `xsltproc` on our library and on libxslt, best of 5 on Windows and of 7 on Linux. "One transformation" leaves out loading the stylesheet.
 
 | What | Windows, whole run | Windows, one transformation | Linux, whole run | Linux, one transformation |
 |---|---|---|---|---|
-| Real-world stylesheets (24 cases), geometric mean | 1.11 | 1.13 | 1.18 | 1.02 |
-| the range | 0.88 to 1.22 | 0.78 to 1.42 | 0.61 to 1.31 | 0.40 to 1.50 |
-| Small stylesheets (31 cases), geometric mean | 1.12 | 1.32 | 1.32 | 1.52 |
-| the range | 0.90 to 1.32 | 0.40 to 2.33 | 0.78 to 1.61 | 0.30 to 2.75 |
+| Real-world stylesheets (24 cases), geometric mean | 1.11 | 1.12 | 1.18 | 1.01 |
+| the range | 0.87 to 1.19 | 0.77 to 1.40 | 0.62 to 1.34 | 0.40 to 1.50 |
+| Small stylesheets (31 cases), geometric mean | 1.10 | 1.30 | 1.30 | 1.44 |
+| the range | 0.89 to 1.26 | 0.39 to 2.23 | 0.81 to 1.56 | 0.28 to 2.50 |
 
 On macOS whole real-world runs took 1.09 times as long, and one small transformation 1.9 times.
 
-A program that keeps one stylesheet and transforms tiny documents in a loop sees the largest difference: three such loops on Windows took
-57, 101 and 726 microseconds per document where libxslt needs 23, 56 and 762. The library has to copy each document out of libxml2's
+A program that keeps one stylesheet and transforms tiny documents in a loop sees the largest difference: nine such loops on Windows took
+40 to 127 microseconds per document where libxslt needs 20 to 130, which is 1.0 to 2.3 times as long. The library has to copy each document out of libxml2's
 structures and the result back into them.
 
 ## Measure it yourself

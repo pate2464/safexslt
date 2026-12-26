@@ -52,16 +52,25 @@ use core::ffi::c_void;
 use safexslt::runtime::TransformContext;
 use safexslt::tree::NodeId;
 
+use crate::later::Later;
 use crate::libxml2::{XmlDoc, XmlNode};
 use crate::libxslt::XsltTransformContext;
 use crate::seam::Seam;
+
+/// The table from the host's nodes to ours.
+#[derive(Clone, Copy)]
+enum Back {
+    None,
+    Table(*const HashMap<usize, NodeId>),
+    Later(*const Later<usize, NodeId>),
+}
 
 /// What a run parks: the transform context, the input doc's reverse table and the C-side mirror
 /// context. All NULL when nothing is parked.
 #[derive(Clone, Copy)]
 struct Parked {
     ctx: *const c_void,
-    back: *const c_void,
+    back: Back,
     mirror: *const c_void,
 }
 
@@ -69,7 +78,7 @@ thread_local! {
     static PARK: Cell<Parked> = const {
         Cell::new(Parked {
             ctx: core::ptr::null(),
-            back: core::ptr::null(),
+            back: Back::None,
             mirror: core::ptr::null(),
         })
     };
@@ -157,11 +166,20 @@ pub fn park_context(ctx: &TransformContext<'_>) {
 /// caller is blocked in the worker's join for the whole run, so no writer races a
 /// reader. [`clear`] empties the slot before the frame drops.
 pub fn park_back(back: &HashMap<usize, NodeId>) {
+    park(Back::Table(back));
+}
+
+/// [`park_back`] for a table that is not built yet. It must stay where it is for the run too.
+pub(crate) fn park_back_later(back: &Later<usize, NodeId>) {
+    park(Back::Later(back));
+}
+
+fn park(back: Back) {
     PARK.with(|slot| {
         let parked = slot.get();
         slot.set(Parked {
             ctx: parked.ctx,
-            back: core::ptr::from_ref(back).cast::<c_void>(),
+            back,
             mirror: parked.mirror,
         });
     });
@@ -238,7 +256,7 @@ pub fn clear() {
     PARK.with(|slot| {
         slot.set(Parked {
             ctx: core::ptr::null(),
-            back: core::ptr::null(),
+            back: Back::None,
             mirror: core::ptr::null(),
         });
     });
@@ -279,13 +297,15 @@ pub fn arena_node(host: *mut XmlNode) -> Option<NodeId> {
         return None;
     }
     PARK.with(|slot| {
-        let raw = slot.get().back;
-        if raw.is_null() {
-            return None;
-        }
         // SAFETY: the contract on [`park_back`] — the table outlives the run and
         // is only read while it does.
-        let table = unsafe { &*raw.cast::<HashMap<usize, NodeId>>() };
+        let table = unsafe {
+            match slot.get().back {
+                Back::None => return None,
+                Back::Table(table) => &*table,
+                Back::Later(table) => &**table,
+            }
+        };
         table.get(&(host as usize)).copied()
     })
 }
