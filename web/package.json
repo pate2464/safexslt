@@ -1,0 +1,13 @@
+{
+  "name": "safexslt",
+  "version": "0.1.0",
+  "description": "XSLT 1.0 and EXSLT for browsers and Node, with the output of libxslt. Rust compiled to WebAssembly.",
+  "keywords": ["xslt", "exslt", "xml", "libxslt", "xsltproc", "wasm"],
+  "license": "MIT OR Apache-2.0",
+  "repository": { "type": "git", "url": "git+https://github.com/pate2464/safexslt.git", "directory": "web" },
+  "homepage": "https://pate2464.github.io/safexslt/",
+  "type": "module",
+  "exports": { ".": { "types": "./safexslt.d.ts", "default": "./safexslt.js" }, "./sxsltproc.wasm": "./sxsltproc.wasm" },
+  "types": "./safexslt.d.ts",
+  "files": ["safexslt.js", "safexslt.d.ts", "system.js", "sxsltproc.wasm"]
+}

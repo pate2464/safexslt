@@ -12,6 +12,12 @@
 **A memory-safe replacement for libxslt, written in Rust.** It runs XSLT 1.0 and EXSLT stylesheets and gives the same output as
 libxslt 1.1.45, byte for byte: as the command `sxsltproc`, as a Rust crate, and as a C library that takes the place of `libxslt`.
 
+**[Try it in your browser](https://pate2464.github.io/safexslt/)**, or run it without installing anything first:
+
+```sh
+uvx --from safexslt sxsltproc style.xsl input.xml
+```
+
 > **Status: beta.** Everything we compare with libxslt gives the same result on Windows and Linux: its own tests, Xalan's tests and
 > real stylesheets (DocBook, yelp-xsl, gtk-doc, AsciiDoc). The C library passes the XSLT tests of PHP, lxml and xmlstarlet. It has not
 > been used in production yet, so try it with your stylesheets first.
@@ -21,7 +27,8 @@ libxslt 1.1.45, byte for byte: as the command `sxsltproc`, as a Rust crate, and 
   <img alt="Time compared with xsltproc on real-world stylesheets: 0.79 on Windows, 0.85 on Linux, about 0.75 on macOS" src="docs/assets/speed-light.svg">
 </picture>
 
-The C library is slower than libxslt instead: [all figures](docs/guide/performance.md).
+With real-world stylesheets the command takes 0.79 times as long as `xsltproc` on Windows, 0.85 times on Linux and about 0.75 times on
+macOS. The C library is slower than libxslt: [all figures](docs/guide/performance.md).
 
 ## Why
 libxslt sits behind `xsltproc`, PHP's XSL extension, Python's lxml, GNOME and many documentation toolchains. It is a C library with a
@@ -47,8 +54,7 @@ for byte, or when both programs report an error.
 
 Two things to know when you read these numbers:
 - The one C program that doesn't pass on Windows crashes in the real library there, so there is nothing to compare with.
-- With real-world stylesheets the command takes 0.79 times as long as `xsltproc` on Windows, 0.85 times on Linux and
-  about 0.75 times on macOS. The C library is slower than libxslt, 1.1 to 1.2 times for whole runs and more for tiny documents. [Performance](docs/guide/performance.md) has all figures.
+- The C library takes 1.1 to 1.2 times as long as libxslt for whole runs, and more for tiny documents.
 
 macOS runs the unit tests and the tests of the C library, but not the comparison of the command with the real `xsltproc`.
 [Where it differs from libxslt](docs/guide/differences.md) lists what is known.
@@ -58,6 +64,7 @@ macOS runs the unit tests and the tests of the C library, but not the comparison
 |---|---|
 | The command `sxsltproc` | `pip install safexslt` (or `pipx`, `uv tool`), `cargo install sxsltproc`, or a ready-made program from the [releases](https://github.com/pate2464/safexslt/releases) |
 | The Rust crate | `cargo add safexslt` |
+| JavaScript, in browsers and Node | WebAssembly, built from this repository: see [the browser guide](docs/guide/browser.md) |
 | The C library | a zip for Windows, a `.tar.gz` or `.deb` for Linux from the [releases](https://github.com/pate2464/safexslt/releases): see [the C library](docs/guide/capi.md) |
 
 [Installing](docs/guide/install.md) has the details, also for building from source with Rust 1.85 or later.

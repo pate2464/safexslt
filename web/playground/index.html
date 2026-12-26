@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'">
+<title>XSLT playground – safexslt</title>
+<meta name="description" content="Run XSLT 1.0 and EXSLT in your browser, with the output of libxslt. Nothing is uploaded.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 3 1 8l4 5M11 3l4 5-4 5' fill='none' stroke='%23bc4c00' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="playground.css">
+</head>
+<body>
+<header>
+  <h1>XSLT playground</h1>
+  <p>XSLT 1.0 and EXSLT with the output of libxslt, run by <a href="https://github.com/pate2464/safexslt">safexslt</a> in your browser. Nothing is uploaded.</p>
+</header>
+<div class="bar">
+  <label>Example <select id="example"></select></label>
+  <label><input type="checkbox" id="html"> Input is HTML</label>
+  <label title="The answers of the specifications where libxslt is wrong"><input type="checkbox" id="fixed"> Fixed mode</label>
+  <span class="space"></span>
+  <button id="share" type="button">Copy link</button>
+  <button id="run" type="button" class="main" title="Ctrl+Enter">Run</button>
+</div>
+<main>
+  <section><h2><label for="style">Stylesheet</label></h2><textarea id="style" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></section>
+  <section><h2><label for="input">Input</label></h2><textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></section>
+  <section class="wide">
+    <h2>Result
+      <span class="tabs" role="group" aria-label="Show the result as">
+        <button type="button" id="as-text" aria-pressed="true">Text</button><button type="button" id="as-page" aria-pressed="false">Page</button>
+      </span>
+      <span id="status" role="status">Loading…</span></h2>
+    <pre id="output" tabindex="0" aria-label="Result"></pre>
+    <iframe id="page" title="The result as a page" sandbox="" hidden></iframe>
+    <pre id="messages" tabindex="0" aria-label="Messages" hidden></pre>
+  </section>
+</main>
+<footer>
+  <p>On your computer: <code>pip install safexslt</code> or <code>cargo install sxsltproc</code>.
+  In your own page: <a href="https://github.com/pate2464/safexslt/blob/main/docs/guide/browser.md">how to use it from JavaScript</a>.</p>
+</footer>
+<script type="module" src="playground.js"></script>
+</body>
+</html>
