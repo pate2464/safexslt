@@ -1,6 +1,6 @@
 {
   "name": "safexslt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "XSLT 1.0 and EXSLT for browsers and Node, with the output of libxslt. Rust compiled to WebAssembly.",
   "keywords": ["xslt", "exslt", "xml", "libxslt", "xsltproc", "wasm"],
   "license": "MIT OR Apache-2.0",

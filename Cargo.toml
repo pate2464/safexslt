@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/*"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/pate2464/safexslt"
@@ -15,8 +15,8 @@ rust-version = "1.85"
 # [workspace.package].version from here, so the two version keys must be bumped
 # together.
 [workspace.dependencies]
-safexslt-xpath = { version = "0.1.0", path = "crates/safexslt-xpath" }
-safexslt = { version = "0.1.0", path = "crates/safexslt" }
+safexslt-xpath = { version = "0.1.1", path = "crates/safexslt-xpath" }
+safexslt = { version = "0.1.1", path = "crates/safexslt" }
 # The time zone of the user, which the standard library doesn't know.
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
 # The order of letters in every language (Unicode data), for `xsl:sort` with `lang`. Later versions

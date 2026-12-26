@@ -3,13 +3,17 @@
 What changed, in plain words. The format follows [Keep a Changelog](https://keepachangelog.com), the version numbers
 [Semantic Versioning](https://semver.org). Before 1.0 the Rust interface can change with every minor version.
 
-## Unreleased
+## 0.1.1 (2026-12-26)
 
-- Tree nodes take less memory: DocBook takes 5 to 7% less time on Linux, in the command and in the C library.
-- The C library copies documents in and out faster; small transformations on Linux take 8% less time.
-- `Node::children`, `attrs` and `ns_defs` have the type `NodeList` instead of `Vec<NodeId>` in the Rust interface.
-- A build for the browser with a [playground](https://pate2464.github.io/safexslt/).
-- `/.//.` as a selection finds only the document, as in libxslt. With `--fixed` it finds all nodes, and `.//.` includes the context node: correction 32.
+Faster on Linux, and one more answer like libxslt's.
+
+- The command takes 0.80 times as long as `xsltproc` with real-world stylesheets on Linux (0.85 before), and 0.79 on Windows as before
+  ([figures](docs/guide/performance.md)).
+- The C library takes 1.12 times as long as libxslt with real-world stylesheets on Linux (1.18 before). Small documents are copied faster too.
+- `/.//.` as a selection finds only the document, as in libxslt. With `--fixed` it finds all nodes, and `.//.` includes the context node: that is
+  correction 32.
+- New: a build for the browser, with a [playground](https://pate2464.github.io/safexslt/) and a [guide](docs/guide/browser.md), and
+  [a guide to the code](docs/guide/reading-the-code.md).
 
 ## 0.1.0 (2026-12-25)
 
