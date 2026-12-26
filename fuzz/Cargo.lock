@@ -381,25 +381,26 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
 name = "safexslt"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "chrono",
  "icu_collator",
  "icu_locale_core",
  "icu_normalizer",
  "safexslt-xpath",
+ "thin-vec",
 ]
 
 [[package]]
 name = "safexslt-capi"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "safexslt",
 ]
 
 [[package]]
 name = "safexslt-exslt-capi"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "safexslt",
  "safexslt-xpath",
@@ -417,7 +418,7 @@ dependencies = [
 
 [[package]]
 name = "safexslt-xpath"
-version = "0.0.1"
+version = "0.1.0"
 
 [[package]]
 name = "serde"
@@ -505,6 +506,12 @@ dependencies = [
  "quote",
  "syn 3.0.10",
 ]
+
+[[package]]
+name = "thin-vec"
+version = "0.2.21"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d6a4b9ba8738cb4a4f399d37e266becfd475e75eb73425b87a05a2f2039ba63e"
 
 [[package]]
 name = "tinystr"

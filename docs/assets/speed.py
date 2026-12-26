@@ -5,14 +5,14 @@ Writes speed-light.svg and speed-dark.svg next to this file. The numbers are the
 """
 from pathlib import Path
 
-ROWS = [("Windows", 0.79), ("Linux", 0.85), ("macOS*", 0.75)]
+ROWS = [("Windows", 0.79), ("Linux", 0.80), ("macOS*", 0.75)]
 THEMES = {"light": ("#1f2328", "#59636e", "#d1d9e0", "#bc4c00"), "dark": ("#f0f6fc", "#9198a1", "#3d444d", "#f0883e")}
 LEFT, FULL = 90, 480  # where the bars start, and the length of 1.0
 
 for theme, (ink, muted, rest, ours) in THEMES.items():
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 218" width="640" height="218" role="img" '
            'font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13">',
-           "<title>Time of sxsltproc compared with xsltproc: " + ", ".join(f"{n.rstrip('*')} {v}" for n, v in ROWS) + "</title>",
+           "<title>Time of sxsltproc compared with xsltproc: " + ", ".join(f"{n.rstrip('*')} {v:.2f}" for n, v in ROWS) + "</title>",
            f'<text x="0" y="16" font-size="15" font-weight="600" fill="{ink}">Time per run, xsltproc = 1.00 (shorter is faster)</text>']
     for i, (name, value) in enumerate(ROWS):
         y = 34 + i * 50

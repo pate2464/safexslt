@@ -24,6 +24,8 @@ chrono = { version = "0.4", default-features = false, features = ["clock"] }
 icu_collator = { version = "~2.1.2", default-features = false, features = ["compiled_data"] }
 icu_locale_core = { version = "2.1", default-features = false }
 icu_normalizer = { version = "~2.1.1", default-features = false, features = ["compiled_data"] }
+# Lists that take one pointer in a tree node, where most of them are empty.
+thin-vec = "0.2.21"
 
 [workspace.lints.rust]
 unsafe_code = "deny"

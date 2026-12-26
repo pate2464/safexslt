@@ -24,10 +24,10 @@ uvx --from safexslt sxsltproc style.xsl input.xml
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/speed-dark.svg">
-  <img alt="Time compared with xsltproc on real-world stylesheets: 0.79 on Windows, 0.85 on Linux, about 0.75 on macOS" src="docs/assets/speed-light.svg">
+  <img alt="Time compared with xsltproc on real-world stylesheets: 0.79 on Windows, 0.80 on Linux, about 0.75 on macOS" src="docs/assets/speed-light.svg">
 </picture>
 
-With real-world stylesheets the command takes 0.79 times as long as `xsltproc` on Windows, 0.85 times on Linux and about 0.75 times on
+With real-world stylesheets the command takes 0.79 times as long as `xsltproc` on Windows, 0.80 times on Linux and about 0.75 times on
 macOS. The C library is slower than libxslt: [all figures](docs/guide/performance.md).
 
 ## Why

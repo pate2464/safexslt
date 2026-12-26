@@ -66,6 +66,9 @@ pub enum NodeKind {
     EntityRef,
 }
 
+/// The children, attributes or namespace declarations of a node. Most nodes have none, so an empty list takes only a pointer.
+pub type NodeList = thin_vec::ThinVec<NodeId>;
+
 /// A single node in the arena.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Node {
@@ -85,11 +88,11 @@ pub struct Node {
     pub value: Option<String>,
     pub parent: Option<NodeId>,
     /// Children in document order (root/element only).
-    pub children: Vec<NodeId>,
+    pub children: NodeList,
     /// Attribute nodes in document order (element only).
-    pub attrs: Vec<NodeId>,
+    pub attrs: NodeList,
     /// Namespace declaration nodes in document order (element only).
-    pub ns_defs: Vec<NodeId>,
+    pub ns_defs: NodeList,
     /// Namespace node binding this node's name: the declaration matching the
     /// name's prefix, or the default-namespace declaration for an unprefixed
     /// element. `None` means "no namespace" (unprefixed attributes never get
@@ -185,9 +188,9 @@ fn make_owned(kind: NodeKind, name: String, value: Option<String>, parent: Optio
         name,
         value,
         parent,
-        children: Vec::new(),
-        attrs: Vec::new(),
-        ns_defs: Vec::new(),
+        children: NodeList::new(),
+        attrs: NodeList::new(),
+        ns_defs: NodeList::new(),
         ns: None,
         noenc: false,
         cdata: false,
@@ -839,7 +842,7 @@ impl Document {
             self.nodes[c.node as usize].sib_next =
                 children.get(i + 1).map(|n| n.node).unwrap_or(NO_SIB);
         }
-        self.nodes[parent.node as usize].children = children;
+        self.nodes[parent.node as usize].children = children.into();
     }
 
     /// Create a node of the given kind under `parent` and append it.
