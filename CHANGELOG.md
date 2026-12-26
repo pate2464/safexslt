@@ -9,6 +9,7 @@ What changed, in plain words. The format follows [Keep a Changelog](https://keep
 - The C library copies documents in and out faster; small transformations on Linux take 8% less time.
 - `Node::children`, `attrs` and `ns_defs` have the type `NodeList` instead of `Vec<NodeId>` in the Rust interface.
 - A build for the browser with a [playground](https://pate2464.github.io/safexslt/).
+- `/.//.` as a selection finds only the document, as in libxslt. With `--fixed` it finds all nodes, and `.//.` includes the context node: correction 32.
 
 ## 0.1.0 (2026-12-25)
 

@@ -1,7 +1,7 @@
 {
- "pass": 4855,
- "total": 4856,
- "unit_tests": 4263,
+ "pass": 4858,
+ "total": 4859,
+ "unit_tests": 4264,
  "by_suite": {
   "REC": {
    "pass": 77,
@@ -20,8 +20,8 @@
    "total": 19
   },
   "capi-fixed": {
-   "pass": 57,
-   "total": 57
+   "pass": 59,
+   "total": 59
   },
   "capi-libexslt": {
    "pass": 100,
@@ -112,8 +112,8 @@
    "total": 1
   },
   "own": {
-   "pass": 1782,
-   "total": 1782
+   "pass": 1783,
+   "total": 1783
   },
   "reports": {
    "pass": 8,
@@ -498,6 +498,7 @@
   "capi-fixed/avt-number",
   "capi-fixed/cmt-helper-order",
   "capi-fixed/depth-function-600",
+  "capi-fixed/dotrel",
   "capi-fixed/entity-id-alone",
   "capi-fixed/exslt-date-arithmetic",
   "capi-fixed/exslt-date-extremes",
@@ -546,6 +547,7 @@
   "capi-fixed/param-key-finds-nothing",
   "capi-fixed/param-key-pfx",
   "capi-fixed/rc4-stackerr",
+  "capi-fixed/select-path-of-dots",
   "capi-fixed/sets-of-namespaces",
   "capi-fixed/sort-by-position",
   "capi-fixed/xmlspace-no-effect",
@@ -2879,6 +2881,7 @@
   "own/second-escapes",
   "own/seed-rand-range",
   "own/select",
+  "own/select-path-of-dots",
   "own/self-cyc",
   "own/selfnode-concat-996",
   "own/sep-before-cut",

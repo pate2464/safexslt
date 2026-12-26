@@ -84,7 +84,7 @@ let output = style.run().string_param("title", "Report").transform_file("input.x
 ```
 
 By default the mistakes of libxslt are copied too, because existing stylesheets may depend on them. `--fixed` gives the answers that the
-specifications ask for instead: [31 corrections](docs/guide/exact-and-fixed.md).
+specifications ask for instead: [32 corrections](docs/guide/exact-and-fixed.md).
 
 The [guide](docs/guide/README.md) covers every option, the Rust crate, the C library, and the places where the output is not identical.
 

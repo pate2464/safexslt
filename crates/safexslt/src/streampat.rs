@@ -64,25 +64,11 @@ use crate::xpointer::stream_compileable;
 /// SAME [`LocatedError`] (kind + raise offset) the hand parser would produce for
 /// a rejected input, so every diagnostic site keeps its exact stderr.
 pub fn compile_located(input: &str) -> Result<Expr, LocatedError> {
-    // The `//.`-shaped divergence family first: when every alternative
-    // stream-compiles and one resolves to ANY node, the judge evaluates the
-    // whole expression with `xmlXPathRunStreamEval` (xpath.c:13625-13850) — a
-    // document-order tree walk, NOT the ext-sorted node-set the normal road
-    // builds — so the result is the [`Expr::StreamWalk`] marker the evaluator
-    // walks. Everything else keeps the normalization below.
-    if let Some((from_root, prepend)) = crate::xpointer::stream_walk_family(input) {
-        return Ok(Expr::StreamWalk { from_root, prepend });
-    }
-    // The MULTI-step ANY family (`//a//.`): the judge still walks in DOCUMENT
-    // order, but the node set is the normal road's, so the body is parsed
-    // normally and wrapped in the re-ordering marker.
-    if crate::xpointer::multi_any_family(input) {
-        let normalized = input.strip_suffix('|').unwrap_or(input);
-        if let Ok(expr) = parser::parse_simple_path(normalized) {
-            return Ok(Expr::StreamDocOrder {
-                inner: Box::new(expr),
-            });
-        }
+    // The shortcut leaves out nodes, also the context node of `.//.`.
+    if !safexslt_xpath::mode::fixed()
+        && let Some(expr) = compile_shortcut(input)
+    {
+        return expr;
     }
     if stream_compileable(input) {
         let stripped = input.strip_suffix('|').unwrap_or(input);
@@ -97,6 +83,69 @@ pub fn compile_located(input: &str) -> Result<Expr, LocatedError> {
     parser::parse_located(input)
 }
 
+/// The answer for an expression that libxml2 evaluates as a pattern, where that is not what the usual way gives.
+fn compile_shortcut(input: &str) -> Option<Result<Expr, LocatedError>> {
+    if let Some(others) = beside_the_document(input) {
+        // `//.` finds the document itself.
+        if let Some((from_root, prepend)) = crate::xpointer::stream_walk_family(&others) {
+            return Some(Ok(Expr::StreamWalk { from_root, prepend }));
+        }
+        let separator = if others.is_empty() { "" } else { "|" };
+        let inner = parser::parse_located(&format!("/{separator}{others}"));
+        return Some(inner.map(|inner| {
+            if crate::xpointer::multi_any_family(&others) {
+                Expr::StreamDocOrder {
+                    inner: Box::new(inner),
+                }
+            } else {
+                inner
+            }
+        }));
+    }
+    // The `//.`-shaped divergence family first: when every alternative
+    // stream-compiles and one resolves to ANY node, the judge evaluates the
+    // whole expression with `xmlXPathRunStreamEval` (xpath.c:13625-13850) — a
+    // document-order tree walk, NOT the ext-sorted node-set the normal road
+    // builds — so the result is the [`Expr::StreamWalk`] marker the evaluator
+    // walks. Everything else keeps the normalization below.
+    if let Some((from_root, prepend)) = crate::xpointer::stream_walk_family(input) {
+        return Some(Ok(Expr::StreamWalk { from_root, prepend }));
+    }
+    // The MULTI-step ANY family (`//a//.`): the judge still walks in DOCUMENT
+    // order, but the node set is the normal road's, so the body is parsed
+    // normally and wrapped in the re-ordering marker.
+    if crate::xpointer::multi_any_family(input) {
+        let normalized = input.strip_suffix('|').unwrap_or(input);
+        if let Ok(expr) = parser::parse_simple_path(normalized) {
+            return Some(Ok(Expr::StreamDocOrder {
+                inner: Box::new(expr),
+            }));
+        }
+    }
+    None
+}
+
+/// The other alternatives of an expression that has one like `/.//.`, which is the document alone.
+///
+/// A pattern of libxml2 that can match at depth 0 adds the document, and a path of dots after the first `/` has no step
+/// for the nodes below it (xpath.c:13663-13680). XPath asks for all nodes.
+fn beside_the_document(input: &str) -> Option<String> {
+    if !input.contains("//") || !stream_compileable(input) {
+        return None;
+    }
+    let dots = |alternative: &str| {
+        let text: String = alternative.split_ascii_whitespace().collect();
+        text.starts_with("/.") && text.chars().all(|c| c == '/' || c == '.')
+    };
+    let (paths, others): (Vec<&str>, Vec<&str>) = input
+        .split('|')
+        .filter(|alternative| !alternative.trim().is_empty())
+        .partition(|alternative| dots(alternative));
+    // One like `/.` has no steps at all, so the whole expression takes the usual way.
+    let steps = !paths.is_empty() && paths.iter().all(|path| path.contains("//"));
+    steps.then(|| others.join("|"))
+}
+
 /// [`compile_located`] without the offset — the shape every non-diagnostic call
 /// site uses (mirrors `parser::parse`).
 pub fn compile(input: &str) -> Result<Expr, parser::ParseError> {
@@ -107,6 +156,39 @@ pub fn compile(input: &str) -> Result<Expr, parser::ParseError> {
 mod tests {
     use super::*;
     use safexslt_xpath::parser::parse;
+
+    #[test]
+    fn a_path_of_dots_stops_at_the_document() {
+        for (input, same) in [
+            ("/.//.", "/"),
+            ("/././/.", "/"),
+            ("/.//./.", "/"),
+            ("/.//.|", "/"),
+            ("/.//.|/r", "/|/r"),
+            ("//.|/.//.", "//."),
+        ] {
+            assert_eq!(compile(input).unwrap(), compile(same).unwrap(), "{input}");
+        }
+        let in_order = compile("/r//.|/.//.").unwrap();
+        assert!(matches!(in_order, Expr::StreamDocOrder { .. }));
+        for other in [
+            "//.",
+            "/r//.",
+            "/.//b",
+            "count(/.//.)",
+            "/.//.[1]",
+            "/.//.|/.",
+        ] {
+            assert_eq!(beside_the_document(other), None, "{other}");
+        }
+        let _mode = safexslt_xpath::mode::Mode::Fixed.enter();
+        for (input, same) in [("/.//.", "(/.//.)"), (".//.", "(.//.)")] {
+            let Expr::Grouped(same) = parse(same).unwrap() else {
+                panic!("{same}")
+            };
+            assert_eq!(compile(input).unwrap(), *same);
+        }
+    }
 
     #[test]
     fn accepted_stream_forms_evaluate_like_the_normalized_body() {

@@ -1,0 +1,2 @@
+32
+XPath 2.5: .//. includes the context node, r.

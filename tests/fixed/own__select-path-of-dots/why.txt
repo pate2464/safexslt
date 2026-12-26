@@ -1,0 +1,2 @@
+32
+XPath 2.5: // stands for /descendant-or-self::node()/, so /.//. finds all nodes and .//. the context node too.

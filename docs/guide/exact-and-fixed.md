@@ -67,6 +67,7 @@ Checked on 2026-12-24 with the real xsltproc 1.1.45: ours gave the same answer e
 | 29 | The order of a comment, text or processing instruction behind an element with content: `//d \| //comment()` in `<r><b><d/></b><!--c--></r>` | the comment first | document order: `d` first (XPath 5) |
 | 30 | `set:leading` and `set:trailing` up to a namespace node: `set:leading(namespace::*, namespace::*[2])` | the whole first set | the nodes before it, or behind it (EXSLT) |
 | 31 | `generate-id()` of the document node of a variable's tree, in a loop | the same id for the trees of all steps | an id of its own for each (XSLT 12.4) |
+| 32 | A selection of dots alone: `/.//.`, `.//.` | the document alone; the nodes below the context node | all nodes; the context node too (XPath 2.5) |
 
 Corrections 16 and 18 are in our parser. With the C library the calling program reads the document with its own libxml2, so there they have no
 effect.
