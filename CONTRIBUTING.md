@@ -34,7 +34,7 @@ Make a folder `tests/cases/<short-name>/` with `style.xsl` and `input.xml`. Opti
 provides it every time.
 
 ## Code style
-[ARCHITECTURE.md](ARCHITECTURE.md) shows where things are. `rustfmt` and clippy decide the rest.
+[How to read this code](docs/guide/reading-the-code.md) is the place to start, and [ARCHITECTURE.md](ARCHITECTURE.md) shows where things are. `rustfmt` and clippy decide the rest.
 - **Comments say why**, not what. Where behaviour is copied, cite the C source as `file.c:line` (libxslt 1.1.45, libxml2 2.11.9).
 - **Public items have a doc comment** that says what they do, in the first line.
 - **Small files:** at most 2,000 lines per file, not counting its tests. A file that is already larger may grow by at most 200 lines per

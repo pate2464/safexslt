@@ -105,11 +105,12 @@ See [SECURITY.md](SECURITY.md) for how to report a vulnerability.
 
 ## How it is tested
 Every change has to pass formatting, clippy with warnings as errors, more than 4,000 unit tests, and the comparison with the real libxslt on
-Windows and Linux, in which no case that passed before may fail. Besides that there are five fuzz targets, random stylesheets that both
+Windows and Linux, in which no case that passed before may fail. Besides that there are eight fuzz targets, random stylesheets that both
 programs have to agree on, AddressSanitizer and Valgrind runs of the C library, and long runs with PHP and lxml that watch the memory.
 
 ## Repository
-[ARCHITECTURE.md](ARCHITECTURE.md) explains how the code fits together.
+New to the code? [How to read this code](docs/guide/reading-the-code.md) follows one small stylesheet through it.
+[ARCHITECTURE.md](ARCHITECTURE.md) is the full map.
 
 | Path | What it is |
 |---|---|

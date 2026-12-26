@@ -7,10 +7,12 @@ Documentation for people who run `sxsltproc`, the command-line tool, for people 
 | [install.md](install.md) | installing `sxsltproc`, or building it from source |
 | [options.md](options.md) | every command-line option, how arguments are read, and the exit codes |
 | [rust.md](rust.md) | using the `safexslt` crate from a Rust program |
+| [browser.md](browser.md) | using it from JavaScript, in a browser or in Node |
 | [capi.md](capi.md) | linking the C library (`crates/safexslt-capi`) into a program that uses libxslt |
 | [exact-and-fixed.md](exact-and-fixed.md) | the second mode, without the mistakes of libxslt |
 | [performance.md](performance.md) | how fast it is, compared with libxslt |
 | [differences.md](differences.md) | the places where we are not identical to libxslt |
+| [reading-the-code.md](reading-the-code.md) | a first walk through the source, for people who want to change it |
 
 ## What this project is
 
